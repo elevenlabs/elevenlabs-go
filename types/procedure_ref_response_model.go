@@ -12,8 +12,8 @@ type ProcedureRefResponseModel struct {
 	// Version ID of a version of the procedure. None for a procedure never versioned.
 	VersionId *string `json:"version_id,omitempty" xml:"version_id,omitempty"`
 	// Procedure name
-	Name *string        `json:"name,omitempty" xml:"name,omitempty"`
-	Type *ProcedureType `json:"type,omitempty" xml:"type,omitempty"`
+	Name *string       `json:"name,omitempty" xml:"name,omitempty"`
+	Type ProcedureType `json:"type" xml:"type" required:"true"`
 	// When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.
 	Trigger *string `json:"trigger,omitempty" xml:"trigger,omitempty"`
 	// Tool IDs referenced in the procedure content
@@ -27,7 +27,9 @@ type ProcedureRefResponseModel struct {
 	// Dynamic variable names written by Update state steps
 	WrittenDynamicVariables []string `json:"written_dynamic_variables,omitempty" xml:"written_dynamic_variables,omitempty"`
 	// Procedure ID of the folder this procedure is placed in. None means root.
-	FolderParentId  *string `json:"folder_parent_id,omitempty" xml:"folder_parent_id,omitempty"`
+	FolderParentId *string `json:"folder_parent_id,omitempty" xml:"folder_parent_id,omitempty"`
+	// The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+	Visibility      *ProcedureVisibilityOutput `json:"visibility,omitempty" xml:"visibility,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -52,7 +54,7 @@ func (p *ProcedureRefResponseModel) GetName() (value *string) {
 	return p.Name
 }
 
-func (p *ProcedureRefResponseModel) GetType() (value *ProcedureType) {
+func (p *ProcedureRefResponseModel) GetType() (value ProcedureType) {
 	if p == nil {
 		return
 	}
@@ -108,6 +110,13 @@ func (p *ProcedureRefResponseModel) GetFolderParentId() (value *string) {
 	return p.FolderParentId
 }
 
+func (p *ProcedureRefResponseModel) GetVisibility() (value *ProcedureVisibilityOutput) {
+	if p == nil {
+		return
+	}
+	return p.Visibility
+}
+
 func (p *ProcedureRefResponseModel) SetProcedureId(procedureId string) {
 	p.ProcedureId = procedureId
 }
@@ -120,7 +129,7 @@ func (p *ProcedureRefResponseModel) SetName(name *string) {
 	p.Name = name
 }
 
-func (p *ProcedureRefResponseModel) SetType(type_ *ProcedureType) {
+func (p *ProcedureRefResponseModel) SetType(type_ ProcedureType) {
 	p.Type = type_
 }
 
@@ -150,6 +159,10 @@ func (p *ProcedureRefResponseModel) SetWrittenDynamicVariables(writtenDynamicVar
 
 func (p *ProcedureRefResponseModel) SetFolderParentId(folderParentId *string) {
 	p.FolderParentId = folderParentId
+}
+
+func (p *ProcedureRefResponseModel) SetVisibility(visibility *ProcedureVisibilityOutput) {
+	p.Visibility = visibility
 }
 
 func (p *ProcedureRefResponseModel) GetExtraProperties() map[string]interface{} {

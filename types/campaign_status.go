@@ -7,6 +7,7 @@ import (
 type CampaignStatus string
 
 const (
+	CampaignStatusDraft     CampaignStatus = "draft"
 	CampaignStatusActive    CampaignStatus = "active"
 	CampaignStatusPaused    CampaignStatus = "paused"
 	CampaignStatusStopping  CampaignStatus = "stopping"
@@ -18,6 +19,8 @@ const (
 
 func NewCampaignStatusFromString(s string) (CampaignStatus, error) {
 	switch s {
+	case "draft":
+		return CampaignStatusDraft, nil
 	case "active":
 		return CampaignStatusActive, nil
 	case "paused":

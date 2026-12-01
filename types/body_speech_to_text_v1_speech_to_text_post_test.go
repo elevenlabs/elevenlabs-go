@@ -42,6 +42,7 @@ func TestBodySpeechToTextV1SpeechToTextPostRoundTrip(t *testing.T) {
   "no_verbatim": true,
   "use_speaker_library": true,
   "detect_speaker_roles": true,
+  "infer_speaker_names": true,
   "entity_redaction": "value",
   "entity_redaction_mode": "value",
   "keyterms": [

@@ -7,9 +7,11 @@ import (
 )
 
 type ResellerWorkspacesResponse struct {
-	Workspaces      []*ResellerWorkspaceSummary `json:"workspaces" xml:"workspaces" required:"true"`
-	NextCursor      *string                     `json:"next_cursor,omitempty" xml:"next_cursor,omitempty"`
-	HasMore         *bool                       `json:"has_more,omitempty" xml:"has_more,omitempty"`
+	Workspaces []*ResellerWorkspaceSummary `json:"workspaces" xml:"workspaces" required:"true"`
+	// Workspaces matching the search, across every page.
+	Total           int     `json:"total" xml:"total" required:"true"`
+	NextCursor      *string `json:"next_cursor,omitempty" xml:"next_cursor,omitempty"`
+	HasMore         *bool   `json:"has_more,omitempty" xml:"has_more,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -18,6 +20,13 @@ func (r *ResellerWorkspacesResponse) GetWorkspaces() (value []*ResellerWorkspace
 		return
 	}
 	return r.Workspaces
+}
+
+func (r *ResellerWorkspacesResponse) GetTotal() (value int) {
+	if r == nil {
+		return
+	}
+	return r.Total
 }
 
 func (r *ResellerWorkspacesResponse) GetNextCursor() (value *string) {
@@ -36,6 +45,10 @@ func (r *ResellerWorkspacesResponse) GetHasMore() (value *bool) {
 
 func (r *ResellerWorkspacesResponse) SetWorkspaces(workspaces []*ResellerWorkspaceSummary) {
 	r.Workspaces = workspaces
+}
+
+func (r *ResellerWorkspacesResponse) SetTotal(total int) {
+	r.Total = total
 }
 
 func (r *ResellerWorkspacesResponse) SetNextCursor(nextCursor *string) {

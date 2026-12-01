@@ -18,6 +18,7 @@ func TestAgentOutputStatusVariantsRoundTrip(t *testing.T) {
 		{variant: AgentOutputStatusRequiresAction, wire: "\"requires_action\""},
 		{variant: AgentOutputStatusFailed, wire: "\"failed\""},
 		{variant: AgentOutputStatusTimedOut, wire: "\"timed_out\""},
+		{variant: AgentOutputStatusInterrupted, wire: "\"interrupted\""},
 	}
 	for _, tc := range cases {
 		tc := tc

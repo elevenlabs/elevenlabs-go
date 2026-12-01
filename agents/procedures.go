@@ -21,6 +21,8 @@ type CreateProcedureRequestModel struct {
 	Trigger *string `json:"trigger,omitempty" xml:"trigger,omitempty"`
 	// Procedure ID of the folder to create this procedure in, or null for root.
 	FolderParentId *string `json:"folder_parent_id,omitempty" xml:"folder_parent_id,omitempty"`
+	// The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+	Visibility *types.ProcedureVisibilityInput `json:"visibility,omitempty" xml:"visibility,omitempty"`
 }
 
 func (c *CreateProcedureRequestModel) GetBranchId() (value string) {
@@ -72,6 +74,13 @@ func (c *CreateProcedureRequestModel) GetFolderParentId() (value *string) {
 	return c.FolderParentId
 }
 
+func (c *CreateProcedureRequestModel) GetVisibility() (value *types.ProcedureVisibilityInput) {
+	if c == nil {
+		return
+	}
+	return c.Visibility
+}
+
 func (c *CreateProcedureRequestModel) SetBranchId(branchId string) {
 	c.BranchId = branchId
 }
@@ -100,6 +109,10 @@ func (c *CreateProcedureRequestModel) SetFolderParentId(folderParentId *string) 
 	c.FolderParentId = folderParentId
 }
 
+func (c *CreateProcedureRequestModel) SetVisibility(visibility *types.ProcedureVisibilityInput) {
+	c.Visibility = visibility
+}
+
 func (c *CreateProcedureRequestModel) GetExtraProperties() map[string]interface{} {
 	return nil
 }
@@ -122,6 +135,87 @@ func (c *CreateProcedureRequestModel) MarshalJSON() ([]byte, error) {
 		embed
 	}{
 		embed: embed(*c),
+	}
+	return json.Marshal(marshaler)
+}
+
+type UpdateProcedureVisibilityRequestModel struct {
+	// The procedure ID
+	ProcedureId string `json:"-" url:"-"`
+	// Branch ID to get the procedure draft from
+	BranchId string `json:"-" url:"-"`
+	// Agent ID to get the procedure draft from
+	AgentId string `json:"-" url:"-"`
+	// The condition that controls if the procedure is visible to the agent in its procedure menu. Null clears it, so the procedure is always visible.
+	Visibility *types.ProcedureVisibilityInput `json:"visibility" xml:"visibility" required:"true"`
+}
+
+func (u *UpdateProcedureVisibilityRequestModel) GetProcedureId() (value string) {
+	if u == nil {
+		return
+	}
+	return u.ProcedureId
+}
+
+func (u *UpdateProcedureVisibilityRequestModel) GetBranchId() (value string) {
+	if u == nil {
+		return
+	}
+	return u.BranchId
+}
+
+func (u *UpdateProcedureVisibilityRequestModel) GetAgentId() (value string) {
+	if u == nil {
+		return
+	}
+	return u.AgentId
+}
+
+func (u *UpdateProcedureVisibilityRequestModel) GetVisibility() (value *types.ProcedureVisibilityInput) {
+	if u == nil {
+		return
+	}
+	return u.Visibility
+}
+
+func (u *UpdateProcedureVisibilityRequestModel) SetProcedureId(procedureId string) {
+	u.ProcedureId = procedureId
+}
+
+func (u *UpdateProcedureVisibilityRequestModel) SetBranchId(branchId string) {
+	u.BranchId = branchId
+}
+
+func (u *UpdateProcedureVisibilityRequestModel) SetAgentId(agentId string) {
+	u.AgentId = agentId
+}
+
+func (u *UpdateProcedureVisibilityRequestModel) SetVisibility(visibility *types.ProcedureVisibilityInput) {
+	u.Visibility = visibility
+}
+
+func (u *UpdateProcedureVisibilityRequestModel) GetExtraProperties() map[string]interface{} {
+	return nil
+}
+
+func (u UpdateProcedureVisibilityRequestModel) String() string {
+	jsonData, err := json.MarshalIndent(u, "", "  ")
+	if err != nil {
+		return "error converting struct: UpdateProcedureVisibilityRequestModel to string"
+	}
+	return string(jsonData)
+}
+
+func (u *UpdateProcedureVisibilityRequestModel) UnmarshalJSON(data []byte) error {
+	return unmarshal.UnmarshalNullable(data, u)
+}
+
+func (u *UpdateProcedureVisibilityRequestModel) MarshalJSON() ([]byte, error) {
+	type embed UpdateProcedureVisibilityRequestModel
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
 	}
 	return json.Marshal(marshaler)
 }

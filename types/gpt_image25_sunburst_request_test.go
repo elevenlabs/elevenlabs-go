@@ -22,9 +22,10 @@ func TestGptImage25SunburstRequestRoundTrip(t *testing.T) {
     "generation_id": "value"
   },
   "quality": "low",
-  "model_id": "gpt-image-2.5-sunburst",
   "aspect_ratio": "auto",
-  "resolution": "1K"
+  "resolution": "1K",
+  "background": "transparent",
+  "model_id": "gpt-image-2.5-sunburst"
 }`
 	assertRoundTrip(t, wire, new(GptImage25SunburstRequest))
 }

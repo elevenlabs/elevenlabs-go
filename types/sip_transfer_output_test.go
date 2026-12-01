@@ -9,6 +9,13 @@ func TestSipTransferOutputRoundTrip(t *testing.T) {
 	const wire = `{
   "type": "sip_trunk",
   "config": {
+    "custom_sip_headers": [
+      {
+        "type": "static",
+        "key": "value",
+        "value": "value"
+      }
+    ],
     "transfer_destination": {
       "destination": "value",
       "type": "phone"

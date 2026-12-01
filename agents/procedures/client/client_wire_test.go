@@ -27,7 +27,6 @@ func TestListWire(t *testing.T) {
       "name": "value",
       "type": "free_form",
       "trigger": "value",
-      "has_draft": true,
       "referenced_tool_ids": [
         "value"
       ],
@@ -43,7 +42,14 @@ func TestListWire(t *testing.T) {
       "written_dynamic_variables": [
         "value"
       ],
-      "folder_parent_id": "value"
+      "folder_parent_id": "value",
+      "visibility": {
+        "expression": {
+          "type": "string_literal",
+          "value": "value"
+        }
+      },
+      "has_draft": true
     }
   ]
 }`)
@@ -72,7 +78,6 @@ func TestListWire(t *testing.T) {
       "name": "value",
       "type": "free_form",
       "trigger": "value",
-      "has_draft": true,
       "referenced_tool_ids": [
         "value"
       ],
@@ -88,7 +93,14 @@ func TestListWire(t *testing.T) {
       "written_dynamic_variables": [
         "value"
       ],
-      "folder_parent_id": "value"
+      "folder_parent_id": "value",
+      "visibility": {
+        "expression": {
+          "type": "string_literal",
+          "value": "value"
+        }
+      },
+      "has_draft": true
     }
   ]
 }`)) {
@@ -100,7 +112,6 @@ func TestListWire(t *testing.T) {
       "name": "value",
       "type": "free_form",
       "trigger": "value",
-      "has_draft": true,
       "referenced_tool_ids": [
         "value"
       ],
@@ -116,7 +127,14 @@ func TestListWire(t *testing.T) {
       "written_dynamic_variables": [
         "value"
       ],
-      "folder_parent_id": "value"
+      "folder_parent_id": "value",
+      "visibility": {
+        "expression": {
+          "type": "string_literal",
+          "value": "value"
+        }
+      },
+      "has_draft": true
     }
   ]
 }`)
@@ -351,7 +369,13 @@ func TestGetWire(t *testing.T) {
   "content": "value",
   "type": "free_form",
   "trigger": "value",
-  "folder_parent_id": "value"
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
 }`)
 
 	client := NewClient(core.NewRequestOptions(
@@ -379,7 +403,13 @@ func TestGetWire(t *testing.T) {
   "content": "value",
   "type": "free_form",
   "trigger": "value",
-  "folder_parent_id": "value"
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
   "procedure_id": "value",
@@ -388,7 +418,13 @@ func TestGetWire(t *testing.T) {
   "content": "value",
   "type": "free_form",
   "trigger": "value",
-  "folder_parent_id": "value"
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
 }`)
 	}
 
@@ -497,6 +533,143 @@ func TestRemoveWireError422(t *testing.T) {
 	))
 
 	_, err := client.Remove(context.Background(), string("value"), string("value2"), string("value3"))
+	if err == nil {
+		t.Fatal("expected an error for a 422 response")
+	}
+	var apiErr *core.APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("expected a *core.APIError, got %T: %v", err, err)
+	}
+	if apiErr.StatusCode != 422 {
+		t.Fatalf("status: got %d want %d", apiErr.StatusCode, 422)
+	}
+}
+
+func TestUpdateVisibilityWire(t *testing.T) {
+	t.Parallel()
+
+	server, recorded := serveWireAgentsProceduresClient(t, 200, `{
+  "procedure_id": "value",
+  "name": "value",
+  "content": "value",
+  "type": "free_form",
+  "trigger": "value",
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+	))
+
+	var request agents.UpdateProcedureVisibilityRequestModel
+	if err := json.Unmarshal([]byte(`{
+  "procedure_id": "value",
+  "branch_id": "value",
+  "agent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
+}`), &request); err != nil {
+		t.Fatalf("unmarshal request body: %v", err)
+	}
+	result, err := client.UpdateVisibility(context.Background(), string("value"), string("value2"), string("value3"), &request)
+	if err != nil {
+		t.Fatalf("call: %v", err)
+	}
+	gotResponse, err := json.Marshal(result)
+	if err != nil {
+		t.Fatalf("marshal result: %v", err)
+	}
+	if !wireJSONBytesEqualAgentsProceduresClient(gotResponse, []byte(`{
+  "procedure_id": "value",
+  "name": "value",
+  "content": "value",
+  "type": "free_form",
+  "trigger": "value",
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
+}`)) {
+		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "procedure_id": "value",
+  "name": "value",
+  "content": "value",
+  "type": "free_form",
+  "trigger": "value",
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
+}`)
+	}
+
+	req := receiveWireAgentsProceduresClient(t, recorded)
+	if req.Method != "PATCH" {
+		t.Fatalf("method: got %q want %q", req.Method, "PATCH")
+	}
+	if req.Path != "/v1/convai/agents/value/branches/value2/procedures/value3/visibility" {
+		t.Fatalf("path: got %q want %q", req.Path, "/v1/convai/agents/value/branches/value2/procedures/value3/visibility")
+	}
+	wantBody, err := json.Marshal(&request)
+	if err != nil {
+		t.Fatalf("marshal request body: %v", err)
+	}
+	if !wireJSONContainsAgentsProceduresClient(req.Body, wantBody) {
+		t.Fatalf("request body mismatch\n got: %s\nwant: %s", string(req.Body), string(wantBody))
+	}
+}
+
+func TestUpdateVisibilityWireError422(t *testing.T) {
+	t.Parallel()
+
+	server, _ := serveWireAgentsProceduresClient(t, 422, `{
+  "detail": [
+    {
+      "loc": [
+        "value"
+      ],
+      "msg": "value",
+      "type": "value"
+    }
+  ]
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+		option.WithMaxAttempts(1),
+	))
+
+	var request agents.UpdateProcedureVisibilityRequestModel
+	if err := json.Unmarshal([]byte(`{
+  "procedure_id": "value",
+  "branch_id": "value",
+  "agent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
+}`), &request); err != nil {
+		t.Fatalf("unmarshal request body: %v", err)
+	}
+	_, err := client.UpdateVisibility(context.Background(), string("value"), string("value2"), string("value3"), &request)
 	if err == nil {
 		t.Fatal("expected an error for a 422 response")
 	}

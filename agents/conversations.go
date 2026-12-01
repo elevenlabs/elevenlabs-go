@@ -560,6 +560,61 @@ func (s *SendConversationMessageStreamRequestInputItem) validate() error {
 	return nil
 }
 
+type StopConversationTurnRequest struct {
+	// The Conversation ID
+	ConversationId string `json:"-" url:"-"`
+	// The turn to stop. If you omit it, the endpoint stops the latest turn of the conversation. Send it so that a late stop cannot stop a newer turn.
+	TurnId *string `json:"turn_id,omitempty" xml:"turn_id,omitempty" maxLength:"20" pattern:"^[1-9][0-9]*$"`
+}
+
+func (s *StopConversationTurnRequest) GetConversationId() (value string) {
+	if s == nil {
+		return
+	}
+	return s.ConversationId
+}
+
+func (s *StopConversationTurnRequest) GetTurnId() (value *string) {
+	if s == nil {
+		return
+	}
+	return s.TurnId
+}
+
+func (s *StopConversationTurnRequest) SetConversationId(conversationId string) {
+	s.ConversationId = conversationId
+}
+
+func (s *StopConversationTurnRequest) SetTurnId(turnId *string) {
+	s.TurnId = turnId
+}
+
+func (s *StopConversationTurnRequest) GetExtraProperties() map[string]interface{} {
+	return nil
+}
+
+func (s StopConversationTurnRequest) String() string {
+	jsonData, err := json.MarshalIndent(s, "", "  ")
+	if err != nil {
+		return "error converting struct: StopConversationTurnRequest to string"
+	}
+	return string(jsonData)
+}
+
+func (s *StopConversationTurnRequest) UnmarshalJSON(data []byte) error {
+	return unmarshal.UnmarshalNullable(data, s)
+}
+
+func (s *StopConversationTurnRequest) MarshalJSON() ([]byte, error) {
+	type embed StopConversationTurnRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	return json.Marshal(marshaler)
+}
+
 type ListConversationsRequestSummaryMode string
 
 const (

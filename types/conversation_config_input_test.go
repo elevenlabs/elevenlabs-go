@@ -9,6 +9,7 @@ func TestConversationConfigInputRoundTrip(t *testing.T) {
 	const wire = `{
   "text_only": true,
   "max_duration_seconds": 123,
+  "max_duration_warning_seconds": 123,
   "client_events": [
     "conversation_initiation_metadata"
   ],
@@ -42,6 +43,7 @@ func TestConversationConfigInputRoundTrip2(t *testing.T) {
 	const wire = `{
   "text_only": true,
   "max_duration_seconds": 123,
+  "max_duration_warning_seconds": 123,
   "client_events": [
     "conversation_initiation_metadata"
   ],

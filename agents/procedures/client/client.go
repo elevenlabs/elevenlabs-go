@@ -80,3 +80,12 @@ func (c *Client) Remove(ctx context.Context, agentId string, branchId string, pr
 	}
 	return response.Body, nil
 }
+
+// Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+func (c *Client) UpdateVisibility(ctx context.Context, agentId string, branchId string, procedureId string, request *agents.UpdateProcedureVisibilityRequestModel, opts ...option.RequestOption) (*types.ProcedureDraftResponseModel, error) {
+	response, err := c.WithRawResponse.UpdateVisibility(ctx, agentId, branchId, procedureId, request, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}

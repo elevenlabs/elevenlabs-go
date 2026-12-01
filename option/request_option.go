@@ -54,7 +54,7 @@ func WithQueryParameters(queryParameters url.Values) *core.QueryParametersOption
 	}
 }
 
-// WithMaxAttempts configures the maximum number of retry attempts.
+// WithMaxAttempts configures the maximum number of attempts.
 func WithMaxAttempts(attempts uint) *core.MaxAttemptsOption {
 	return &core.MaxAttemptsOption{
 		MaxAttempts: attempts,

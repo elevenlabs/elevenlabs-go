@@ -28,7 +28,9 @@ type SpeechToTextChunkResponseModel struct {
 	AudioDurationSecs *float64 `json:"audio_duration_secs,omitempty" xml:"audio_duration_secs,omitempty"`
 	// Result of the optional transcript edit: the edited text, or an error if it could not be produced. Absent when no edit was requested. On success, both `text` and `edited_text` hold the edited transcript; compare them with the top-level `text` to see what changed.
 	EditedTranscript *SpeechToTextChunkResponseModelEditedTranscript `json:"edited_transcript,omitempty" xml:"edited_transcript,omitempty"`
-	extraProperties  map[string]interface{}
+	// Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.
+	SpeakerNames    map[string]*string `json:"speaker_names,omitempty"`
+	extraProperties map[string]interface{}
 }
 
 func (s *SpeechToTextChunkResponseModel) GetLanguageCode() (value string) {
@@ -101,6 +103,13 @@ func (s *SpeechToTextChunkResponseModel) GetEditedTranscript() (value *SpeechToT
 	return s.EditedTranscript
 }
 
+func (s *SpeechToTextChunkResponseModel) GetSpeakerNames() (value map[string]*string) {
+	if s == nil {
+		return
+	}
+	return s.SpeakerNames
+}
+
 func (s *SpeechToTextChunkResponseModel) SetLanguageCode(languageCode string) {
 	s.LanguageCode = languageCode
 }
@@ -139,6 +148,10 @@ func (s *SpeechToTextChunkResponseModel) SetAudioDurationSecs(audioDurationSecs 
 
 func (s *SpeechToTextChunkResponseModel) SetEditedTranscript(editedTranscript *SpeechToTextChunkResponseModelEditedTranscript) {
 	s.EditedTranscript = editedTranscript
+}
+
+func (s *SpeechToTextChunkResponseModel) SetSpeakerNames(speakerNames map[string]*string) {
+	s.SpeakerNames = speakerNames
 }
 
 func (s *SpeechToTextChunkResponseModel) GetExtraProperties() map[string]interface{} {

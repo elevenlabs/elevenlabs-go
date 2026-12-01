@@ -52,6 +52,9 @@ func TestConvertSpeechToTextResponseRoundTrip(t *testing.T) {
     "kind": "transcript",
     "text": "value",
     "edited_text": "value"
+  },
+  "speaker_names": {
+    "key": "value"
   }
 }`
 	assertRoundTrip(t, wire, new(ConvertSpeechToTextResponse))

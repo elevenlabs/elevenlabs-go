@@ -7,9 +7,18 @@ import (
 )
 
 type BranchSyncStatus struct {
+	// ID of the branch this branch is kept in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. The main branch unless another was chosen. While the chosen branch is archived this still names it, and main is used in its place.
+	BranchId string `json:"branch_id" xml:"branch_id" required:"true"`
 	// Latest automatic attempt to pull the synced branch's new versions in, run after each of them. Null when none has run since sync was turned on.
 	LastAttempt     *AutoRebaseAttempt `json:"last_attempt,omitempty" xml:"last_attempt,omitempty"`
 	extraProperties map[string]interface{}
+}
+
+func (b *BranchSyncStatus) GetBranchId() (value string) {
+	if b == nil {
+		return
+	}
+	return b.BranchId
 }
 
 func (b *BranchSyncStatus) GetLastAttempt() (value *AutoRebaseAttempt) {
@@ -17,6 +26,10 @@ func (b *BranchSyncStatus) GetLastAttempt() (value *AutoRebaseAttempt) {
 		return
 	}
 	return b.LastAttempt
+}
+
+func (b *BranchSyncStatus) SetBranchId(branchId string) {
+	b.BranchId = branchId
 }
 
 func (b *BranchSyncStatus) SetLastAttempt(lastAttempt *AutoRebaseAttempt) {

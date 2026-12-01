@@ -188,6 +188,15 @@ func (c *Client) GetTurn(ctx context.Context, conversationId string, turnId stri
 	return response.Body, nil
 }
 
+// Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+func (c *Client) StopTurn(ctx context.Context, conversationId string, request agents.StopConversationTurnRequest, opts ...option.RequestOption) (*types.ConversationTurn, error) {
+	response, err := c.WithRawResponse.StopTurn(ctx, conversationId, request, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Stream the events of a turn as server-sent events. Send `Last-Event-ID` to resume after an event. The server keeps events for about an hour. This endpoint is in alpha and may change.
 func (c *Client) StreamTurnEvents(ctx context.Context, conversationId string, turnId string, request *agents.StreamTurnEventsConversationsRequest, opts ...option.RequestOption) (*core.Stream[types.StreamEnvelope], error) {
 	options := core.NewRequestOptions(opts...)

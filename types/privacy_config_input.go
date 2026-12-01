@@ -19,7 +19,9 @@ type PrivacyConfigInput struct {
 	// Whether to enable zero retention mode - no PII data is stored
 	ZeroRetentionMode            *bool                               `json:"zero_retention_mode,omitempty" xml:"zero_retention_mode,omitempty"`
 	ConversationHistoryRedaction *ConversationHistoryRedactionConfig `json:"conversation_history_redaction,omitempty" xml:"conversation_history_redaction,omitempty"`
-	extraProperties              map[string]interface{}
+	// Whether an agent remembers its end users, and how much of it it carries.
+	UserMemory      *UserMemorySettingsInput `json:"user_memory,omitempty" xml:"user_memory,omitempty"`
+	extraProperties map[string]interface{}
 }
 
 func (p *PrivacyConfigInput) GetRecordVoice() (value *bool) {
@@ -71,6 +73,13 @@ func (p *PrivacyConfigInput) GetConversationHistoryRedaction() (value *Conversat
 	return p.ConversationHistoryRedaction
 }
 
+func (p *PrivacyConfigInput) GetUserMemory() (value *UserMemorySettingsInput) {
+	if p == nil {
+		return
+	}
+	return p.UserMemory
+}
+
 func (p *PrivacyConfigInput) SetRecordVoice(recordVoice *bool) {
 	p.RecordVoice = recordVoice
 }
@@ -97,6 +106,10 @@ func (p *PrivacyConfigInput) SetZeroRetentionMode(zeroRetentionMode *bool) {
 
 func (p *PrivacyConfigInput) SetConversationHistoryRedaction(conversationHistoryRedaction *ConversationHistoryRedactionConfig) {
 	p.ConversationHistoryRedaction = conversationHistoryRedaction
+}
+
+func (p *PrivacyConfigInput) SetUserMemory(userMemory *UserMemorySettingsInput) {
+	p.UserMemory = userMemory
 }
 
 func (p *PrivacyConfigInput) GetExtraProperties() map[string]interface{} {

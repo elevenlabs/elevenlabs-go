@@ -2025,6 +2025,16 @@ Get Conversation Turn
 - `conversationId` (required)
 - `turnId` (required)
 
+### `StopTurn`
+
+`POST /v1/convai/conversations/{conversation_id}/stop`
+
+Stop Conversation Turn
+
+**Parameters:**
+
+- `conversationId` (required)
+
 ### `StreamTurnEvents`
 
 `GET /v1/convai/conversations/{conversation_id}/turns/{turn_id}/events`
@@ -2559,8 +2569,8 @@ Delete File Upload
 
 **Parameters:**
 
-- `fileId` (required)
 - `conversationId` (required)
+- `fileId` (required)
 
 ### `Create`
 
@@ -2713,6 +2723,35 @@ Update Conversation Tag
 `DELETE /v1/convai/tags/{tag_id}`
 
 Delete Conversation Tag
+
+**Parameters:**
+
+- `tagId` (required)
+
+### `List1`
+
+`GET /v1/support/tags`
+
+List Ticket Tags
+
+**Parameters:**
+
+- `ids`
+- `includeArchived`
+- `pageSize`
+- `cursor`
+
+### `Create1`
+
+`POST /v1/support/tags`
+
+Create Ticket Tag
+
+### `Update1`
+
+`PATCH /v1/support/tags/{tag_id}`
+
+Update Ticket Tag
 
 **Parameters:**
 
@@ -3463,6 +3502,7 @@ Get Convai Workspace Secrets
 - `pageSize`
 - `dependencyLimit`
 - `search`
+- `includeDependencies`
 - `cursor`
 
 ### `Create`
@@ -3762,6 +3802,7 @@ List Agent Branches
 - `agentId` (required)
 - `includeArchived`
 - `limit`
+- `page`
 - `includeCommitStatus`
 
 ### `Create`
@@ -4154,6 +4195,16 @@ List Outbound Campaign Leads
 - `disposition`
 - `cursor`
 
+### `Create`
+
+`POST /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads`
+
+Add Leads To An Outbound Campaign
+
+**Parameters:**
+
+- `campaignId` (required)
+
 ### `Get`
 
 `GET /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads/{lead_id}`
@@ -4364,6 +4415,18 @@ Remove Procedure
 - `branchId` (required)
 - `procedureId` (required)
 
+### `UpdateVisibility`
+
+`PATCH /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/visibility`
+
+Update Procedure Visibility
+
+**Parameters:**
+
+- `agentId` (required)
+- `branchId` (required)
+- `procedureId` (required)
+
 ### `List1`
 
 `GET /v1/reception/customer-facing-agents/{agent_id}/procedures`
@@ -4427,6 +4490,62 @@ Run Conversation Evaluation
 **Parameters:**
 
 - `conversationId` (required)
+
+## UserMemory
+
+### `Erase`
+
+`POST /v1/convai/agents/{agent_id}/user-memory/erase`
+
+Erase User Memory
+
+**Parameters:**
+
+- `agentId` (required)
+
+### `Export`
+
+`POST /v1/convai/agents/{agent_id}/user-memory/export`
+
+Export User Memory
+
+**Parameters:**
+
+- `agentId` (required)
+
+## Facts
+
+### `Delete`
+
+`DELETE /v1/convai/agents/{agent_id}/user-memory/facts/{fact_id}`
+
+Delete User Memory Fact
+
+**Parameters:**
+
+- `agentId` (required)
+- `factId` (required)
+
+## Entities
+
+### `Delete`
+
+`DELETE /v1/convai/agents/{agent_id}/user-memory/entities/{entity_id}`
+
+Delete User Memory Entity
+
+**Parameters:**
+
+- `agentId` (required)
+- `entityId` (required)
+
+## AgentsUsers
+
+### `FindByIdentity`
+
+`POST /v1/convai/users/find-by-identity`
+
+Find Agents User By Identity
 
 ## EnvironmentVariables
 
@@ -4503,6 +4622,136 @@ Delete Environment
 **Parameters:**
 
 - `environment` (required)
+
+## Requesters
+
+### `List`
+
+`GET /v1/support/requesters`
+
+List Support Requesters
+
+**Parameters:**
+
+- `ids`
+- `pageSize`
+- `cursor`
+
+### `SyncSlack`
+
+`POST /v1/support/requesters/sync/slack`
+
+Sync Slack Requesters
+
+## SlaPolicies
+
+### `List`
+
+`GET /v1/support/sla-policies`
+
+List Ticket Sla Policies
+
+**Parameters:**
+
+- `includeArchived`
+- `pageSize`
+- `cursor`
+
+### `Create`
+
+`POST /v1/support/sla-policies`
+
+Create Ticket Sla Policy
+
+### `Get`
+
+`GET /v1/support/sla-policies/{policy_id}`
+
+Get Ticket Sla Policy
+
+**Parameters:**
+
+- `policyId` (required)
+
+### `Update`
+
+`PATCH /v1/support/sla-policies/{policy_id}`
+
+Update Ticket Sla Policy
+
+**Parameters:**
+
+- `policyId` (required)
+
+## Tickets
+
+### `List`
+
+`GET /v1/support/tickets`
+
+List Tickets
+
+**Parameters:**
+
+- `pageSize`
+- `cursor`
+- `search`
+- `status`
+- `priority`
+- `slaStatus`
+- `deadlineStatus`
+- `requesterUserId`
+- `assigneeId`
+- `tagIds`
+- `unassigned`
+- `sortBy`
+- `sortDirection`
+
+### `Create`
+
+`POST /v1/support/tickets`
+
+Create Ticket
+
+### `CreateMessage`
+
+`POST /v1/support/tickets/{ticket_id}/messages`
+
+Create Ticket Message
+
+**Parameters:**
+
+- `ticketId` (required)
+
+### `Get`
+
+`GET /v1/support/tickets/{ticket_id}`
+
+Get Ticket
+
+**Parameters:**
+
+- `ticketId` (required)
+
+### `Update`
+
+`PATCH /v1/support/tickets/{ticket_id}`
+
+Update Ticket
+
+**Parameters:**
+
+- `ticketId` (required)
+
+### `Delete`
+
+`DELETE /v1/support/tickets/{ticket_id}`
+
+Delete Ticket
+
+**Parameters:**
+
+- `ticketId` (required)
 
 ## Realtime
 
@@ -5333,6 +5582,20 @@ Delete Transfer Rule
 - `agentId` (required)
 - `ruleId` (required)
 
+## PronunciationRules
+
+### `Get`
+
+`GET /v1/reception/pronunciation-rules`
+
+Get Pronunciation Rules
+
+### `Set`
+
+`PUT /v1/reception/pronunciation-rules`
+
+Set Pronunciation Rules
+
 ## Holidays
 
 ### `List`
@@ -5495,12 +5758,24 @@ List Reseller Workspaces
 
 - `cursor`
 - `pageSize`
+- `search`
+- `sort`
 
 ### `Create`
 
 `POST /v1/reception/reseller/workspaces`
 
 Create Reseller Workspace
+
+### `Update`
+
+`PATCH /v1/reception/reseller/workspaces/{workspace_id}`
+
+Update Reseller Workspace
+
+**Parameters:**
+
+- `workspaceId` (required)
 
 ### `CompleteOnboarding`
 

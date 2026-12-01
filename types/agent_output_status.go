@@ -12,6 +12,7 @@ const (
 	AgentOutputStatusRequiresAction AgentOutputStatus = "requires_action"
 	AgentOutputStatusFailed         AgentOutputStatus = "failed"
 	AgentOutputStatusTimedOut       AgentOutputStatus = "timed_out"
+	AgentOutputStatusInterrupted    AgentOutputStatus = "interrupted"
 )
 
 func NewAgentOutputStatusFromString(s string) (AgentOutputStatus, error) {
@@ -26,6 +27,8 @@ func NewAgentOutputStatusFromString(s string) (AgentOutputStatus, error) {
 		return AgentOutputStatusFailed, nil
 	case "timed_out":
 		return AgentOutputStatusTimedOut, nil
+	case "interrupted":
+		return AgentOutputStatusInterrupted, nil
 	}
 	var t AgentOutputStatus
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

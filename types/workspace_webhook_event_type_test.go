@@ -17,6 +17,7 @@ func TestWorkspaceWebhookEventTypeVariantsRoundTrip(t *testing.T) {
 		{variant: WorkspaceWebhookEventTypeSpeechToText, wire: "\"speech_to_text\""},
 		{variant: WorkspaceWebhookEventTypeAgentQa, wire: "\"agent_qa\""},
 		{variant: WorkspaceWebhookEventTypeFlows, wire: "\"flows\""},
+		{variant: WorkspaceWebhookEventTypeSupportTicket, wire: "\"support_ticket\""},
 	}
 	for _, tc := range cases {
 		tc := tc

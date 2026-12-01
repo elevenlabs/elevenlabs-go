@@ -12,12 +12,10 @@ type ProcedureListItemResponseModel struct {
 	// Version ID of a version of the procedure. None for a procedure never versioned.
 	VersionId *string `json:"version_id,omitempty" xml:"version_id,omitempty"`
 	// Procedure name
-	Name *string        `json:"name,omitempty" xml:"name,omitempty"`
-	Type *ProcedureType `json:"type,omitempty" xml:"type,omitempty"`
+	Name *string       `json:"name,omitempty" xml:"name,omitempty"`
+	Type ProcedureType `json:"type" xml:"type" required:"true"`
 	// When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.
 	Trigger *string `json:"trigger,omitempty" xml:"trigger,omitempty"`
-	// True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.
-	HasDraft bool `json:"has_draft" xml:"has_draft" required:"true"`
 	// Tool IDs referenced in the procedure content
 	ReferencedToolIds []string `json:"referenced_tool_ids,omitempty" xml:"referenced_tool_ids,omitempty"`
 	// Knowledge base IDs referenced in the procedure content
@@ -29,7 +27,11 @@ type ProcedureListItemResponseModel struct {
 	// Dynamic variable names written by Update state steps
 	WrittenDynamicVariables []string `json:"written_dynamic_variables,omitempty" xml:"written_dynamic_variables,omitempty"`
 	// Procedure ID of the folder this procedure is placed in. None means root.
-	FolderParentId  *string `json:"folder_parent_id,omitempty" xml:"folder_parent_id,omitempty"`
+	FolderParentId *string `json:"folder_parent_id,omitempty" xml:"folder_parent_id,omitempty"`
+	// The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+	Visibility *ProcedureVisibilityOutput `json:"visibility,omitempty" xml:"visibility,omitempty"`
+	// True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.
+	HasDraft        bool `json:"has_draft" xml:"has_draft" required:"true"`
 	extraProperties map[string]interface{}
 }
 
@@ -54,7 +56,7 @@ func (p *ProcedureListItemResponseModel) GetName() (value *string) {
 	return p.Name
 }
 
-func (p *ProcedureListItemResponseModel) GetType() (value *ProcedureType) {
+func (p *ProcedureListItemResponseModel) GetType() (value ProcedureType) {
 	if p == nil {
 		return
 	}
@@ -66,13 +68,6 @@ func (p *ProcedureListItemResponseModel) GetTrigger() (value *string) {
 		return
 	}
 	return p.Trigger
-}
-
-func (p *ProcedureListItemResponseModel) GetHasDraft() (value bool) {
-	if p == nil {
-		return
-	}
-	return p.HasDraft
 }
 
 func (p *ProcedureListItemResponseModel) GetReferencedToolIds() (value []string) {
@@ -117,6 +112,20 @@ func (p *ProcedureListItemResponseModel) GetFolderParentId() (value *string) {
 	return p.FolderParentId
 }
 
+func (p *ProcedureListItemResponseModel) GetVisibility() (value *ProcedureVisibilityOutput) {
+	if p == nil {
+		return
+	}
+	return p.Visibility
+}
+
+func (p *ProcedureListItemResponseModel) GetHasDraft() (value bool) {
+	if p == nil {
+		return
+	}
+	return p.HasDraft
+}
+
 func (p *ProcedureListItemResponseModel) SetProcedureId(procedureId string) {
 	p.ProcedureId = procedureId
 }
@@ -129,16 +138,12 @@ func (p *ProcedureListItemResponseModel) SetName(name *string) {
 	p.Name = name
 }
 
-func (p *ProcedureListItemResponseModel) SetType(type_ *ProcedureType) {
+func (p *ProcedureListItemResponseModel) SetType(type_ ProcedureType) {
 	p.Type = type_
 }
 
 func (p *ProcedureListItemResponseModel) SetTrigger(trigger *string) {
 	p.Trigger = trigger
-}
-
-func (p *ProcedureListItemResponseModel) SetHasDraft(hasDraft bool) {
-	p.HasDraft = hasDraft
 }
 
 func (p *ProcedureListItemResponseModel) SetReferencedToolIds(referencedToolIds []string) {
@@ -163,6 +168,14 @@ func (p *ProcedureListItemResponseModel) SetWrittenDynamicVariables(writtenDynam
 
 func (p *ProcedureListItemResponseModel) SetFolderParentId(folderParentId *string) {
 	p.FolderParentId = folderParentId
+}
+
+func (p *ProcedureListItemResponseModel) SetVisibility(visibility *ProcedureVisibilityOutput) {
+	p.Visibility = visibility
+}
+
+func (p *ProcedureListItemResponseModel) SetHasDraft(hasDraft bool) {
+	p.HasDraft = hasDraft
 }
 
 func (p *ProcedureListItemResponseModel) GetExtraProperties() map[string]interface{} {

@@ -19,9 +19,13 @@ type ResellerWorkspaceSummary struct {
 	ChargeCustomer *bool `json:"charge_customer,omitempty" xml:"charge_customer,omitempty"`
 	// A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.
 	HasPaymentIssue *bool `json:"has_payment_issue,omitempty" xml:"has_payment_issue,omitempty"`
+	// The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.
+	OwnerEmail *string `json:"owner_email,omitempty" xml:"owner_email,omitempty"`
 	// When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.
 	OnboardingCompletedAtUnix *int `json:"onboarding_completed_at_unix,omitempty" xml:"onboarding_completed_at_unix,omitempty"`
-	extraProperties           map[string]interface{}
+	// Your own key-value pairs for the workspace.
+	Metadata        map[string]string `json:"metadata,omitempty"`
+	extraProperties map[string]interface{}
 }
 
 func (r *ResellerWorkspaceSummary) GetWorkspaceId() (value string) {
@@ -87,11 +91,25 @@ func (r *ResellerWorkspaceSummary) GetHasPaymentIssue() (value *bool) {
 	return r.HasPaymentIssue
 }
 
+func (r *ResellerWorkspaceSummary) GetOwnerEmail() (value *string) {
+	if r == nil {
+		return
+	}
+	return r.OwnerEmail
+}
+
 func (r *ResellerWorkspaceSummary) GetOnboardingCompletedAtUnix() (value *int) {
 	if r == nil {
 		return
 	}
 	return r.OnboardingCompletedAtUnix
+}
+
+func (r *ResellerWorkspaceSummary) GetMetadata() (value map[string]string) {
+	if r == nil {
+		return
+	}
+	return r.Metadata
 }
 
 func (r *ResellerWorkspaceSummary) SetWorkspaceId(workspaceId string) {
@@ -130,8 +148,16 @@ func (r *ResellerWorkspaceSummary) SetHasPaymentIssue(hasPaymentIssue *bool) {
 	r.HasPaymentIssue = hasPaymentIssue
 }
 
+func (r *ResellerWorkspaceSummary) SetOwnerEmail(ownerEmail *string) {
+	r.OwnerEmail = ownerEmail
+}
+
 func (r *ResellerWorkspaceSummary) SetOnboardingCompletedAtUnix(onboardingCompletedAtUnix *int) {
 	r.OnboardingCompletedAtUnix = onboardingCompletedAtUnix
+}
+
+func (r *ResellerWorkspaceSummary) SetMetadata(metadata map[string]string) {
+	r.Metadata = metadata
 }
 
 func (r *ResellerWorkspaceSummary) GetExtraProperties() map[string]interface{} {

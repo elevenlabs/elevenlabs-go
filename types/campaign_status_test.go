@@ -13,6 +13,7 @@ func TestCampaignStatusVariantsRoundTrip(t *testing.T) {
 		wire    string
 	}
 	cases := []enumCase{
+		{variant: CampaignStatusDraft, wire: "\"draft\""},
 		{variant: CampaignStatusActive, wire: "\"active\""},
 		{variant: CampaignStatusPaused, wire: "\"paused\""},
 		{variant: CampaignStatusStopping, wire: "\"stopping\""},

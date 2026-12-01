@@ -25,7 +25,10 @@ func TestGetConvAiSettingsResponseModelRoundTrip(t *testing.T) {
   "can_use_mcp_servers": true,
   "rag_retention_period_days": 30,
   "conversation_embedding_retention_days": 123,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 123
+  }
 }`
 	assertRoundTrip(t, wire, new(GetConvAiSettingsResponseModel))
 }

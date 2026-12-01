@@ -22,7 +22,7 @@ func WithHTTPHeader(httpHeader http.Header) *core.HTTPHeaderOption {
 	return option.WithHTTPHeader(httpHeader)
 }
 
-// WithMaxAttempts configures the maximum number of retry attempts.
+// WithMaxAttempts configures the maximum number of attempts.
 func WithMaxAttempts(attempts uint) *core.MaxAttemptsOption {
 	return option.WithMaxAttempts(attempts)
 }

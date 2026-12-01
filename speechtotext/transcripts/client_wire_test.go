@@ -64,6 +64,9 @@ func TestGetWire(t *testing.T) {
     "kind": "transcript",
     "text": "value",
     "edited_text": "value"
+  },
+  "speaker_names": {
+    "key": "value"
   }
 }`)
 
@@ -125,6 +128,9 @@ func TestGetWire(t *testing.T) {
     "kind": "transcript",
     "text": "value",
     "edited_text": "value"
+  },
+  "speaker_names": {
+    "key": "value"
   }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
@@ -173,6 +179,9 @@ func TestGetWire(t *testing.T) {
     "kind": "transcript",
     "text": "value",
     "edited_text": "value"
+  },
+  "speaker_names": {
+    "key": "value"
   }
 }`)
 	}

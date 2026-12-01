@@ -43,6 +43,7 @@ func TestConversationInitiationClientDataSourceInfoSourceVariantsRoundTrip(t *te
 		{variant: ConversationInitiationClientDataSourceInfoSourceGenesysBotConnector, wire: "\"genesys_bot_connector\""},
 		{variant: ConversationInitiationClientDataSourceInfoSourceSubagentTool, wire: "\"subagent_tool\""},
 		{variant: ConversationInitiationClientDataSourceInfoSourceAgentMessagesApi, wire: "\"agent_messages_api\""},
+		{variant: ConversationInitiationClientDataSourceInfoSourceWebsocketApi, wire: "\"websocket_api\""},
 	}
 	for _, tc := range cases {
 		tc := tc

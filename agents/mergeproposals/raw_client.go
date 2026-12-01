@@ -78,7 +78,7 @@ func (r *RawClient) List(ctx context.Context, agentId string, request *agents.Li
 	}, nil
 }
 
-// Record a request to merge a source branch into a target branch. Anyone with edit access can open one; merging it later is gated on write access to the target branch, so this is how a change reaches a protected branch the author cannot merge into themselves.
+// Create a request to merge a source branch into a target branch. Callers with only propose access can open a proposal from a branch they own into its parent. Merging requires write access to the target branch.
 func (r *RawClient) Create(ctx context.Context, agentId string, request *agents.BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost, opts ...option.RequestOption) (*core.Response[*types.CreateAgentMergeProposalResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(

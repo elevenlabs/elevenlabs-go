@@ -19,7 +19,9 @@ type ObjectJsonSchemaPropertyInput struct {
 	Required            []string                                                 `json:"required,omitempty" xml:"required,omitempty"`
 	Properties          map[string]*ObjectJsonSchemaPropertyInputPropertiesValue `json:"properties,omitempty"`
 	RequiredConstraints *RequiredConstraints                                     `json:"required_constraints,omitempty" xml:"required_constraints,omitempty"`
-	extraProperties     map[string]interface{}
+	// Makes the object a map: the LLM may add keys beyond `properties`, and each of their values follows this schema, which the LLM must fill. Only for an LLM-provided nested object; ignored on a tool's top-level schema.
+	AdditionalProperties *ObjectJsonSchemaPropertyInputAdditionalProperties `json:"additional_properties,omitempty" xml:"additional_properties,omitempty"`
+	extraProperties      map[string]interface{}
 }
 
 func (o *ObjectJsonSchemaPropertyInput) GetPropertyKind() (value *ObjectJsonSchemaPropertyInputPropertyKind) {
@@ -85,6 +87,13 @@ func (o *ObjectJsonSchemaPropertyInput) GetRequiredConstraints() (value *Require
 	return o.RequiredConstraints
 }
 
+func (o *ObjectJsonSchemaPropertyInput) GetAdditionalProperties() (value *ObjectJsonSchemaPropertyInputAdditionalProperties) {
+	if o == nil {
+		return
+	}
+	return o.AdditionalProperties
+}
+
 func (o *ObjectJsonSchemaPropertyInput) SetPropertyKind(propertyKind *ObjectJsonSchemaPropertyInputPropertyKind) {
 	o.PropertyKind = propertyKind
 }
@@ -119,6 +128,10 @@ func (o *ObjectJsonSchemaPropertyInput) SetProperties(properties map[string]*Obj
 
 func (o *ObjectJsonSchemaPropertyInput) SetRequiredConstraints(requiredConstraints *RequiredConstraints) {
 	o.RequiredConstraints = requiredConstraints
+}
+
+func (o *ObjectJsonSchemaPropertyInput) SetAdditionalProperties(additionalProperties *ObjectJsonSchemaPropertyInputAdditionalProperties) {
+	o.AdditionalProperties = additionalProperties
 }
 
 func (o *ObjectJsonSchemaPropertyInput) GetExtraProperties() map[string]interface{} {

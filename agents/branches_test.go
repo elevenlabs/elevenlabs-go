@@ -63,7 +63,8 @@ func TestBodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchRoundTri
   "description": "value",
   "is_archived": true,
   "protection_status": "writer_perms_required",
-  "auto_rebase": true
+  "auto_rebase": true,
+  "sync_branch_id": "value"
 }`
 	assertRoundTrip(t, wire, new(BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch))
 }

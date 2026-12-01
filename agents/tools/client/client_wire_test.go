@@ -139,6 +139,21 @@ func TestListWire(t *testing.T) {
                   ]
                 }
               ]
+            },
+            "additional_properties": {
+              "type": "boolean",
+              "description": "value",
+              "enum": [
+                "value"
+              ],
+              "is_system_provided": true,
+              "dynamic_variable": "value",
+              "allowed_values": {
+                "dynamic_variable": "value"
+              },
+              "allowed_values_dynamic_variable": "value",
+              "constant_value": "value",
+              "is_omitted": true
             }
           },
           "response_body_schema": {
@@ -184,6 +199,21 @@ func TestListWire(t *testing.T) {
                   ]
                 }
               ]
+            },
+            "additional_properties": {
+              "type": "boolean",
+              "description": "value",
+              "enum": [
+                "value"
+              ],
+              "is_system_provided": true,
+              "dynamic_variable": "value",
+              "allowed_values": {
+                "dynamic_variable": "value"
+              },
+              "allowed_values_dynamic_variable": "value",
+              "constant_value": "value",
+              "is_omitted": true
             }
           },
           "response_filter": {
@@ -384,6 +414,21 @@ func TestListWire(t *testing.T) {
                   ]
                 }
               ]
+            },
+            "additional_properties": {
+              "type": "boolean",
+              "description": "value",
+              "enum": [
+                "value"
+              ],
+              "is_system_provided": true,
+              "dynamic_variable": "value",
+              "allowed_values": {
+                "dynamic_variable": "value"
+              },
+              "allowed_values_dynamic_variable": "value",
+              "constant_value": "value",
+              "is_omitted": true
             }
           },
           "response_body_schema": {
@@ -429,6 +474,21 @@ func TestListWire(t *testing.T) {
                   ]
                 }
               ]
+            },
+            "additional_properties": {
+              "type": "boolean",
+              "description": "value",
+              "enum": [
+                "value"
+              ],
+              "is_system_provided": true,
+              "dynamic_variable": "value",
+              "allowed_values": {
+                "dynamic_variable": "value"
+              },
+              "allowed_values_dynamic_variable": "value",
+              "constant_value": "value",
+              "is_omitted": true
             }
           },
           "response_filter": {
@@ -602,6 +662,21 @@ func TestListWire(t *testing.T) {
                   ]
                 }
               ]
+            },
+            "additional_properties": {
+              "type": "boolean",
+              "description": "value",
+              "enum": [
+                "value"
+              ],
+              "is_system_provided": true,
+              "dynamic_variable": "value",
+              "allowed_values": {
+                "dynamic_variable": "value"
+              },
+              "allowed_values_dynamic_variable": "value",
+              "constant_value": "value",
+              "is_omitted": true
             }
           },
           "response_body_schema": {
@@ -647,6 +722,21 @@ func TestListWire(t *testing.T) {
                   ]
                 }
               ]
+            },
+            "additional_properties": {
+              "type": "boolean",
+              "description": "value",
+              "enum": [
+                "value"
+              ],
+              "is_system_provided": true,
+              "dynamic_variable": "value",
+              "allowed_values": {
+                "dynamic_variable": "value"
+              },
+              "allowed_values_dynamic_variable": "value",
+              "constant_value": "value",
+              "is_omitted": true
             }
           },
           "response_filter": {
@@ -897,6 +987,21 @@ func TestCreateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -942,6 +1047,21 @@ func TestCreateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {
@@ -1115,6 +1235,21 @@ func TestCreateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -1161,6 +1296,21 @@ func TestCreateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {
@@ -1326,6 +1476,21 @@ func TestCreateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -1371,6 +1536,21 @@ func TestCreateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {
@@ -1538,6 +1718,21 @@ func TestCreateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -1583,6 +1778,21 @@ func TestCreateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {
@@ -1789,6 +1999,21 @@ func TestCreateWireError422(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -1835,6 +2060,21 @@ func TestCreateWireError422(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {
@@ -2008,6 +2248,21 @@ func TestGetWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -2053,6 +2308,21 @@ func TestGetWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {
@@ -2237,6 +2507,21 @@ func TestGetWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -2282,6 +2567,21 @@ func TestGetWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {
@@ -2449,6 +2749,21 @@ func TestGetWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -2494,6 +2809,21 @@ func TestGetWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {
@@ -2715,6 +3045,21 @@ func TestUpdateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -2760,6 +3105,21 @@ func TestUpdateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {
@@ -2933,6 +3293,21 @@ func TestUpdateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -2979,6 +3354,21 @@ func TestUpdateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {
@@ -3144,6 +3534,21 @@ func TestUpdateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -3189,6 +3594,21 @@ func TestUpdateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {
@@ -3356,6 +3776,21 @@ func TestUpdateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -3401,6 +3836,21 @@ func TestUpdateWire(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {
@@ -3607,6 +4057,21 @@ func TestUpdateWireError422(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_body_schema": {
@@ -3653,6 +4118,21 @@ func TestUpdateWireError422(t *testing.T) {
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "type": "boolean",
+          "description": "value",
+          "enum": [
+            "value"
+          ],
+          "is_system_provided": true,
+          "dynamic_variable": "value",
+          "allowed_values": {
+            "dynamic_variable": "value"
+          },
+          "allowed_values_dynamic_variable": "value",
+          "constant_value": "value",
+          "is_omitted": true
         }
       },
       "response_filter": {

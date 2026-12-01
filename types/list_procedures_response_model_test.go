@@ -14,7 +14,6 @@ func TestListProceduresResponseModelRoundTrip(t *testing.T) {
       "name": "value",
       "type": "free_form",
       "trigger": "value",
-      "has_draft": true,
       "referenced_tool_ids": [
         "value"
       ],
@@ -30,7 +29,14 @@ func TestListProceduresResponseModelRoundTrip(t *testing.T) {
       "written_dynamic_variables": [
         "value"
       ],
-      "folder_parent_id": "value"
+      "folder_parent_id": "value",
+      "visibility": {
+        "expression": {
+          "type": "string_literal",
+          "value": "value"
+        }
+      },
+      "has_draft": true
     }
   ]
 }`

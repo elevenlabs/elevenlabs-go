@@ -22,7 +22,20 @@ func TestReceptionProvisionResellerWorkspaceRequestRoundTrip(t *testing.T) {
     }
   ],
   "complete_onboarding": true,
+  "metadata": {
+    "key": "value"
+  },
   "idempotency_key": "value"
 }`
 	assertRoundTrip(t, wire, new(ReceptionProvisionResellerWorkspaceRequest))
+}
+
+func TestUpdateResellerWorkspaceRequestRoundTrip(t *testing.T) {
+	t.Parallel()
+	const wire = `{
+  "metadata": {
+    "key": "value"
+  }
+}`
+	assertRoundTrip(t, wire, new(UpdateResellerWorkspaceRequest))
 }

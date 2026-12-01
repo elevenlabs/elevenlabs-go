@@ -25,7 +25,13 @@ func TestGetWire(t *testing.T) {
   "content": "value",
   "type": "free_form",
   "trigger": "value",
-  "folder_parent_id": "value"
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
 }`)
 
 	client := NewClient(core.NewRequestOptions(
@@ -46,7 +52,13 @@ func TestGetWire(t *testing.T) {
   "content": "value",
   "type": "free_form",
   "trigger": "value",
-  "folder_parent_id": "value"
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
   "procedure_id": "value",
@@ -54,7 +66,13 @@ func TestGetWire(t *testing.T) {
   "content": "value",
   "type": "free_form",
   "trigger": "value",
-  "folder_parent_id": "value"
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
 }`)
 	}
 
@@ -109,7 +127,13 @@ func TestUpdateWire(t *testing.T) {
   "content": "value",
   "type": "free_form",
   "trigger": "value",
-  "folder_parent_id": "value"
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
 }`)
 
 	client := NewClient(core.NewRequestOptions(
@@ -142,7 +166,13 @@ func TestUpdateWire(t *testing.T) {
   "content": "value",
   "type": "free_form",
   "trigger": "value",
-  "folder_parent_id": "value"
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
   "procedure_id": "value",
@@ -150,7 +180,13 @@ func TestUpdateWire(t *testing.T) {
   "content": "value",
   "type": "free_form",
   "trigger": "value",
-  "folder_parent_id": "value"
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
 }`)
 	}
 

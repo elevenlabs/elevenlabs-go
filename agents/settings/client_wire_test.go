@@ -38,7 +38,10 @@ func TestGetWire(t *testing.T) {
   "can_use_mcp_servers": true,
   "rag_retention_period_days": 30,
   "conversation_embedding_retention_days": 123,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 123
+  }
 }`)
 
 	client := NewClient(core.NewRequestOptions(
@@ -72,7 +75,10 @@ func TestGetWire(t *testing.T) {
   "can_use_mcp_servers": true,
   "rag_retention_period_days": 30,
   "conversation_embedding_retention_days": 123,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 123
+  }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
   "conversation_initiation_client_data_webhook": {
@@ -93,7 +99,10 @@ func TestGetWire(t *testing.T) {
   "can_use_mcp_servers": true,
   "rag_retention_period_days": 30,
   "conversation_embedding_retention_days": 123,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 123
+  }
 }`)
 	}
 
@@ -161,7 +170,10 @@ func TestUpdateWire(t *testing.T) {
   "can_use_mcp_servers": true,
   "rag_retention_period_days": 30,
   "conversation_embedding_retention_days": 123,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 123
+  }
 }`)
 
 	client := NewClient(core.NewRequestOptions(
@@ -188,7 +200,10 @@ func TestUpdateWire(t *testing.T) {
   "can_use_mcp_servers": true,
   "rag_retention_period_days": 30,
   "conversation_embedding_retention_days": 123,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 123
+  }
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
@@ -219,7 +234,10 @@ func TestUpdateWire(t *testing.T) {
   "can_use_mcp_servers": true,
   "rag_retention_period_days": 30,
   "conversation_embedding_retention_days": 123,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 123
+  }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
   "conversation_initiation_client_data_webhook": {
@@ -240,7 +258,10 @@ func TestUpdateWire(t *testing.T) {
   "can_use_mcp_servers": true,
   "rag_retention_period_days": 30,
   "conversation_embedding_retention_days": 123,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 123
+  }
 }`)
 	}
 
@@ -300,7 +321,10 @@ func TestUpdateWireError422(t *testing.T) {
   "can_use_mcp_servers": true,
   "rag_retention_period_days": 30,
   "conversation_embedding_retention_days": 123,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 123
+  }
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}

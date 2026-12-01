@@ -156,7 +156,7 @@ func (r *RawClient) Get(ctx context.Context, agentId string, branchId string, op
 	}, nil
 }
 
-// Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+// Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
 func (r *RawClient) Update(ctx context.Context, agentId string, branchId string, request *agents.BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch, opts ...option.RequestOption) (*core.Response[*types.AgentBranchResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
@@ -342,7 +342,7 @@ func (r *RawClient) PreviewRebase(ctx context.Context, agentId string, branchId 
 	}, nil
 }
 
-// Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports.
+// Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
 func (r *RawClient) Rebase(ctx context.Context, agentId string, branchId string, request *agents.BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost, opts ...option.RequestOption) (*core.Response[any], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(

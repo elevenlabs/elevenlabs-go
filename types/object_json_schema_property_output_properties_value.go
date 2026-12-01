@@ -100,7 +100,7 @@ func (o *ObjectJsonSchemaPropertyOutputPropertiesValue) UnmarshalJSON(data []byt
 		o.LiteralJsonSchemaProperty = valueLiteralJsonSchemaProperty
 		return nil
 	}
-	if hasAnyKey("description", "dynamic_variable", "constant_value", "is_omitted", "type", "required", "properties", "required_constraints") {
+	if hasAnyKey("description", "dynamic_variable", "constant_value", "is_omitted", "type", "required", "properties", "required_constraints", "additional_properties") {
 		var valueObjectJsonSchemaPropertyOutput *ObjectJsonSchemaPropertyOutput
 		if err := json.Unmarshal(data, &valueObjectJsonSchemaPropertyOutput); err == nil {
 			o.typ = "ObjectJsonSchemaPropertyOutput"

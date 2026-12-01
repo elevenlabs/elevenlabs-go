@@ -121,6 +121,46 @@ func (r *RawClient) Create(ctx context.Context, request *reception.ReceptionProv
 	}, nil
 }
 
+// Update a customer workspace. Only the fields sent are changed.
+func (r *RawClient) Update(ctx context.Context, workspaceId string, request *reception.UpdateResellerWorkspaceRequest, opts ...option.RequestOption) (*core.Response[*types.ResellerWorkspaceSummary], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.elevenlabs.io",
+	)
+	endpointURL := internal.EncodeURL(baseURL+"/v1/reception/reseller/workspaces/%v", workspaceId)
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	headers.Add("Content-Type", "application/json")
+	var response types.ResellerWorkspaceSummary
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodPatch,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Request:         request,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*types.ResellerWorkspaceSummary]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       &response,
+	}, nil
+}
+
 // Finish setting up the workspace: create its receptionist and assistant from the business profile, reusing a receptionist from a setup already started, and connect your phone number, if you supply one. Safe to retry.
 func (r *RawClient) CompleteOnboarding(ctx context.Context, workspaceId string, opts ...option.RequestOption) (*core.Response[*types.ResellerWorkspaceOnboardingResponse], error) {
 	options := core.NewRequestOptions(opts...)

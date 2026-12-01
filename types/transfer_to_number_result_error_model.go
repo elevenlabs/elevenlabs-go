@@ -7,10 +7,11 @@ import (
 )
 
 type TransferToNumberResultErrorModel struct {
-	Status          *string `json:"status,omitempty" xml:"status,omitempty"`
-	Error           string  `json:"error" xml:"error" required:"true"`
-	Details         *string `json:"details,omitempty" xml:"details,omitempty"`
-	extraProperties map[string]interface{}
+	Status                      *string `json:"status,omitempty" xml:"status,omitempty"`
+	Error                       string  `json:"error" xml:"error" required:"true"`
+	Details                     *string `json:"details,omitempty" xml:"details,omitempty"`
+	ConferenceTransferSipCallId *string `json:"conference_transfer_sip_call_id,omitempty" xml:"conference_transfer_sip_call_id,omitempty"`
+	extraProperties             map[string]interface{}
 }
 
 func (t *TransferToNumberResultErrorModel) GetStatus() (value *string) {
@@ -34,6 +35,13 @@ func (t *TransferToNumberResultErrorModel) GetDetails() (value *string) {
 	return t.Details
 }
 
+func (t *TransferToNumberResultErrorModel) GetConferenceTransferSipCallId() (value *string) {
+	if t == nil {
+		return
+	}
+	return t.ConferenceTransferSipCallId
+}
+
 func (t *TransferToNumberResultErrorModel) SetStatus(status *string) {
 	t.Status = status
 }
@@ -44,6 +52,10 @@ func (t *TransferToNumberResultErrorModel) SetError(error string) {
 
 func (t *TransferToNumberResultErrorModel) SetDetails(details *string) {
 	t.Details = details
+}
+
+func (t *TransferToNumberResultErrorModel) SetConferenceTransferSipCallId(conferenceTransferSipCallId *string) {
+	t.ConferenceTransferSipCallId = conferenceTransferSipCallId
 }
 
 func (t *TransferToNumberResultErrorModel) GetExtraProperties() map[string]interface{} {

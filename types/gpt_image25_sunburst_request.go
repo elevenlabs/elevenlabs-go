@@ -19,12 +19,14 @@ type GptImage25SunburstRequest struct {
 	Mask *ImageReference `json:"mask,omitempty" xml:"mask,omitempty"`
 	// The quality of the output image.
 	Quality *GptImage25SunburstRequestQuality `json:"quality,omitempty" xml:"quality,omitempty"`
-	// The model to use for the generation.
-	modelId string
 	// The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
 	AspectRatio *GptImage25SunburstRequestAspectRatio `json:"aspect_ratio,omitempty" xml:"aspect_ratio,omitempty"`
 	// The resolution of the output image.
-	Resolution      *GptImage25SunburstRequestResolution `json:"resolution,omitempty" xml:"resolution,omitempty"`
+	Resolution *GptImage25SunburstRequestResolution `json:"resolution,omitempty" xml:"resolution,omitempty"`
+	// The background of the output image. With `auto`, the model picks the background that suits the image.
+	Background *GptImage1RequestBackground `json:"background,omitempty" xml:"background,omitempty"`
+	// The model to use for the generation.
+	modelId         string
 	extraProperties map[string]interface{}
 }
 
@@ -77,6 +79,13 @@ func (g *GptImage25SunburstRequest) GetResolution() (value *GptImage25SunburstRe
 	return g.Resolution
 }
 
+func (g *GptImage25SunburstRequest) GetBackground() (value *GptImage1RequestBackground) {
+	if g == nil {
+		return
+	}
+	return g.Background
+}
+
 func (g *GptImage25SunburstRequest) SetWebhook(webhook *WebhookTarget) {
 	g.Webhook = webhook
 }
@@ -103,6 +112,10 @@ func (g *GptImage25SunburstRequest) SetAspectRatio(aspectRatio *GptImage25Sunbur
 
 func (g *GptImage25SunburstRequest) SetResolution(resolution *GptImage25SunburstRequestResolution) {
 	g.Resolution = resolution
+}
+
+func (g *GptImage25SunburstRequest) SetBackground(background *GptImage1RequestBackground) {
+	g.Background = background
 }
 
 func (g *GptImage25SunburstRequest) ModelId() string {

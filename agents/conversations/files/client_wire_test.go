@@ -46,8 +46,8 @@ func TestDeleteWire(t *testing.T) {
 	if req.Method != "DELETE" {
 		t.Fatalf("method: got %q want %q", req.Method, "DELETE")
 	}
-	if req.Path != "/v1/convai/conversations/value2/files/value" {
-		t.Fatalf("path: got %q want %q", req.Path, "/v1/convai/conversations/value2/files/value")
+	if req.Path != "/v1/convai/conversations/value/files/value2" {
+		t.Fatalf("path: got %q want %q", req.Path, "/v1/convai/conversations/value/files/value2")
 	}
 }
 

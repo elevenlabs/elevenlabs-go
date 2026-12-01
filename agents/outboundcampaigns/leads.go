@@ -1,10 +1,75 @@
 package outboundcampaigns
 
 import (
+	"encoding/json"
 	"fmt"
+	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
 	types "github.com/elevenlabs/elevenlabs-go/types"
 	big "math/big"
 )
+
+type AddLeadsRequest struct {
+	CampaignId string `json:"-" url:"-"`
+	// Who to add. A recipient whose `id` the campaign already has is skipped, so retrying a request with ids is safe. Recipients without an `id` are always added.
+	Recipients []*types.SubmitCampaignRecipient `json:"recipients" xml:"recipients" required:"true" minItems:"1" maxItems:"10000"`
+}
+
+func (a *AddLeadsRequest) GetCampaignId() (value string) {
+	if a == nil {
+		return
+	}
+	return a.CampaignId
+}
+
+func (a *AddLeadsRequest) GetRecipients() (value []*types.SubmitCampaignRecipient) {
+	if a == nil {
+		return
+	}
+	return a.Recipients
+}
+
+func (a *AddLeadsRequest) SetCampaignId(campaignId string) {
+	a.CampaignId = campaignId
+}
+
+func (a *AddLeadsRequest) SetRecipients(recipients []*types.SubmitCampaignRecipient) {
+	a.Recipients = recipients
+}
+
+func (a *AddLeadsRequest) GetExtraProperties() map[string]interface{} {
+	return nil
+}
+
+func (a AddLeadsRequest) String() string {
+	jsonData, err := json.MarshalIndent(a, "", "  ")
+	if err != nil {
+		return "error converting struct: AddLeadsRequest to string"
+	}
+	return string(jsonData)
+}
+
+func (a *AddLeadsRequest) UnmarshalJSON(data []byte) error {
+	if err := unmarshal.ValidateRequiredJSONKeys(data, a); err != nil {
+		return err
+	}
+	type alias AddLeadsRequest
+	var tmp alias
+	if err := json.Unmarshal(data, &tmp); err != nil {
+		return err
+	}
+	*a = AddLeadsRequest(tmp)
+	return nil
+}
+
+func (a *AddLeadsRequest) MarshalJSON() ([]byte, error) {
+	type embed AddLeadsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	return json.Marshal(marshaler)
+}
 
 type ListLeadsRequestStatus string
 

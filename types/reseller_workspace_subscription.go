@@ -13,6 +13,8 @@ import (
 // instead.
 type ResellerWorkspaceSubscription struct {
 	TierId string `json:"tier_id" xml:"tier_id" required:"true"`
+	// Price frozen at grant for the current billing cadence, not the live catalog price.
+	SubscriptionPriceUsd *float64 `json:"subscription_price_usd,omitempty" xml:"subscription_price_usd,omitempty"`
 	// Cadence being billed. None only for a subscription mid-provisioning.
 	BillingPeriod *ResellerWorkspaceSubscriptionBillingPeriod `json:"billing_period" xml:"billing_period" required:"true"`
 	// When the current period ends, and so when a deferred change lands.
@@ -31,6 +33,13 @@ func (r *ResellerWorkspaceSubscription) GetTierId() (value string) {
 		return
 	}
 	return r.TierId
+}
+
+func (r *ResellerWorkspaceSubscription) GetSubscriptionPriceUsd() (value *float64) {
+	if r == nil {
+		return
+	}
+	return r.SubscriptionPriceUsd
 }
 
 func (r *ResellerWorkspaceSubscription) GetBillingPeriod() (value *ResellerWorkspaceSubscriptionBillingPeriod) {
@@ -70,6 +79,10 @@ func (r *ResellerWorkspaceSubscription) GetPendingDowngradeAtUnix() (value *int)
 
 func (r *ResellerWorkspaceSubscription) SetTierId(tierId string) {
 	r.TierId = tierId
+}
+
+func (r *ResellerWorkspaceSubscription) SetSubscriptionPriceUsd(subscriptionPriceUsd *float64) {
+	r.SubscriptionPriceUsd = subscriptionPriceUsd
 }
 
 func (r *ResellerWorkspaceSubscription) SetBillingPeriod(billingPeriod *ResellerWorkspaceSubscriptionBillingPeriod) {

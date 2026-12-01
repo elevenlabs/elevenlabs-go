@@ -21,6 +21,7 @@ func TestWebhookUsageTypeVariantsRoundTrip(t *testing.T) {
 		{variant: WebhookUsageTypeConvAiAlerting, wire: "\"ConvAI Alerting\""},
 		{variant: WebhookUsageTypeFlows, wire: "\"Flows\""},
 		{variant: WebhookUsageTypeDubbing, wire: "\"Dubbing\""},
+		{variant: WebhookUsageTypeSupportTickets, wire: "\"Support Tickets\""},
 	}
 	for _, tc := range cases {
 		tc := tc
