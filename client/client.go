@@ -8,6 +8,7 @@ import (
 	"github.com/elevenlabs/elevenlabs-go/audionative"
 	"github.com/elevenlabs/elevenlabs-go/contentprovenance"
 	"github.com/elevenlabs/elevenlabs-go/core"
+	customersupportclient "github.com/elevenlabs/elevenlabs-go/customersupport/client"
 	dubbingclient "github.com/elevenlabs/elevenlabs-go/dubbing/client"
 	"github.com/elevenlabs/elevenlabs-go/environments"
 	"github.com/elevenlabs/elevenlabs-go/environmentvariables"
@@ -78,6 +79,7 @@ type Client struct {
 	Flows                      *flowsclient.Client
 	Assets                     *assets.Client
 	Reception                  *receptionclient.Client
+	CustomerSupport            *customersupportclient.Client
 	TextToDialogueMultiContext *texttodialoguemulticontext.Client
 	TextToSpeechMultiContext   *texttospeechmulticontext.Client
 	Subtitling                 *subtitling.Client
@@ -128,6 +130,7 @@ func NewClient(opts ...option.RequestOption) *Client {
 		Flows:                      flowsclient.NewClient(options),
 		Assets:                     assets.NewClient(options),
 		Reception:                  receptionclient.NewClient(options),
+		CustomerSupport:            customersupportclient.NewClient(options),
 		TextToDialogueMultiContext: texttodialoguemulticontext.NewClient(options),
 		TextToSpeechMultiContext:   texttospeechmulticontext.NewClient(options),
 		Subtitling:                 subtitling.NewClient(options),
