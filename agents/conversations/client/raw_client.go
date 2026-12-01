@@ -524,3 +524,43 @@ func (r *RawClient) GetTurn(ctx context.Context, conversationId string, turnId s
 		Body:       &response,
 	}, nil
 }
+
+// Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+func (r *RawClient) StopTurn(ctx context.Context, conversationId string, request agents.StopConversationTurnRequest, opts ...option.RequestOption) (*core.Response[*types.ConversationTurn], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.elevenlabs.io",
+	)
+	endpointURL := internal.EncodeURL(baseURL+"/v1/convai/conversations/%v/stop", conversationId)
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	headers.Add("Content-Type", "application/json")
+	var response types.ConversationTurn
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodPost,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Request:         request,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*types.ConversationTurn]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       &response,
+	}, nil
+}

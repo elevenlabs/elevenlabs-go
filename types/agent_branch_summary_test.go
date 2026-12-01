@@ -17,6 +17,7 @@ func TestAgentBranchSummaryRoundTrip(t *testing.T) {
   "protection_status": "writer_perms_required",
   "auto_rebase": true,
   "sync_status": {
+    "branch_id": "value",
     "last_attempt": {
       "outcome": "succeeded",
       "attempted_at": 123
@@ -32,6 +33,7 @@ func TestAgentBranchSummaryRoundTrip(t *testing.T) {
   },
   "current_live_percentage": 9.99,
   "parent_branch_id": "value",
+  "base_branch_id": "value",
   "draft_exists": true,
   "draft_created_at": 123,
   "draft_is_behind_tip": true,

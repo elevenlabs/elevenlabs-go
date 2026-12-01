@@ -101,7 +101,7 @@ func (a *ArrayJsonSchemaPropertyInputItems) UnmarshalJSON(data []byte) error {
 		a.LiteralJsonSchemaProperty = valueLiteralJsonSchemaProperty
 		return nil
 	}
-	if hasAnyKey("property_kind", "description", "dynamic_variable", "constant_value", "is_omitted", "type", "required", "properties", "required_constraints") {
+	if hasAnyKey("property_kind", "description", "dynamic_variable", "constant_value", "is_omitted", "type", "required", "properties", "required_constraints", "additional_properties") {
 		var valueObjectJsonSchemaPropertyInput *ObjectJsonSchemaPropertyInput
 		if err := json.Unmarshal(data, &valueObjectJsonSchemaPropertyInput); err == nil {
 			a.typ = "ObjectJsonSchemaPropertyInput"

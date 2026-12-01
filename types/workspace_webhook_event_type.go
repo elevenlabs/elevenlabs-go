@@ -11,6 +11,7 @@ const (
 	WorkspaceWebhookEventTypeSpeechToText              WorkspaceWebhookEventType = "speech_to_text"
 	WorkspaceWebhookEventTypeAgentQa                   WorkspaceWebhookEventType = "agent_qa"
 	WorkspaceWebhookEventTypeFlows                     WorkspaceWebhookEventType = "flows"
+	WorkspaceWebhookEventTypeSupportTicket             WorkspaceWebhookEventType = "support_ticket"
 )
 
 func NewWorkspaceWebhookEventTypeFromString(s string) (WorkspaceWebhookEventType, error) {
@@ -23,6 +24,8 @@ func NewWorkspaceWebhookEventTypeFromString(s string) (WorkspaceWebhookEventType
 		return WorkspaceWebhookEventTypeAgentQa, nil
 	case "flows":
 		return WorkspaceWebhookEventTypeFlows, nil
+	case "support_ticket":
+		return WorkspaceWebhookEventTypeSupportTicket, nil
 	}
 	var t WorkspaceWebhookEventType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

@@ -69,7 +69,7 @@ func (r *RawClient) Get(ctx context.Context, conversationId string, fileId strin
 }
 
 // Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
-func (r *RawClient) Delete(ctx context.Context, fileId string, conversationId string, opts ...option.RequestOption) (*core.Response[*types.ConvAiFileUploadResponseModel], error) {
+func (r *RawClient) Delete(ctx context.Context, conversationId string, fileId string, opts ...option.RequestOption) (*core.Response[*types.ConvAiFileUploadResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,

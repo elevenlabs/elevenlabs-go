@@ -11,6 +11,8 @@ type ConversationConfigInput struct {
 	TextOnly *bool `json:"text_only,omitempty" xml:"text_only,omitempty"`
 	// The maximum duration of a conversation in seconds
 	MaxDurationSeconds *int `json:"max_duration_seconds,omitempty" xml:"max_duration_seconds,omitempty"`
+	// How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.
+	MaxDurationWarningSeconds *int `json:"max_duration_warning_seconds,omitempty" xml:"max_duration_warning_seconds,omitempty" min:"1"`
 	// The events that will be sent to the client
 	ClientEvents []ClientEvent    `json:"client_events,omitempty" xml:"client_events,omitempty"`
 	FileInput    *FileInputConfig `json:"file_input,omitempty" xml:"file_input,omitempty"`
@@ -38,6 +40,13 @@ func (c *ConversationConfigInput) GetMaxDurationSeconds() (value *int) {
 		return
 	}
 	return c.MaxDurationSeconds
+}
+
+func (c *ConversationConfigInput) GetMaxDurationWarningSeconds() (value *int) {
+	if c == nil {
+		return
+	}
+	return c.MaxDurationWarningSeconds
 }
 
 func (c *ConversationConfigInput) GetClientEvents() (value []ClientEvent) {
@@ -95,6 +104,10 @@ func (c *ConversationConfigInput) SetTextOnly(textOnly *bool) {
 
 func (c *ConversationConfigInput) SetMaxDurationSeconds(maxDurationSeconds *int) {
 	c.MaxDurationSeconds = maxDurationSeconds
+}
+
+func (c *ConversationConfigInput) SetMaxDurationWarningSeconds(maxDurationWarningSeconds *int) {
+	c.MaxDurationWarningSeconds = maxDurationWarningSeconds
 }
 
 func (c *ConversationConfigInput) SetClientEvents(clientEvents []ClientEvent) {

@@ -15,6 +15,7 @@ const (
 	WebhookUsageTypeConvAiAlerting             WebhookUsageType = "ConvAI Alerting"
 	WebhookUsageTypeFlows                      WebhookUsageType = "Flows"
 	WebhookUsageTypeDubbing                    WebhookUsageType = "Dubbing"
+	WebhookUsageTypeSupportTickets             WebhookUsageType = "Support Tickets"
 )
 
 func NewWebhookUsageTypeFromString(s string) (WebhookUsageType, error) {
@@ -35,6 +36,8 @@ func NewWebhookUsageTypeFromString(s string) (WebhookUsageType, error) {
 		return WebhookUsageTypeFlows, nil
 	case "Dubbing":
 		return WebhookUsageTypeDubbing, nil
+	case "Support Tickets":
+		return WebhookUsageTypeSupportTickets, nil
 	}
 	var t WebhookUsageType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

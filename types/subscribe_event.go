@@ -9,6 +9,7 @@ type SubscribeEvent struct {
 	ConversationInitiationMetadata *ConversationInitiationMetadata
 	AgentResponseComplete          *AgentResponseComplete
 	ContextUsage                   *ContextUsage
+	AgentSpeaker                   *AgentSpeaker
 	McpToolCall                    *McpToolCall
 	ClientError                    *ClientError
 	GuardrailTriggered             *GuardrailTriggered
@@ -58,6 +59,16 @@ func (s *SubscribeEvent) GetContextUsage() *ContextUsage {
 		return nil
 	}
 	return s.ContextUsage
+}
+
+func (s *SubscribeEvent) GetAgentSpeaker() *AgentSpeaker {
+	if s == nil {
+		return nil
+	}
+	if s.AgentSpeaker == nil {
+		return nil
+	}
+	return s.AgentSpeaker
 }
 
 func (s *SubscribeEvent) GetMcpToolCall() *McpToolCall {
@@ -279,6 +290,15 @@ func (s *SubscribeEvent) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if hasLiteral("type", "agent_speaker") {
+		matchedLiteral = true
+		var valueAgentSpeakerLiteral *AgentSpeaker
+		if err := json.Unmarshal(data, &valueAgentSpeakerLiteral); err == nil {
+			s.typ = "AgentSpeaker"
+			s.AgentSpeaker = valueAgentSpeakerLiteral
+			return nil
+		}
+	}
 	if hasLiteral("type", "mcp_tool_call") {
 		matchedLiteral = true
 		var valueMcpToolCallLiteral *McpToolCall
@@ -462,6 +482,12 @@ func (s *SubscribeEvent) UnmarshalJSON(data []byte) error {
 		s.ContextUsage = valueContextUsage
 		return nil
 	}
+	var valueAgentSpeaker *AgentSpeaker
+	if err := json.Unmarshal(data, &valueAgentSpeaker); err == nil {
+		s.typ = "AgentSpeaker"
+		s.AgentSpeaker = valueAgentSpeaker
+		return nil
+	}
 	var valueMcpToolCall *McpToolCall
 	if err := json.Unmarshal(data, &valueMcpToolCall); err == nil {
 		s.typ = "McpToolCall"
@@ -583,6 +609,9 @@ func (s SubscribeEvent) MarshalJSON() ([]byte, error) {
 	if s.typ == "ContextUsage" || s.ContextUsage != nil {
 		return json.Marshal(s.ContextUsage)
 	}
+	if s.typ == "AgentSpeaker" || s.AgentSpeaker != nil {
+		return json.Marshal(s.AgentSpeaker)
+	}
 	if s.typ == "McpToolCall" || s.McpToolCall != nil {
 		return json.Marshal(s.McpToolCall)
 	}
@@ -644,6 +673,7 @@ type SubscribeEventVisitor interface {
 	VisitConversationInitiationMetadata(*ConversationInitiationMetadata) error
 	VisitAgentResponseComplete(*AgentResponseComplete) error
 	VisitContextUsage(*ContextUsage) error
+	VisitAgentSpeaker(*AgentSpeaker) error
 	VisitMcpToolCall(*McpToolCall) error
 	VisitClientError(*ClientError) error
 	VisitGuardrailTriggered(*GuardrailTriggered) error
@@ -673,6 +703,9 @@ func (s *SubscribeEvent) Accept(visitor SubscribeEventVisitor) error {
 	}
 	if s.typ == "ContextUsage" || s.ContextUsage != nil {
 		return visitor.VisitContextUsage(s.ContextUsage)
+	}
+	if s.typ == "AgentSpeaker" || s.AgentSpeaker != nil {
+		return visitor.VisitAgentSpeaker(s.AgentSpeaker)
 	}
 	if s.typ == "McpToolCall" || s.McpToolCall != nil {
 		return visitor.VisitMcpToolCall(s.McpToolCall)

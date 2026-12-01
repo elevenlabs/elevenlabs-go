@@ -42,8 +42,8 @@ func (c *Client) Get(ctx context.Context, conversationId string, fileId string, 
 }
 
 // Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.
-func (c *Client) Delete(ctx context.Context, fileId string, conversationId string, opts ...option.RequestOption) (*types.ConvAiFileUploadResponseModel, error) {
-	response, err := c.WithRawResponse.Delete(ctx, fileId, conversationId, opts...)
+func (c *Client) Delete(ctx context.Context, conversationId string, fileId string, opts ...option.RequestOption) (*types.ConvAiFileUploadResponseModel, error) {
+	response, err := c.WithRawResponse.Delete(ctx, conversationId, fileId, opts...)
 	if err != nil {
 		return nil, err
 	}

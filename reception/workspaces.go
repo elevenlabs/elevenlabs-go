@@ -3,7 +3,7 @@ package reception
 import (
 	"encoding/json"
 	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
-	"github.com/elevenlabs/elevenlabs-go/types"
+	types "github.com/elevenlabs/elevenlabs-go/types"
 	big "math/big"
 )
 
@@ -21,6 +21,8 @@ type ReceptionProvisionResellerWorkspaceRequest struct {
 	Members []*types.TeamInviteRequest `json:"members,omitempty" xml:"members,omitempty" maxItems:"100"`
 	// Finish setup right away, as `POST /v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding` does. Best-effort: `onboarding_completed_at_unix` stays null on failure, and that call can be retried.
 	CompleteOnboarding *bool `json:"complete_onboarding,omitempty" xml:"complete_onboarding,omitempty"`
+	// Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.
+	Metadata map[string]string `json:"metadata,omitempty"`
 	// Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
 	IdempotencyKey *string `json:"idempotency_key,omitempty" xml:"idempotency_key,omitempty" maxLength:"255"`
 }
@@ -74,6 +76,13 @@ func (r *ReceptionProvisionResellerWorkspaceRequest) GetCompleteOnboarding() (va
 	return r.CompleteOnboarding
 }
 
+func (r *ReceptionProvisionResellerWorkspaceRequest) GetMetadata() (value map[string]string) {
+	if r == nil {
+		return
+	}
+	return r.Metadata
+}
+
 func (r *ReceptionProvisionResellerWorkspaceRequest) GetIdempotencyKey() (value *string) {
 	if r == nil {
 		return
@@ -109,6 +118,10 @@ func (r *ReceptionProvisionResellerWorkspaceRequest) SetCompleteOnboarding(compl
 	r.CompleteOnboarding = completeOnboarding
 }
 
+func (r *ReceptionProvisionResellerWorkspaceRequest) SetMetadata(metadata map[string]string) {
+	r.Metadata = metadata
+}
+
 func (r *ReceptionProvisionResellerWorkspaceRequest) SetIdempotencyKey(idempotencyKey *string) {
 	r.IdempotencyKey = idempotencyKey
 }
@@ -139,14 +152,82 @@ func (r *ReceptionProvisionResellerWorkspaceRequest) MarshalJSON() ([]byte, erro
 	return json.Marshal(marshaler)
 }
 
+type UpdateResellerWorkspaceRequest struct {
+	// ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+	WorkspaceId string `json:"-" url:"-"`
+	// Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.
+	Metadata map[string]string `json:"metadata,omitempty"`
+}
+
+func (u *UpdateResellerWorkspaceRequest) GetWorkspaceId() (value string) {
+	if u == nil {
+		return
+	}
+	return u.WorkspaceId
+}
+
+func (u *UpdateResellerWorkspaceRequest) GetMetadata() (value map[string]string) {
+	if u == nil {
+		return
+	}
+	return u.Metadata
+}
+
+func (u *UpdateResellerWorkspaceRequest) SetWorkspaceId(workspaceId string) {
+	u.WorkspaceId = workspaceId
+}
+
+func (u *UpdateResellerWorkspaceRequest) SetMetadata(metadata map[string]string) {
+	u.Metadata = metadata
+}
+
+func (u *UpdateResellerWorkspaceRequest) GetExtraProperties() map[string]interface{} {
+	return nil
+}
+
+func (u UpdateResellerWorkspaceRequest) String() string {
+	jsonData, err := json.MarshalIndent(u, "", "  ")
+	if err != nil {
+		return "error converting struct: UpdateResellerWorkspaceRequest to string"
+	}
+	return string(jsonData)
+}
+
+func (u *UpdateResellerWorkspaceRequest) UnmarshalJSON(data []byte) error {
+	if err := unmarshal.ValidateRequiredJSONKeys(data, u); err != nil {
+		return err
+	}
+	type alias UpdateResellerWorkspaceRequest
+	var tmp alias
+	if err := json.Unmarshal(data, &tmp); err != nil {
+		return err
+	}
+	*u = UpdateResellerWorkspaceRequest(tmp)
+	return nil
+}
+
+func (u *UpdateResellerWorkspaceRequest) MarshalJSON() ([]byte, error) {
+	type embed UpdateResellerWorkspaceRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	return json.Marshal(marshaler)
+}
+
 var (
 	listWorkspacesRequestFieldCursor   = big.NewInt(1 << 0)
 	listWorkspacesRequestFieldPageSize = big.NewInt(1 << 1)
+	listWorkspacesRequestFieldSearch   = big.NewInt(1 << 2)
+	listWorkspacesRequestFieldSort     = big.NewInt(1 << 3)
 )
 
 type ListWorkspacesRequest struct {
-	Cursor   *string `json:"-" url:"cursor,omitempty"`
-	PageSize *int    `json:"-" url:"page_size,omitempty"`
+	Cursor   *string                      `json:"-" url:"cursor,omitempty"`
+	PageSize *int                         `json:"-" url:"page_size,omitempty"`
+	Search   *string                      `json:"-" url:"search,omitempty"`
+	Sort     *types.ResellerWorkspaceSort `json:"-" url:"sort,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -171,4 +252,18 @@ func (l *ListWorkspacesRequest) SetCursor(cursor *string) {
 func (l *ListWorkspacesRequest) SetPageSize(pageSize *int) {
 	l.PageSize = pageSize
 	l.require(listWorkspacesRequestFieldPageSize)
+}
+
+// SetSearch sets the Search field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListWorkspacesRequest) SetSearch(search *string) {
+	l.Search = search
+	l.require(listWorkspacesRequestFieldSearch)
+}
+
+// SetSort sets the Sort field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListWorkspacesRequest) SetSort(sort *types.ResellerWorkspaceSort) {
+	l.Sort = sort
+	l.require(listWorkspacesRequestFieldSort)
 }

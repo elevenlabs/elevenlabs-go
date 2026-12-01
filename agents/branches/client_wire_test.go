@@ -37,6 +37,7 @@ func TestListWire(t *testing.T) {
       "protection_status": "writer_perms_required",
       "auto_rebase": true,
       "sync_status": {
+        "branch_id": "value",
         "last_attempt": {
           "outcome": "succeeded",
           "attempted_at": 123
@@ -52,6 +53,7 @@ func TestListWire(t *testing.T) {
       },
       "current_live_percentage": 9.99,
       "parent_branch_id": "value",
+      "base_branch_id": "value",
       "draft_exists": true,
       "draft_created_at": 123,
       "draft_is_behind_tip": true,
@@ -69,10 +71,12 @@ func TestListWire(t *testing.T) {
 
 	includeArchivedValue := bool(true)
 	limitValue := int(100)
+	pageValue := int(123)
 	includeCommitStatusValue := bool(true)
 	request := &agents.ListBranchesRequest{
 		IncludeArchived:     &includeArchivedValue,
 		Limit:               &limitValue,
+		Page:                &pageValue,
 		IncludeCommitStatus: &includeCommitStatusValue,
 	}
 	result, err := client.List(context.Background(), string("value"), request)
@@ -101,6 +105,7 @@ func TestListWire(t *testing.T) {
       "protection_status": "writer_perms_required",
       "auto_rebase": true,
       "sync_status": {
+        "branch_id": "value",
         "last_attempt": {
           "outcome": "succeeded",
           "attempted_at": 123
@@ -116,6 +121,7 @@ func TestListWire(t *testing.T) {
       },
       "current_live_percentage": 9.99,
       "parent_branch_id": "value",
+      "base_branch_id": "value",
       "draft_exists": true,
       "draft_created_at": 123,
       "draft_is_behind_tip": true,
@@ -144,6 +150,7 @@ func TestListWire(t *testing.T) {
       "protection_status": "writer_perms_required",
       "auto_rebase": true,
       "sync_status": {
+        "branch_id": "value",
         "last_attempt": {
           "outcome": "succeeded",
           "attempted_at": 123
@@ -159,6 +166,7 @@ func TestListWire(t *testing.T) {
       },
       "current_live_percentage": 9.99,
       "parent_branch_id": "value",
+      "base_branch_id": "value",
       "draft_exists": true,
       "draft_created_at": 123,
       "draft_is_behind_tip": true,
@@ -183,6 +191,9 @@ func TestListWire(t *testing.T) {
 	}
 	if got := req.Query.Get("limit"); got != "100" {
 		t.Fatalf("query %s: got %q want %q", "limit", got, "100")
+	}
+	if got := req.Query.Get("page"); got != "123" {
+		t.Fatalf("query %s: got %q want %q", "page", got, "123")
 	}
 	if got := req.Query.Get("include_commit_status"); got != "true" {
 		t.Fatalf("query %s: got %q want %q", "include_commit_status", got, "true")
@@ -211,10 +222,12 @@ func TestListWireError422(t *testing.T) {
 
 	includeArchivedValue := bool(true)
 	limitValue := int(100)
+	pageValue := int(123)
 	includeCommitStatusValue := bool(true)
 	request := &agents.ListBranchesRequest{
 		IncludeArchived:     &includeArchivedValue,
 		Limit:               &limitValue,
+		Page:                &pageValue,
 		IncludeCommitStatus: &includeCommitStatusValue,
 	}
 	_, err := client.List(context.Background(), string("value"), request)
@@ -425,6 +438,7 @@ func TestGetWire(t *testing.T) {
   "protection_status": "writer_perms_required",
   "auto_rebase": true,
   "sync_status": {
+    "branch_id": "value",
     "last_attempt": {
       "outcome": "succeeded",
       "attempted_at": 123
@@ -504,6 +518,7 @@ func TestGetWire(t *testing.T) {
   "protection_status": "writer_perms_required",
   "auto_rebase": true,
   "sync_status": {
+    "branch_id": "value",
     "last_attempt": {
       "outcome": "succeeded",
       "attempted_at": 123
@@ -570,6 +585,7 @@ func TestGetWire(t *testing.T) {
   "protection_status": "writer_perms_required",
   "auto_rebase": true,
   "sync_status": {
+    "branch_id": "value",
     "last_attempt": {
       "outcome": "succeeded",
       "attempted_at": 123
@@ -683,6 +699,7 @@ func TestUpdateWire(t *testing.T) {
   "protection_status": "writer_perms_required",
   "auto_rebase": true,
   "sync_status": {
+    "branch_id": "value",
     "last_attempt": {
       "outcome": "succeeded",
       "attempted_at": 123
@@ -751,7 +768,8 @@ func TestUpdateWire(t *testing.T) {
   "description": "value",
   "is_archived": true,
   "protection_status": "writer_perms_required",
-  "auto_rebase": true
+  "auto_rebase": true,
+  "sync_branch_id": "value"
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
@@ -774,6 +792,7 @@ func TestUpdateWire(t *testing.T) {
   "protection_status": "writer_perms_required",
   "auto_rebase": true,
   "sync_status": {
+    "branch_id": "value",
     "last_attempt": {
       "outcome": "succeeded",
       "attempted_at": 123
@@ -840,6 +859,7 @@ func TestUpdateWire(t *testing.T) {
   "protection_status": "writer_perms_required",
   "auto_rebase": true,
   "sync_status": {
+    "branch_id": "value",
     "last_attempt": {
       "outcome": "succeeded",
       "attempted_at": 123
@@ -941,7 +961,8 @@ func TestUpdateWireError422(t *testing.T) {
   "description": "value",
   "is_archived": true,
   "protection_status": "writer_perms_required",
-  "auto_rebase": true
+  "auto_rebase": true,
+  "sync_branch_id": "value"
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
@@ -1056,6 +1077,7 @@ func TestPreviewMergeWire(t *testing.T) {
     "conversation": {
       "text_only": true,
       "max_duration_seconds": 123,
+      "max_duration_warning_seconds": 123,
       "client_events": [
         "conversation_initiation_metadata"
       ],
@@ -1237,6 +1259,21 @@ func TestPreviewMergeWire(t *testing.T) {
                     ]
                   }
                 ]
+              },
+              "additional_properties": {
+                "type": "boolean",
+                "description": "value",
+                "enum": [
+                  "value"
+                ],
+                "is_system_provided": true,
+                "dynamic_variable": "value",
+                "allowed_values": {
+                  "dynamic_variable": "value"
+                },
+                "allowed_values_dynamic_variable": "value",
+                "constant_value": "value",
+                "is_omitted": true
               }
             }
           }
@@ -1607,6 +1644,21 @@ func TestPreviewMergeWire(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_body_schema": {
@@ -1653,6 +1705,21 @@ func TestPreviewMergeWire(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_filter": {
@@ -1758,17 +1825,30 @@ func TestPreviewMergeWire(t *testing.T) {
         "start_call": "value",
         "start_chat": "value",
         "new_call": "value",
+        "resume_call": "value",
         "end_call": "value",
+        "end_chat": "value",
         "mute_microphone": "value",
         "change_language": "value",
         "collapse": "value",
         "expand": "value",
+        "expand_widget": "value",
+        "collapse_widget": "value",
+        "dismiss": "value",
+        "open_chat": "value",
         "copied": "value",
         "accept_terms": "value",
         "dismiss_terms": "value",
+        "end_chat_confirmation_title": "value",
+        "end_chat_confirmation_description": "value",
+        "end_call_confirmation_title": "value",
+        "end_call_confirmation_description": "value",
+        "end_call_confirm": "value",
+        "cancel_end_confirmation": "value",
         "listening_status": "value",
         "speaking_status": "value",
         "connecting_status": "value",
+        "reconnecting_status": "value",
         "chatting_status": "value",
         "queue_waiting_status": "value",
         "queue_waiting_status_short": "value",
@@ -1792,6 +1872,8 @@ func TestPreviewMergeWire(t *testing.T) {
         "send_message": "value",
         "text_mode": "value",
         "voice_mode": "value",
+        "voice_mode_label": "value",
+        "text_mode_label": "value",
         "switched_to_text_mode": "value",
         "switched_to_voice_mode": "value",
         "copy": "value",
@@ -1807,7 +1889,12 @@ func TestPreviewMergeWire(t *testing.T) {
         "file_too_large": "value",
         "file_limit_reached": "value",
         "typing_indicator": "value",
-        "rich_content_unavailable": "value"
+        "thinking_status": "value",
+        "rich_content_unavailable": "value",
+        "carousel_previous": "value",
+        "carousel_next": "value",
+        "new_message": "value",
+        "new_messages": "value"
       },
       "styles": {
         "base": "value",
@@ -1835,6 +1922,7 @@ func TestPreviewMergeWire(t *testing.T) {
       "end_confirmation_enabled": true,
       "mobile_fullscreen": true,
       "transcript_speech_sync_enabled": true,
+      "layout": "default",
       "language_selector": true,
       "supports_text_only": true,
       "custom_avatar_path": "value",
@@ -1845,17 +1933,30 @@ func TestPreviewMergeWire(t *testing.T) {
             "start_call": "value",
             "start_chat": "value",
             "new_call": "value",
+            "resume_call": "value",
             "end_call": "value",
+            "end_chat": "value",
             "mute_microphone": "value",
             "change_language": "value",
             "collapse": "value",
             "expand": "value",
+            "expand_widget": "value",
+            "collapse_widget": "value",
+            "dismiss": "value",
+            "open_chat": "value",
             "copied": "value",
             "accept_terms": "value",
             "dismiss_terms": "value",
+            "end_chat_confirmation_title": "value",
+            "end_chat_confirmation_description": "value",
+            "end_call_confirmation_title": "value",
+            "end_call_confirmation_description": "value",
+            "end_call_confirm": "value",
+            "cancel_end_confirmation": "value",
             "listening_status": "value",
             "speaking_status": "value",
             "connecting_status": "value",
+            "reconnecting_status": "value",
             "chatting_status": "value",
             "queue_waiting_status": "value",
             "queue_waiting_status_short": "value",
@@ -1879,6 +1980,8 @@ func TestPreviewMergeWire(t *testing.T) {
             "send_message": "value",
             "text_mode": "value",
             "voice_mode": "value",
+            "voice_mode_label": "value",
+            "text_mode_label": "value",
             "switched_to_text_mode": "value",
             "switched_to_voice_mode": "value",
             "copy": "value",
@@ -1894,7 +1997,12 @@ func TestPreviewMergeWire(t *testing.T) {
             "file_too_large": "value",
             "file_limit_reached": "value",
             "typing_indicator": "value",
-            "rich_content_unavailable": "value"
+            "thinking_status": "value",
+            "rich_content_unavailable": "value",
+            "carousel_previous": "value",
+            "carousel_next": "value",
+            "new_message": "value",
+            "new_messages": "value"
           },
           "text_contents_translation": {
             "source": {
@@ -2137,6 +2245,17 @@ func TestPreviewMergeWire(t *testing.T) {
         "excluded_data_collection_ids": [
           "value"
         ]
+      },
+      "user_memory": {
+        "enabled": true,
+        "scale": "minimal",
+        "identity_policy": {
+          "rules": [
+            {
+              "verification_method": "unverified"
+            }
+          ]
+        }
       }
     },
     "trust_context": "unknown",
@@ -2276,7 +2395,13 @@ func TestPreviewMergeWire(t *testing.T) {
       "written_dynamic_variables": [
         "value"
       ],
-      "folder_parent_id": "value"
+      "folder_parent_id": "value",
+      "visibility": {
+        "expression": {
+          "type": "string_literal",
+          "value": "value"
+        }
+      }
     }
   },
   "default_hold_audio_url": "value",
@@ -2414,6 +2539,7 @@ func TestPreviewMergeWire(t *testing.T) {
     "conversation": {
       "text_only": true,
       "max_duration_seconds": 123,
+      "max_duration_warning_seconds": 123,
       "client_events": [
         "conversation_initiation_metadata"
       ],
@@ -2595,6 +2721,21 @@ func TestPreviewMergeWire(t *testing.T) {
                     ]
                   }
                 ]
+              },
+              "additional_properties": {
+                "type": "boolean",
+                "description": "value",
+                "enum": [
+                  "value"
+                ],
+                "is_system_provided": true,
+                "dynamic_variable": "value",
+                "allowed_values": {
+                  "dynamic_variable": "value"
+                },
+                "allowed_values_dynamic_variable": "value",
+                "constant_value": "value",
+                "is_omitted": true
               }
             }
           }
@@ -2965,6 +3106,21 @@ func TestPreviewMergeWire(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_body_schema": {
@@ -3011,6 +3167,21 @@ func TestPreviewMergeWire(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_filter": {
@@ -3116,17 +3287,30 @@ func TestPreviewMergeWire(t *testing.T) {
         "start_call": "value",
         "start_chat": "value",
         "new_call": "value",
+        "resume_call": "value",
         "end_call": "value",
+        "end_chat": "value",
         "mute_microphone": "value",
         "change_language": "value",
         "collapse": "value",
         "expand": "value",
+        "expand_widget": "value",
+        "collapse_widget": "value",
+        "dismiss": "value",
+        "open_chat": "value",
         "copied": "value",
         "accept_terms": "value",
         "dismiss_terms": "value",
+        "end_chat_confirmation_title": "value",
+        "end_chat_confirmation_description": "value",
+        "end_call_confirmation_title": "value",
+        "end_call_confirmation_description": "value",
+        "end_call_confirm": "value",
+        "cancel_end_confirmation": "value",
         "listening_status": "value",
         "speaking_status": "value",
         "connecting_status": "value",
+        "reconnecting_status": "value",
         "chatting_status": "value",
         "queue_waiting_status": "value",
         "queue_waiting_status_short": "value",
@@ -3150,6 +3334,8 @@ func TestPreviewMergeWire(t *testing.T) {
         "send_message": "value",
         "text_mode": "value",
         "voice_mode": "value",
+        "voice_mode_label": "value",
+        "text_mode_label": "value",
         "switched_to_text_mode": "value",
         "switched_to_voice_mode": "value",
         "copy": "value",
@@ -3165,7 +3351,12 @@ func TestPreviewMergeWire(t *testing.T) {
         "file_too_large": "value",
         "file_limit_reached": "value",
         "typing_indicator": "value",
-        "rich_content_unavailable": "value"
+        "thinking_status": "value",
+        "rich_content_unavailable": "value",
+        "carousel_previous": "value",
+        "carousel_next": "value",
+        "new_message": "value",
+        "new_messages": "value"
       },
       "styles": {
         "base": "value",
@@ -3193,6 +3384,7 @@ func TestPreviewMergeWire(t *testing.T) {
       "end_confirmation_enabled": true,
       "mobile_fullscreen": true,
       "transcript_speech_sync_enabled": true,
+      "layout": "default",
       "language_selector": true,
       "supports_text_only": true,
       "custom_avatar_path": "value",
@@ -3203,17 +3395,30 @@ func TestPreviewMergeWire(t *testing.T) {
             "start_call": "value",
             "start_chat": "value",
             "new_call": "value",
+            "resume_call": "value",
             "end_call": "value",
+            "end_chat": "value",
             "mute_microphone": "value",
             "change_language": "value",
             "collapse": "value",
             "expand": "value",
+            "expand_widget": "value",
+            "collapse_widget": "value",
+            "dismiss": "value",
+            "open_chat": "value",
             "copied": "value",
             "accept_terms": "value",
             "dismiss_terms": "value",
+            "end_chat_confirmation_title": "value",
+            "end_chat_confirmation_description": "value",
+            "end_call_confirmation_title": "value",
+            "end_call_confirmation_description": "value",
+            "end_call_confirm": "value",
+            "cancel_end_confirmation": "value",
             "listening_status": "value",
             "speaking_status": "value",
             "connecting_status": "value",
+            "reconnecting_status": "value",
             "chatting_status": "value",
             "queue_waiting_status": "value",
             "queue_waiting_status_short": "value",
@@ -3237,6 +3442,8 @@ func TestPreviewMergeWire(t *testing.T) {
             "send_message": "value",
             "text_mode": "value",
             "voice_mode": "value",
+            "voice_mode_label": "value",
+            "text_mode_label": "value",
             "switched_to_text_mode": "value",
             "switched_to_voice_mode": "value",
             "copy": "value",
@@ -3252,7 +3459,12 @@ func TestPreviewMergeWire(t *testing.T) {
             "file_too_large": "value",
             "file_limit_reached": "value",
             "typing_indicator": "value",
-            "rich_content_unavailable": "value"
+            "thinking_status": "value",
+            "rich_content_unavailable": "value",
+            "carousel_previous": "value",
+            "carousel_next": "value",
+            "new_message": "value",
+            "new_messages": "value"
           },
           "text_contents_translation": {
             "source": {
@@ -3495,6 +3707,17 @@ func TestPreviewMergeWire(t *testing.T) {
         "excluded_data_collection_ids": [
           "value"
         ]
+      },
+      "user_memory": {
+        "enabled": true,
+        "scale": "minimal",
+        "identity_policy": {
+          "rules": [
+            {
+              "verification_method": "unverified"
+            }
+          ]
+        }
       }
     },
     "trust_context": "unknown",
@@ -3634,7 +3857,13 @@ func TestPreviewMergeWire(t *testing.T) {
       "written_dynamic_variables": [
         "value"
       ],
-      "folder_parent_id": "value"
+      "folder_parent_id": "value",
+      "visibility": {
+        "expression": {
+          "type": "string_literal",
+          "value": "value"
+        }
+      }
     }
   },
   "default_hold_audio_url": "value",
@@ -3752,6 +3981,7 @@ func TestPreviewMergeWire(t *testing.T) {
     "conversation": {
       "text_only": true,
       "max_duration_seconds": 123,
+      "max_duration_warning_seconds": 123,
       "client_events": [
         "conversation_initiation_metadata"
       ],
@@ -3933,6 +4163,21 @@ func TestPreviewMergeWire(t *testing.T) {
                     ]
                   }
                 ]
+              },
+              "additional_properties": {
+                "type": "boolean",
+                "description": "value",
+                "enum": [
+                  "value"
+                ],
+                "is_system_provided": true,
+                "dynamic_variable": "value",
+                "allowed_values": {
+                  "dynamic_variable": "value"
+                },
+                "allowed_values_dynamic_variable": "value",
+                "constant_value": "value",
+                "is_omitted": true
               }
             }
           }
@@ -4303,6 +4548,21 @@ func TestPreviewMergeWire(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_body_schema": {
@@ -4349,6 +4609,21 @@ func TestPreviewMergeWire(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_filter": {
@@ -4454,17 +4729,30 @@ func TestPreviewMergeWire(t *testing.T) {
         "start_call": "value",
         "start_chat": "value",
         "new_call": "value",
+        "resume_call": "value",
         "end_call": "value",
+        "end_chat": "value",
         "mute_microphone": "value",
         "change_language": "value",
         "collapse": "value",
         "expand": "value",
+        "expand_widget": "value",
+        "collapse_widget": "value",
+        "dismiss": "value",
+        "open_chat": "value",
         "copied": "value",
         "accept_terms": "value",
         "dismiss_terms": "value",
+        "end_chat_confirmation_title": "value",
+        "end_chat_confirmation_description": "value",
+        "end_call_confirmation_title": "value",
+        "end_call_confirmation_description": "value",
+        "end_call_confirm": "value",
+        "cancel_end_confirmation": "value",
         "listening_status": "value",
         "speaking_status": "value",
         "connecting_status": "value",
+        "reconnecting_status": "value",
         "chatting_status": "value",
         "queue_waiting_status": "value",
         "queue_waiting_status_short": "value",
@@ -4488,6 +4776,8 @@ func TestPreviewMergeWire(t *testing.T) {
         "send_message": "value",
         "text_mode": "value",
         "voice_mode": "value",
+        "voice_mode_label": "value",
+        "text_mode_label": "value",
         "switched_to_text_mode": "value",
         "switched_to_voice_mode": "value",
         "copy": "value",
@@ -4503,7 +4793,12 @@ func TestPreviewMergeWire(t *testing.T) {
         "file_too_large": "value",
         "file_limit_reached": "value",
         "typing_indicator": "value",
-        "rich_content_unavailable": "value"
+        "thinking_status": "value",
+        "rich_content_unavailable": "value",
+        "carousel_previous": "value",
+        "carousel_next": "value",
+        "new_message": "value",
+        "new_messages": "value"
       },
       "styles": {
         "base": "value",
@@ -4531,6 +4826,7 @@ func TestPreviewMergeWire(t *testing.T) {
       "end_confirmation_enabled": true,
       "mobile_fullscreen": true,
       "transcript_speech_sync_enabled": true,
+      "layout": "default",
       "language_selector": true,
       "supports_text_only": true,
       "custom_avatar_path": "value",
@@ -4541,17 +4837,30 @@ func TestPreviewMergeWire(t *testing.T) {
             "start_call": "value",
             "start_chat": "value",
             "new_call": "value",
+            "resume_call": "value",
             "end_call": "value",
+            "end_chat": "value",
             "mute_microphone": "value",
             "change_language": "value",
             "collapse": "value",
             "expand": "value",
+            "expand_widget": "value",
+            "collapse_widget": "value",
+            "dismiss": "value",
+            "open_chat": "value",
             "copied": "value",
             "accept_terms": "value",
             "dismiss_terms": "value",
+            "end_chat_confirmation_title": "value",
+            "end_chat_confirmation_description": "value",
+            "end_call_confirmation_title": "value",
+            "end_call_confirmation_description": "value",
+            "end_call_confirm": "value",
+            "cancel_end_confirmation": "value",
             "listening_status": "value",
             "speaking_status": "value",
             "connecting_status": "value",
+            "reconnecting_status": "value",
             "chatting_status": "value",
             "queue_waiting_status": "value",
             "queue_waiting_status_short": "value",
@@ -4575,6 +4884,8 @@ func TestPreviewMergeWire(t *testing.T) {
             "send_message": "value",
             "text_mode": "value",
             "voice_mode": "value",
+            "voice_mode_label": "value",
+            "text_mode_label": "value",
             "switched_to_text_mode": "value",
             "switched_to_voice_mode": "value",
             "copy": "value",
@@ -4590,7 +4901,12 @@ func TestPreviewMergeWire(t *testing.T) {
             "file_too_large": "value",
             "file_limit_reached": "value",
             "typing_indicator": "value",
-            "rich_content_unavailable": "value"
+            "thinking_status": "value",
+            "rich_content_unavailable": "value",
+            "carousel_previous": "value",
+            "carousel_next": "value",
+            "new_message": "value",
+            "new_messages": "value"
           },
           "text_contents_translation": {
             "source": {
@@ -4833,6 +5149,17 @@ func TestPreviewMergeWire(t *testing.T) {
         "excluded_data_collection_ids": [
           "value"
         ]
+      },
+      "user_memory": {
+        "enabled": true,
+        "scale": "minimal",
+        "identity_policy": {
+          "rules": [
+            {
+              "verification_method": "unverified"
+            }
+          ]
+        }
       }
     },
     "trust_context": "unknown",
@@ -4972,7 +5299,13 @@ func TestPreviewMergeWire(t *testing.T) {
       "written_dynamic_variables": [
         "value"
       ],
-      "folder_parent_id": "value"
+      "folder_parent_id": "value",
+      "visibility": {
+        "expression": {
+          "type": "string_literal",
+          "value": "value"
+        }
+      }
     }
   },
   "default_hold_audio_url": "value",
@@ -5266,6 +5599,7 @@ func TestPreviewRebaseWire(t *testing.T) {
     "conversation": {
       "text_only": true,
       "max_duration_seconds": 123,
+      "max_duration_warning_seconds": 123,
       "client_events": [
         "conversation_initiation_metadata"
       ],
@@ -5447,6 +5781,21 @@ func TestPreviewRebaseWire(t *testing.T) {
                     ]
                   }
                 ]
+              },
+              "additional_properties": {
+                "type": "boolean",
+                "description": "value",
+                "enum": [
+                  "value"
+                ],
+                "is_system_provided": true,
+                "dynamic_variable": "value",
+                "allowed_values": {
+                  "dynamic_variable": "value"
+                },
+                "allowed_values_dynamic_variable": "value",
+                "constant_value": "value",
+                "is_omitted": true
               }
             }
           }
@@ -5817,6 +6166,21 @@ func TestPreviewRebaseWire(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_body_schema": {
@@ -5863,6 +6227,21 @@ func TestPreviewRebaseWire(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_filter": {
@@ -5968,17 +6347,30 @@ func TestPreviewRebaseWire(t *testing.T) {
         "start_call": "value",
         "start_chat": "value",
         "new_call": "value",
+        "resume_call": "value",
         "end_call": "value",
+        "end_chat": "value",
         "mute_microphone": "value",
         "change_language": "value",
         "collapse": "value",
         "expand": "value",
+        "expand_widget": "value",
+        "collapse_widget": "value",
+        "dismiss": "value",
+        "open_chat": "value",
         "copied": "value",
         "accept_terms": "value",
         "dismiss_terms": "value",
+        "end_chat_confirmation_title": "value",
+        "end_chat_confirmation_description": "value",
+        "end_call_confirmation_title": "value",
+        "end_call_confirmation_description": "value",
+        "end_call_confirm": "value",
+        "cancel_end_confirmation": "value",
         "listening_status": "value",
         "speaking_status": "value",
         "connecting_status": "value",
+        "reconnecting_status": "value",
         "chatting_status": "value",
         "queue_waiting_status": "value",
         "queue_waiting_status_short": "value",
@@ -6002,6 +6394,8 @@ func TestPreviewRebaseWire(t *testing.T) {
         "send_message": "value",
         "text_mode": "value",
         "voice_mode": "value",
+        "voice_mode_label": "value",
+        "text_mode_label": "value",
         "switched_to_text_mode": "value",
         "switched_to_voice_mode": "value",
         "copy": "value",
@@ -6017,7 +6411,12 @@ func TestPreviewRebaseWire(t *testing.T) {
         "file_too_large": "value",
         "file_limit_reached": "value",
         "typing_indicator": "value",
-        "rich_content_unavailable": "value"
+        "thinking_status": "value",
+        "rich_content_unavailable": "value",
+        "carousel_previous": "value",
+        "carousel_next": "value",
+        "new_message": "value",
+        "new_messages": "value"
       },
       "styles": {
         "base": "value",
@@ -6045,6 +6444,7 @@ func TestPreviewRebaseWire(t *testing.T) {
       "end_confirmation_enabled": true,
       "mobile_fullscreen": true,
       "transcript_speech_sync_enabled": true,
+      "layout": "default",
       "language_selector": true,
       "supports_text_only": true,
       "custom_avatar_path": "value",
@@ -6055,17 +6455,30 @@ func TestPreviewRebaseWire(t *testing.T) {
             "start_call": "value",
             "start_chat": "value",
             "new_call": "value",
+            "resume_call": "value",
             "end_call": "value",
+            "end_chat": "value",
             "mute_microphone": "value",
             "change_language": "value",
             "collapse": "value",
             "expand": "value",
+            "expand_widget": "value",
+            "collapse_widget": "value",
+            "dismiss": "value",
+            "open_chat": "value",
             "copied": "value",
             "accept_terms": "value",
             "dismiss_terms": "value",
+            "end_chat_confirmation_title": "value",
+            "end_chat_confirmation_description": "value",
+            "end_call_confirmation_title": "value",
+            "end_call_confirmation_description": "value",
+            "end_call_confirm": "value",
+            "cancel_end_confirmation": "value",
             "listening_status": "value",
             "speaking_status": "value",
             "connecting_status": "value",
+            "reconnecting_status": "value",
             "chatting_status": "value",
             "queue_waiting_status": "value",
             "queue_waiting_status_short": "value",
@@ -6089,6 +6502,8 @@ func TestPreviewRebaseWire(t *testing.T) {
             "send_message": "value",
             "text_mode": "value",
             "voice_mode": "value",
+            "voice_mode_label": "value",
+            "text_mode_label": "value",
             "switched_to_text_mode": "value",
             "switched_to_voice_mode": "value",
             "copy": "value",
@@ -6104,7 +6519,12 @@ func TestPreviewRebaseWire(t *testing.T) {
             "file_too_large": "value",
             "file_limit_reached": "value",
             "typing_indicator": "value",
-            "rich_content_unavailable": "value"
+            "thinking_status": "value",
+            "rich_content_unavailable": "value",
+            "carousel_previous": "value",
+            "carousel_next": "value",
+            "new_message": "value",
+            "new_messages": "value"
           },
           "text_contents_translation": {
             "source": {
@@ -6347,6 +6767,17 @@ func TestPreviewRebaseWire(t *testing.T) {
         "excluded_data_collection_ids": [
           "value"
         ]
+      },
+      "user_memory": {
+        "enabled": true,
+        "scale": "minimal",
+        "identity_policy": {
+          "rules": [
+            {
+              "verification_method": "unverified"
+            }
+          ]
+        }
       }
     },
     "trust_context": "unknown",
@@ -6486,7 +6917,13 @@ func TestPreviewRebaseWire(t *testing.T) {
       "written_dynamic_variables": [
         "value"
       ],
-      "folder_parent_id": "value"
+      "folder_parent_id": "value",
+      "visibility": {
+        "expression": {
+          "type": "string_literal",
+          "value": "value"
+        }
+      }
     }
   },
   "default_hold_audio_url": "value",
@@ -6623,6 +7060,7 @@ func TestPreviewRebaseWire(t *testing.T) {
     "conversation": {
       "text_only": true,
       "max_duration_seconds": 123,
+      "max_duration_warning_seconds": 123,
       "client_events": [
         "conversation_initiation_metadata"
       ],
@@ -6804,6 +7242,21 @@ func TestPreviewRebaseWire(t *testing.T) {
                     ]
                   }
                 ]
+              },
+              "additional_properties": {
+                "type": "boolean",
+                "description": "value",
+                "enum": [
+                  "value"
+                ],
+                "is_system_provided": true,
+                "dynamic_variable": "value",
+                "allowed_values": {
+                  "dynamic_variable": "value"
+                },
+                "allowed_values_dynamic_variable": "value",
+                "constant_value": "value",
+                "is_omitted": true
               }
             }
           }
@@ -7174,6 +7627,21 @@ func TestPreviewRebaseWire(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_body_schema": {
@@ -7220,6 +7688,21 @@ func TestPreviewRebaseWire(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_filter": {
@@ -7325,17 +7808,30 @@ func TestPreviewRebaseWire(t *testing.T) {
         "start_call": "value",
         "start_chat": "value",
         "new_call": "value",
+        "resume_call": "value",
         "end_call": "value",
+        "end_chat": "value",
         "mute_microphone": "value",
         "change_language": "value",
         "collapse": "value",
         "expand": "value",
+        "expand_widget": "value",
+        "collapse_widget": "value",
+        "dismiss": "value",
+        "open_chat": "value",
         "copied": "value",
         "accept_terms": "value",
         "dismiss_terms": "value",
+        "end_chat_confirmation_title": "value",
+        "end_chat_confirmation_description": "value",
+        "end_call_confirmation_title": "value",
+        "end_call_confirmation_description": "value",
+        "end_call_confirm": "value",
+        "cancel_end_confirmation": "value",
         "listening_status": "value",
         "speaking_status": "value",
         "connecting_status": "value",
+        "reconnecting_status": "value",
         "chatting_status": "value",
         "queue_waiting_status": "value",
         "queue_waiting_status_short": "value",
@@ -7359,6 +7855,8 @@ func TestPreviewRebaseWire(t *testing.T) {
         "send_message": "value",
         "text_mode": "value",
         "voice_mode": "value",
+        "voice_mode_label": "value",
+        "text_mode_label": "value",
         "switched_to_text_mode": "value",
         "switched_to_voice_mode": "value",
         "copy": "value",
@@ -7374,7 +7872,12 @@ func TestPreviewRebaseWire(t *testing.T) {
         "file_too_large": "value",
         "file_limit_reached": "value",
         "typing_indicator": "value",
-        "rich_content_unavailable": "value"
+        "thinking_status": "value",
+        "rich_content_unavailable": "value",
+        "carousel_previous": "value",
+        "carousel_next": "value",
+        "new_message": "value",
+        "new_messages": "value"
       },
       "styles": {
         "base": "value",
@@ -7402,6 +7905,7 @@ func TestPreviewRebaseWire(t *testing.T) {
       "end_confirmation_enabled": true,
       "mobile_fullscreen": true,
       "transcript_speech_sync_enabled": true,
+      "layout": "default",
       "language_selector": true,
       "supports_text_only": true,
       "custom_avatar_path": "value",
@@ -7412,17 +7916,30 @@ func TestPreviewRebaseWire(t *testing.T) {
             "start_call": "value",
             "start_chat": "value",
             "new_call": "value",
+            "resume_call": "value",
             "end_call": "value",
+            "end_chat": "value",
             "mute_microphone": "value",
             "change_language": "value",
             "collapse": "value",
             "expand": "value",
+            "expand_widget": "value",
+            "collapse_widget": "value",
+            "dismiss": "value",
+            "open_chat": "value",
             "copied": "value",
             "accept_terms": "value",
             "dismiss_terms": "value",
+            "end_chat_confirmation_title": "value",
+            "end_chat_confirmation_description": "value",
+            "end_call_confirmation_title": "value",
+            "end_call_confirmation_description": "value",
+            "end_call_confirm": "value",
+            "cancel_end_confirmation": "value",
             "listening_status": "value",
             "speaking_status": "value",
             "connecting_status": "value",
+            "reconnecting_status": "value",
             "chatting_status": "value",
             "queue_waiting_status": "value",
             "queue_waiting_status_short": "value",
@@ -7446,6 +7963,8 @@ func TestPreviewRebaseWire(t *testing.T) {
             "send_message": "value",
             "text_mode": "value",
             "voice_mode": "value",
+            "voice_mode_label": "value",
+            "text_mode_label": "value",
             "switched_to_text_mode": "value",
             "switched_to_voice_mode": "value",
             "copy": "value",
@@ -7461,7 +7980,12 @@ func TestPreviewRebaseWire(t *testing.T) {
             "file_too_large": "value",
             "file_limit_reached": "value",
             "typing_indicator": "value",
-            "rich_content_unavailable": "value"
+            "thinking_status": "value",
+            "rich_content_unavailable": "value",
+            "carousel_previous": "value",
+            "carousel_next": "value",
+            "new_message": "value",
+            "new_messages": "value"
           },
           "text_contents_translation": {
             "source": {
@@ -7704,6 +8228,17 @@ func TestPreviewRebaseWire(t *testing.T) {
         "excluded_data_collection_ids": [
           "value"
         ]
+      },
+      "user_memory": {
+        "enabled": true,
+        "scale": "minimal",
+        "identity_policy": {
+          "rules": [
+            {
+              "verification_method": "unverified"
+            }
+          ]
+        }
       }
     },
     "trust_context": "unknown",
@@ -7843,7 +8378,13 @@ func TestPreviewRebaseWire(t *testing.T) {
       "written_dynamic_variables": [
         "value"
       ],
-      "folder_parent_id": "value"
+      "folder_parent_id": "value",
+      "visibility": {
+        "expression": {
+          "type": "string_literal",
+          "value": "value"
+        }
+      }
     }
   },
   "default_hold_audio_url": "value",
@@ -7961,6 +8502,7 @@ func TestPreviewRebaseWire(t *testing.T) {
     "conversation": {
       "text_only": true,
       "max_duration_seconds": 123,
+      "max_duration_warning_seconds": 123,
       "client_events": [
         "conversation_initiation_metadata"
       ],
@@ -8142,6 +8684,21 @@ func TestPreviewRebaseWire(t *testing.T) {
                     ]
                   }
                 ]
+              },
+              "additional_properties": {
+                "type": "boolean",
+                "description": "value",
+                "enum": [
+                  "value"
+                ],
+                "is_system_provided": true,
+                "dynamic_variable": "value",
+                "allowed_values": {
+                  "dynamic_variable": "value"
+                },
+                "allowed_values_dynamic_variable": "value",
+                "constant_value": "value",
+                "is_omitted": true
               }
             }
           }
@@ -8512,6 +9069,21 @@ func TestPreviewRebaseWire(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_body_schema": {
@@ -8558,6 +9130,21 @@ func TestPreviewRebaseWire(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_filter": {
@@ -8663,17 +9250,30 @@ func TestPreviewRebaseWire(t *testing.T) {
         "start_call": "value",
         "start_chat": "value",
         "new_call": "value",
+        "resume_call": "value",
         "end_call": "value",
+        "end_chat": "value",
         "mute_microphone": "value",
         "change_language": "value",
         "collapse": "value",
         "expand": "value",
+        "expand_widget": "value",
+        "collapse_widget": "value",
+        "dismiss": "value",
+        "open_chat": "value",
         "copied": "value",
         "accept_terms": "value",
         "dismiss_terms": "value",
+        "end_chat_confirmation_title": "value",
+        "end_chat_confirmation_description": "value",
+        "end_call_confirmation_title": "value",
+        "end_call_confirmation_description": "value",
+        "end_call_confirm": "value",
+        "cancel_end_confirmation": "value",
         "listening_status": "value",
         "speaking_status": "value",
         "connecting_status": "value",
+        "reconnecting_status": "value",
         "chatting_status": "value",
         "queue_waiting_status": "value",
         "queue_waiting_status_short": "value",
@@ -8697,6 +9297,8 @@ func TestPreviewRebaseWire(t *testing.T) {
         "send_message": "value",
         "text_mode": "value",
         "voice_mode": "value",
+        "voice_mode_label": "value",
+        "text_mode_label": "value",
         "switched_to_text_mode": "value",
         "switched_to_voice_mode": "value",
         "copy": "value",
@@ -8712,7 +9314,12 @@ func TestPreviewRebaseWire(t *testing.T) {
         "file_too_large": "value",
         "file_limit_reached": "value",
         "typing_indicator": "value",
-        "rich_content_unavailable": "value"
+        "thinking_status": "value",
+        "rich_content_unavailable": "value",
+        "carousel_previous": "value",
+        "carousel_next": "value",
+        "new_message": "value",
+        "new_messages": "value"
       },
       "styles": {
         "base": "value",
@@ -8740,6 +9347,7 @@ func TestPreviewRebaseWire(t *testing.T) {
       "end_confirmation_enabled": true,
       "mobile_fullscreen": true,
       "transcript_speech_sync_enabled": true,
+      "layout": "default",
       "language_selector": true,
       "supports_text_only": true,
       "custom_avatar_path": "value",
@@ -8750,17 +9358,30 @@ func TestPreviewRebaseWire(t *testing.T) {
             "start_call": "value",
             "start_chat": "value",
             "new_call": "value",
+            "resume_call": "value",
             "end_call": "value",
+            "end_chat": "value",
             "mute_microphone": "value",
             "change_language": "value",
             "collapse": "value",
             "expand": "value",
+            "expand_widget": "value",
+            "collapse_widget": "value",
+            "dismiss": "value",
+            "open_chat": "value",
             "copied": "value",
             "accept_terms": "value",
             "dismiss_terms": "value",
+            "end_chat_confirmation_title": "value",
+            "end_chat_confirmation_description": "value",
+            "end_call_confirmation_title": "value",
+            "end_call_confirmation_description": "value",
+            "end_call_confirm": "value",
+            "cancel_end_confirmation": "value",
             "listening_status": "value",
             "speaking_status": "value",
             "connecting_status": "value",
+            "reconnecting_status": "value",
             "chatting_status": "value",
             "queue_waiting_status": "value",
             "queue_waiting_status_short": "value",
@@ -8784,6 +9405,8 @@ func TestPreviewRebaseWire(t *testing.T) {
             "send_message": "value",
             "text_mode": "value",
             "voice_mode": "value",
+            "voice_mode_label": "value",
+            "text_mode_label": "value",
             "switched_to_text_mode": "value",
             "switched_to_voice_mode": "value",
             "copy": "value",
@@ -8799,7 +9422,12 @@ func TestPreviewRebaseWire(t *testing.T) {
             "file_too_large": "value",
             "file_limit_reached": "value",
             "typing_indicator": "value",
-            "rich_content_unavailable": "value"
+            "thinking_status": "value",
+            "rich_content_unavailable": "value",
+            "carousel_previous": "value",
+            "carousel_next": "value",
+            "new_message": "value",
+            "new_messages": "value"
           },
           "text_contents_translation": {
             "source": {
@@ -9042,6 +9670,17 @@ func TestPreviewRebaseWire(t *testing.T) {
         "excluded_data_collection_ids": [
           "value"
         ]
+      },
+      "user_memory": {
+        "enabled": true,
+        "scale": "minimal",
+        "identity_policy": {
+          "rules": [
+            {
+              "verification_method": "unverified"
+            }
+          ]
+        }
       }
     },
     "trust_context": "unknown",
@@ -9181,7 +9820,13 @@ func TestPreviewRebaseWire(t *testing.T) {
       "written_dynamic_variables": [
         "value"
       ],
-      "folder_parent_id": "value"
+      "folder_parent_id": "value",
+      "visibility": {
+        "expression": {
+          "type": "string_literal",
+          "value": "value"
+        }
+      }
     }
   },
   "default_hold_audio_url": "value",

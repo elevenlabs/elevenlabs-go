@@ -50,6 +50,15 @@ func (c *Client) Create(ctx context.Context, request *reception.ReceptionProvisi
 	return response.Body, nil
 }
 
+// Update a customer workspace. Only the fields sent are changed.
+func (c *Client) Update(ctx context.Context, workspaceId string, request *reception.UpdateResellerWorkspaceRequest, opts ...option.RequestOption) (*types.ResellerWorkspaceSummary, error) {
+	response, err := c.WithRawResponse.Update(ctx, workspaceId, request, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Finish setting up the workspace: create its receptionist and assistant from the business profile, reusing a receptionist from a setup already started, and connect your phone number, if you supply one. Safe to retry.
 func (c *Client) CompleteOnboarding(ctx context.Context, workspaceId string, opts ...option.RequestOption) (*types.ResellerWorkspaceOnboardingResponse, error) {
 	response, err := c.WithRawResponse.CompleteOnboarding(ctx, workspaceId, opts...)

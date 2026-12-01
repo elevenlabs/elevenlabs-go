@@ -10,7 +10,8 @@ func TestTransferToNumberResultErrorModelRoundTrip(t *testing.T) {
   "result_type": "transfer_to_number_error",
   "status": "error",
   "error": "value",
-  "details": "value"
+  "details": "value",
+  "conference_transfer_sip_call_id": "value"
 }`
 	assertRoundTrip(t, wire, new(TransferToNumberResultErrorModel))
 }
@@ -21,7 +22,8 @@ func TestTransferToNumberResultErrorModelRoundTrip2(t *testing.T) {
   "result_type": "transfer_to_number_error",
   "status": "error",
   "error": "value",
-  "details": "value"
+  "details": "value",
+  "conference_transfer_sip_call_id": "value"
 }`
 	assertRoundTrip(t, wire, new(TransferToNumberResultErrorModel))
 }

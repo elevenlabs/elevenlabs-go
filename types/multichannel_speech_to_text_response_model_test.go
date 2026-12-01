@@ -54,6 +54,9 @@ func TestMultichannelSpeechToTextResponseModelRoundTrip(t *testing.T) {
         "kind": "transcript",
         "text": "value",
         "edited_text": "value"
+      },
+      "speaker_names": {
+        "key": "value"
       }
     }
   ],
@@ -113,6 +116,9 @@ func TestMultichannelSpeechToTextResponseModelRoundTrip2(t *testing.T) {
         "kind": "transcript",
         "text": "value",
         "edited_text": "value"
+      },
+      "speaker_names": {
+        "key": "value"
       }
     }
   ],

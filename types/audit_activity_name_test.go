@@ -14,6 +14,8 @@ func TestAuditActivityNameVariantsRoundTrip(t *testing.T) {
 	}
 	cases := []enumCase{
 		{variant: AuditActivityNameAccountSecurityChange, wire: "\"Account Security Change\""},
+		{variant: AuditActivityNameAgentsUserDeleted, wire: "\"Agents User Deleted\""},
+		{variant: AuditActivityNameAgentsUserExported, wire: "\"Agents User Exported\""},
 		{variant: AuditActivityNameAgentsUserMemoryEntityDeleted, wire: "\"Agents User Memory Entity Deleted\""},
 		{variant: AuditActivityNameAgentsUserMemoryErased, wire: "\"Agents User Memory Erased\""},
 		{variant: AuditActivityNameAgentsUserMemoryExported, wire: "\"Agents User Memory Exported\""},

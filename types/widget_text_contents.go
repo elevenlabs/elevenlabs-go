@@ -15,8 +15,12 @@ type WidgetTextContents struct {
 	StartChat *string `json:"start_chat,omitempty" xml:"start_chat,omitempty"`
 	// Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one.
 	NewCall *string `json:"new_call,omitempty" xml:"new_call,omitempty"`
+	// Text and ARIA label for the button that resumes the conversation.
+	ResumeCall *string `json:"resume_call,omitempty" xml:"resume_call,omitempty"`
 	// Text and ARIA label for the end call button.
 	EndCall *string `json:"end_call,omitempty" xml:"end_call,omitempty"`
+	// Text and ARIA label for the end chat button.
+	EndChat *string `json:"end_chat,omitempty" xml:"end_chat,omitempty"`
 	// ARIA label for the mute microphone button.
 	MuteMicrophone *string `json:"mute_microphone,omitempty" xml:"mute_microphone,omitempty"`
 	// ARIA label for the change language dropdown.
@@ -25,18 +29,40 @@ type WidgetTextContents struct {
 	Collapse *string `json:"collapse,omitempty" xml:"collapse,omitempty"`
 	// ARIA label for the expand button.
 	Expand *string `json:"expand,omitempty" xml:"expand,omitempty"`
+	// ARIA label for the header button that expands the widget.
+	ExpandWidget *string `json:"expand_widget,omitempty" xml:"expand_widget,omitempty"`
+	// ARIA label for the header button that collapses the widget back to its compact size.
+	CollapseWidget *string `json:"collapse_widget,omitempty" xml:"collapse_widget,omitempty"`
+	// ARIA label for the button that hides a dismissible widget.
+	Dismiss *string `json:"dismiss,omitempty" xml:"dismiss,omitempty"`
+	// ARIA label for the launcher button that reopens a dismissed widget.
+	OpenChat *string `json:"open_chat,omitempty" xml:"open_chat,omitempty"`
 	// Text displayed when the user copies a value using the copy button.
 	Copied *string `json:"copied,omitempty" xml:"copied,omitempty"`
 	// Text and ARIA label for the accept terms button.
 	AcceptTerms *string `json:"accept_terms,omitempty" xml:"accept_terms,omitempty"`
 	// Text and ARIA label for the cancel terms button.
 	DismissTerms *string `json:"dismiss_terms,omitempty" xml:"dismiss_terms,omitempty"`
+	// Title displayed in the confirmation dialog before ending a chat.
+	EndChatConfirmationTitle *string `json:"end_chat_confirmation_title,omitempty" xml:"end_chat_confirmation_title,omitempty"`
+	// Description displayed in the confirmation dialog before ending a chat.
+	EndChatConfirmationDescription *string `json:"end_chat_confirmation_description,omitempty" xml:"end_chat_confirmation_description,omitempty"`
+	// Title displayed in the confirmation dialog before ending a call.
+	EndCallConfirmationTitle *string `json:"end_call_confirmation_title,omitempty" xml:"end_call_confirmation_title,omitempty"`
+	// Description displayed in the confirmation dialog before ending a call.
+	EndCallConfirmationDescription *string `json:"end_call_confirmation_description,omitempty" xml:"end_call_confirmation_description,omitempty"`
+	// Text and ARIA label for the button that confirms ending a call.
+	EndCallConfirm *string `json:"end_call_confirm,omitempty" xml:"end_call_confirm,omitempty"`
+	// Text and ARIA label for the button that cancels ending a chat or call.
+	CancelEndConfirmation *string `json:"cancel_end_confirmation,omitempty" xml:"cancel_end_confirmation,omitempty"`
 	// Status displayed when the agent is listening.
 	ListeningStatus *string `json:"listening_status,omitempty" xml:"listening_status,omitempty"`
 	// Status displayed when the agent is speaking.
 	SpeakingStatus *string `json:"speaking_status,omitempty" xml:"speaking_status,omitempty"`
 	// Status displayed when the agent is connecting.
 	ConnectingStatus *string `json:"connecting_status,omitempty" xml:"connecting_status,omitempty"`
+	// Status displayed when the agent is reconnecting.
+	ReconnectingStatus *string `json:"reconnecting_status,omitempty" xml:"reconnecting_status,omitempty"`
 	// Status displayed when the agent is chatting (text only)
 	ChattingStatus *string `json:"chatting_status,omitempty" xml:"chatting_status,omitempty"`
 	// Status displayed while waiting in the queue for an available agent.
@@ -83,6 +109,10 @@ type WidgetTextContents struct {
 	TextMode *string `json:"text_mode,omitempty" xml:"text_mode,omitempty"`
 	// Text and ARIA label for the switch to voice mode button.
 	VoiceMode *string `json:"voice_mode,omitempty" xml:"voice_mode,omitempty"`
+	// Label for the voice option in the conversation mode toggle.
+	VoiceModeLabel *string `json:"voice_mode_label,omitempty" xml:"voice_mode_label,omitempty"`
+	// Label for the text option in the conversation mode toggle.
+	TextModeLabel *string `json:"text_mode_label,omitempty" xml:"text_mode_label,omitempty"`
 	// Toast notification displayed when switching to text mode.
 	SwitchedToTextMode *string `json:"switched_to_text_mode,omitempty" xml:"switched_to_text_mode,omitempty"`
 	// Toast notification displayed when switching to voice mode.
@@ -113,9 +143,19 @@ type WidgetTextContents struct {
 	FileLimitReached *string `json:"file_limit_reached,omitempty" xml:"file_limit_reached,omitempty"`
 	// Status text displayed while the agent is typing.
 	TypingIndicator *string `json:"typing_indicator,omitempty" xml:"typing_indicator,omitempty"`
+	// Status text displayed while the agent is thinking.
+	ThinkingStatus *string `json:"thinking_status,omitempty" xml:"thinking_status,omitempty"`
 	// Fallback message displayed when rich content cannot be rendered.
 	RichContentUnavailable *string `json:"rich_content_unavailable,omitempty" xml:"rich_content_unavailable,omitempty"`
-	extraProperties        map[string]interface{}
+	// ARIA label for the previous button in a rich content carousel.
+	CarouselPrevious *string `json:"carousel_previous,omitempty" xml:"carousel_previous,omitempty"`
+	// ARIA label for the next button in a rich content carousel.
+	CarouselNext *string `json:"carousel_next,omitempty" xml:"carousel_next,omitempty"`
+	// Label for the button that scrolls to one new message.
+	NewMessage *string `json:"new_message,omitempty" xml:"new_message,omitempty"`
+	// Label for the button that scrolls to new messages. Keep the count placeholder from the default, which is replaced with the number of messages.
+	NewMessages     *string `json:"new_messages,omitempty" xml:"new_messages,omitempty"`
+	extraProperties map[string]interface{}
 }
 
 func (w *WidgetTextContents) GetMainLabel() (value *string) {
@@ -146,11 +186,25 @@ func (w *WidgetTextContents) GetNewCall() (value *string) {
 	return w.NewCall
 }
 
+func (w *WidgetTextContents) GetResumeCall() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.ResumeCall
+}
+
 func (w *WidgetTextContents) GetEndCall() (value *string) {
 	if w == nil {
 		return
 	}
 	return w.EndCall
+}
+
+func (w *WidgetTextContents) GetEndChat() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.EndChat
 }
 
 func (w *WidgetTextContents) GetMuteMicrophone() (value *string) {
@@ -181,6 +235,34 @@ func (w *WidgetTextContents) GetExpand() (value *string) {
 	return w.Expand
 }
 
+func (w *WidgetTextContents) GetExpandWidget() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.ExpandWidget
+}
+
+func (w *WidgetTextContents) GetCollapseWidget() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.CollapseWidget
+}
+
+func (w *WidgetTextContents) GetDismiss() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.Dismiss
+}
+
+func (w *WidgetTextContents) GetOpenChat() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.OpenChat
+}
+
 func (w *WidgetTextContents) GetCopied() (value *string) {
 	if w == nil {
 		return
@@ -202,6 +284,48 @@ func (w *WidgetTextContents) GetDismissTerms() (value *string) {
 	return w.DismissTerms
 }
 
+func (w *WidgetTextContents) GetEndChatConfirmationTitle() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.EndChatConfirmationTitle
+}
+
+func (w *WidgetTextContents) GetEndChatConfirmationDescription() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.EndChatConfirmationDescription
+}
+
+func (w *WidgetTextContents) GetEndCallConfirmationTitle() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.EndCallConfirmationTitle
+}
+
+func (w *WidgetTextContents) GetEndCallConfirmationDescription() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.EndCallConfirmationDescription
+}
+
+func (w *WidgetTextContents) GetEndCallConfirm() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.EndCallConfirm
+}
+
+func (w *WidgetTextContents) GetCancelEndConfirmation() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.CancelEndConfirmation
+}
+
 func (w *WidgetTextContents) GetListeningStatus() (value *string) {
 	if w == nil {
 		return
@@ -221,6 +345,13 @@ func (w *WidgetTextContents) GetConnectingStatus() (value *string) {
 		return
 	}
 	return w.ConnectingStatus
+}
+
+func (w *WidgetTextContents) GetReconnectingStatus() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.ReconnectingStatus
 }
 
 func (w *WidgetTextContents) GetChattingStatus() (value *string) {
@@ -384,6 +515,20 @@ func (w *WidgetTextContents) GetVoiceMode() (value *string) {
 	return w.VoiceMode
 }
 
+func (w *WidgetTextContents) GetVoiceModeLabel() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.VoiceModeLabel
+}
+
+func (w *WidgetTextContents) GetTextModeLabel() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.TextModeLabel
+}
+
 func (w *WidgetTextContents) GetSwitchedToTextMode() (value *string) {
 	if w == nil {
 		return
@@ -489,11 +634,46 @@ func (w *WidgetTextContents) GetTypingIndicator() (value *string) {
 	return w.TypingIndicator
 }
 
+func (w *WidgetTextContents) GetThinkingStatus() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.ThinkingStatus
+}
+
 func (w *WidgetTextContents) GetRichContentUnavailable() (value *string) {
 	if w == nil {
 		return
 	}
 	return w.RichContentUnavailable
+}
+
+func (w *WidgetTextContents) GetCarouselPrevious() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.CarouselPrevious
+}
+
+func (w *WidgetTextContents) GetCarouselNext() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.CarouselNext
+}
+
+func (w *WidgetTextContents) GetNewMessage() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.NewMessage
+}
+
+func (w *WidgetTextContents) GetNewMessages() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.NewMessages
 }
 
 func (w *WidgetTextContents) SetMainLabel(mainLabel *string) {
@@ -512,8 +692,16 @@ func (w *WidgetTextContents) SetNewCall(newCall *string) {
 	w.NewCall = newCall
 }
 
+func (w *WidgetTextContents) SetResumeCall(resumeCall *string) {
+	w.ResumeCall = resumeCall
+}
+
 func (w *WidgetTextContents) SetEndCall(endCall *string) {
 	w.EndCall = endCall
+}
+
+func (w *WidgetTextContents) SetEndChat(endChat *string) {
+	w.EndChat = endChat
 }
 
 func (w *WidgetTextContents) SetMuteMicrophone(muteMicrophone *string) {
@@ -532,6 +720,22 @@ func (w *WidgetTextContents) SetExpand(expand *string) {
 	w.Expand = expand
 }
 
+func (w *WidgetTextContents) SetExpandWidget(expandWidget *string) {
+	w.ExpandWidget = expandWidget
+}
+
+func (w *WidgetTextContents) SetCollapseWidget(collapseWidget *string) {
+	w.CollapseWidget = collapseWidget
+}
+
+func (w *WidgetTextContents) SetDismiss(dismiss *string) {
+	w.Dismiss = dismiss
+}
+
+func (w *WidgetTextContents) SetOpenChat(openChat *string) {
+	w.OpenChat = openChat
+}
+
 func (w *WidgetTextContents) SetCopied(copied *string) {
 	w.Copied = copied
 }
@@ -544,6 +748,30 @@ func (w *WidgetTextContents) SetDismissTerms(dismissTerms *string) {
 	w.DismissTerms = dismissTerms
 }
 
+func (w *WidgetTextContents) SetEndChatConfirmationTitle(endChatConfirmationTitle *string) {
+	w.EndChatConfirmationTitle = endChatConfirmationTitle
+}
+
+func (w *WidgetTextContents) SetEndChatConfirmationDescription(endChatConfirmationDescription *string) {
+	w.EndChatConfirmationDescription = endChatConfirmationDescription
+}
+
+func (w *WidgetTextContents) SetEndCallConfirmationTitle(endCallConfirmationTitle *string) {
+	w.EndCallConfirmationTitle = endCallConfirmationTitle
+}
+
+func (w *WidgetTextContents) SetEndCallConfirmationDescription(endCallConfirmationDescription *string) {
+	w.EndCallConfirmationDescription = endCallConfirmationDescription
+}
+
+func (w *WidgetTextContents) SetEndCallConfirm(endCallConfirm *string) {
+	w.EndCallConfirm = endCallConfirm
+}
+
+func (w *WidgetTextContents) SetCancelEndConfirmation(cancelEndConfirmation *string) {
+	w.CancelEndConfirmation = cancelEndConfirmation
+}
+
 func (w *WidgetTextContents) SetListeningStatus(listeningStatus *string) {
 	w.ListeningStatus = listeningStatus
 }
@@ -554,6 +782,10 @@ func (w *WidgetTextContents) SetSpeakingStatus(speakingStatus *string) {
 
 func (w *WidgetTextContents) SetConnectingStatus(connectingStatus *string) {
 	w.ConnectingStatus = connectingStatus
+}
+
+func (w *WidgetTextContents) SetReconnectingStatus(reconnectingStatus *string) {
+	w.ReconnectingStatus = reconnectingStatus
 }
 
 func (w *WidgetTextContents) SetChattingStatus(chattingStatus *string) {
@@ -648,6 +880,14 @@ func (w *WidgetTextContents) SetVoiceMode(voiceMode *string) {
 	w.VoiceMode = voiceMode
 }
 
+func (w *WidgetTextContents) SetVoiceModeLabel(voiceModeLabel *string) {
+	w.VoiceModeLabel = voiceModeLabel
+}
+
+func (w *WidgetTextContents) SetTextModeLabel(textModeLabel *string) {
+	w.TextModeLabel = textModeLabel
+}
+
 func (w *WidgetTextContents) SetSwitchedToTextMode(switchedToTextMode *string) {
 	w.SwitchedToTextMode = switchedToTextMode
 }
@@ -708,8 +948,28 @@ func (w *WidgetTextContents) SetTypingIndicator(typingIndicator *string) {
 	w.TypingIndicator = typingIndicator
 }
 
+func (w *WidgetTextContents) SetThinkingStatus(thinkingStatus *string) {
+	w.ThinkingStatus = thinkingStatus
+}
+
 func (w *WidgetTextContents) SetRichContentUnavailable(richContentUnavailable *string) {
 	w.RichContentUnavailable = richContentUnavailable
+}
+
+func (w *WidgetTextContents) SetCarouselPrevious(carouselPrevious *string) {
+	w.CarouselPrevious = carouselPrevious
+}
+
+func (w *WidgetTextContents) SetCarouselNext(carouselNext *string) {
+	w.CarouselNext = carouselNext
+}
+
+func (w *WidgetTextContents) SetNewMessage(newMessage *string) {
+	w.NewMessage = newMessage
+}
+
+func (w *WidgetTextContents) SetNewMessages(newMessages *string) {
+	w.NewMessages = newMessages
 }
 
 func (w *WidgetTextContents) GetExtraProperties() map[string]interface{} {

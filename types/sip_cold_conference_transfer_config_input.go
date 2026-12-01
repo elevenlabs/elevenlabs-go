@@ -7,8 +7,17 @@ import (
 )
 
 type SipColdConferenceTransferConfigInput struct {
-	TransferDestination *SipColdConferenceTransferConfigInputTransferDestination `json:"transfer_destination" xml:"transfer_destination" required:"true"`
+	// Custom SIP headers to include when transferring the call. Each header can be either a static value or a dynamic variable reference.
+	CustomSipHeaders    []*SipColdConferenceTransferConfigInputCustomSipHeadersItem `json:"custom_sip_headers,omitempty" xml:"custom_sip_headers,omitempty" maxItems:"20"`
+	TransferDestination *SipColdConferenceTransferConfigInputTransferDestination    `json:"transfer_destination" xml:"transfer_destination" required:"true"`
 	extraProperties     map[string]interface{}
+}
+
+func (s *SipColdConferenceTransferConfigInput) GetCustomSipHeaders() (value []*SipColdConferenceTransferConfigInputCustomSipHeadersItem) {
+	if s == nil {
+		return
+	}
+	return s.CustomSipHeaders
 }
 
 func (s *SipColdConferenceTransferConfigInput) GetTransferDestination() (value *SipColdConferenceTransferConfigInputTransferDestination) {
@@ -16,6 +25,10 @@ func (s *SipColdConferenceTransferConfigInput) GetTransferDestination() (value *
 		return
 	}
 	return s.TransferDestination
+}
+
+func (s *SipColdConferenceTransferConfigInput) SetCustomSipHeaders(customSipHeaders []*SipColdConferenceTransferConfigInputCustomSipHeadersItem) {
+	s.CustomSipHeaders = customSipHeaders
 }
 
 func (s *SipColdConferenceTransferConfigInput) SetTransferDestination(transferDestination *SipColdConferenceTransferConfigInputTransferDestination) {

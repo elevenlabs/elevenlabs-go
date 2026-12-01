@@ -18,7 +18,9 @@ type ObjectJsonSchemaPropertyOutput struct {
 	Required            []string                                                  `json:"required,omitempty" xml:"required,omitempty"`
 	Properties          map[string]*ObjectJsonSchemaPropertyOutputPropertiesValue `json:"properties,omitempty"`
 	RequiredConstraints *RequiredConstraints                                      `json:"required_constraints,omitempty" xml:"required_constraints,omitempty"`
-	extraProperties     map[string]interface{}
+	// Makes the object a map: the LLM may add keys beyond `properties`, and each of their values follows this schema, which the LLM must fill. Only for an LLM-provided nested object; ignored on a tool's top-level schema.
+	AdditionalProperties *ObjectJsonSchemaPropertyOutputAdditionalProperties `json:"additional_properties,omitempty" xml:"additional_properties,omitempty"`
+	extraProperties      map[string]interface{}
 }
 
 func (o *ObjectJsonSchemaPropertyOutput) GetDescription() (value *string) {
@@ -77,6 +79,13 @@ func (o *ObjectJsonSchemaPropertyOutput) GetRequiredConstraints() (value *Requir
 	return o.RequiredConstraints
 }
 
+func (o *ObjectJsonSchemaPropertyOutput) GetAdditionalProperties() (value *ObjectJsonSchemaPropertyOutputAdditionalProperties) {
+	if o == nil {
+		return
+	}
+	return o.AdditionalProperties
+}
+
 func (o *ObjectJsonSchemaPropertyOutput) SetDescription(description *string) {
 	o.Description = description
 }
@@ -107,6 +116,10 @@ func (o *ObjectJsonSchemaPropertyOutput) SetProperties(properties map[string]*Ob
 
 func (o *ObjectJsonSchemaPropertyOutput) SetRequiredConstraints(requiredConstraints *RequiredConstraints) {
 	o.RequiredConstraints = requiredConstraints
+}
+
+func (o *ObjectJsonSchemaPropertyOutput) SetAdditionalProperties(additionalProperties *ObjectJsonSchemaPropertyOutputAdditionalProperties) {
+	o.AdditionalProperties = additionalProperties
 }
 
 func (o *ObjectJsonSchemaPropertyOutput) GetExtraProperties() map[string]interface{} {

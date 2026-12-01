@@ -15,7 +15,9 @@ type GetConvAiSettingsResponseModel struct {
 	// Days to retain conversation embeddings. None means use the system default (30 days).
 	ConversationEmbeddingRetentionDays *int              `json:"conversation_embedding_retention_days,omitempty" xml:"conversation_embedding_retention_days,omitempty" max:"365"`
 	DefaultLivekitStack                *LivekitStackType `json:"default_livekit_stack,omitempty" xml:"default_livekit_stack,omitempty"`
-	extraProperties                    map[string]interface{}
+	// Workspace-wide user memory policy, applied to the memory of every agent in it.
+	UserMemory      *WorkspaceUserMemorySettings `json:"user_memory,omitempty" xml:"user_memory,omitempty"`
+	extraProperties map[string]interface{}
 }
 
 func (g *GetConvAiSettingsResponseModel) GetConversationInitiationClientDataWebhook() (value *ConversationInitiationClientDataWebhook) {
@@ -60,6 +62,13 @@ func (g *GetConvAiSettingsResponseModel) GetDefaultLivekitStack() (value *Liveki
 	return g.DefaultLivekitStack
 }
 
+func (g *GetConvAiSettingsResponseModel) GetUserMemory() (value *WorkspaceUserMemorySettings) {
+	if g == nil {
+		return
+	}
+	return g.UserMemory
+}
+
 func (g *GetConvAiSettingsResponseModel) SetConversationInitiationClientDataWebhook(conversationInitiationClientDataWebhook *ConversationInitiationClientDataWebhook) {
 	g.ConversationInitiationClientDataWebhook = conversationInitiationClientDataWebhook
 }
@@ -82,6 +91,10 @@ func (g *GetConvAiSettingsResponseModel) SetConversationEmbeddingRetentionDays(c
 
 func (g *GetConvAiSettingsResponseModel) SetDefaultLivekitStack(defaultLivekitStack *LivekitStackType) {
 	g.DefaultLivekitStack = defaultLivekitStack
+}
+
+func (g *GetConvAiSettingsResponseModel) SetUserMemory(userMemory *WorkspaceUserMemorySettings) {
+	g.UserMemory = userMemory
 }
 
 func (g *GetConvAiSettingsResponseModel) GetExtraProperties() map[string]interface{} {

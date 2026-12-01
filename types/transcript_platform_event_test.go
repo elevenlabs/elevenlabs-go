@@ -15,6 +15,7 @@ func TestTranscriptPlatformEventVariantsRoundTrip(t *testing.T) {
 	cases := []enumCase{
 		{variant: TranscriptPlatformEventUserTurnTimeout, wire: "\"user_turn_timeout\""},
 		{variant: TranscriptPlatformEventSkipTurnWaitElapsed, wire: "\"skip_turn_wait_elapsed\""},
+		{variant: TranscriptPlatformEventTurnStopped, wire: "\"turn_stopped\""},
 	}
 	for _, tc := range cases {
 		tc := tc
@@ -55,6 +56,7 @@ func TestTranscriptPlatformEventVariantsRoundTrip2(t *testing.T) {
 	cases := []enumCase{
 		{variant: TranscriptPlatformEventUserTurnTimeout, wire: "\"user_turn_timeout\""},
 		{variant: TranscriptPlatformEventSkipTurnWaitElapsed, wire: "\"skip_turn_wait_elapsed\""},
+		{variant: TranscriptPlatformEventTurnStopped, wire: "\"turn_stopped\""},
 	}
 	for _, tc := range cases {
 		tc := tc
@@ -95,6 +97,7 @@ func TestTranscriptPlatformEventVariantsRoundTrip3(t *testing.T) {
 	cases := []enumCase{
 		{variant: TranscriptPlatformEventUserTurnTimeout, wire: "\"user_turn_timeout\""},
 		{variant: TranscriptPlatformEventSkipTurnWaitElapsed, wire: "\"skip_turn_wait_elapsed\""},
+		{variant: TranscriptPlatformEventTurnStopped, wire: "\"turn_stopped\""},
 	}
 	for _, tc := range cases {
 		tc := tc

@@ -27,7 +27,13 @@ func TestProcedureRefResponseModelRoundTrip(t *testing.T) {
   "written_dynamic_variables": [
     "value"
   ],
-  "folder_parent_id": "value"
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
 }`
 	assertRoundTrip(t, wire, new(ProcedureRefResponseModel))
 }
@@ -55,7 +61,13 @@ func TestProcedureRefResponseModelRoundTrip2(t *testing.T) {
   "written_dynamic_variables": [
     "value"
   ],
-  "folder_parent_id": "value"
+  "folder_parent_id": "value",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "value"
+    }
+  }
 }`
 	assertRoundTrip(t, wire, new(ProcedureRefResponseModel))
 }

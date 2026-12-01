@@ -78,6 +78,46 @@ func (r *RawClient) List(ctx context.Context, campaignId string, request *outbou
 	}, nil
 }
 
+// Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+func (r *RawClient) Create(ctx context.Context, campaignId string, request *outboundcampaigns.AddLeadsRequest, opts ...option.RequestOption) (*core.Response[*types.AddLeadsResponse], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.elevenlabs.io",
+	)
+	endpointURL := internal.EncodeURL(baseURL+"/v1/convai/outbound-campaigns/campaigns/%v/leads", campaignId)
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	headers.Add("Content-Type", "application/json")
+	var response types.AddLeadsResponse
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodPost,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Request:         request,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*types.AddLeadsResponse]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       &response,
+	}, nil
+}
+
 // Get one lead of an outbound campaign.
 func (r *RawClient) Get(ctx context.Context, campaignId string, leadId string, opts ...option.RequestOption) (*core.Response[*types.LeadDetailResponse], error) {
 	options := core.NewRequestOptions(opts...)

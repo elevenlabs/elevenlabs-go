@@ -14,12 +14,14 @@ type ProcedureAtVersionResponseModel struct {
 	// Procedure name
 	Name string `json:"name" xml:"name" required:"true" maxLength:"200"`
 	// Procedure content
-	Content string         `json:"content" xml:"content" required:"true" maxLength:"50000"`
-	Type    *ProcedureType `json:"type,omitempty" xml:"type,omitempty"`
+	Content string        `json:"content" xml:"content" required:"true" maxLength:"50000"`
+	Type    ProcedureType `json:"type" xml:"type" required:"true"`
 	// When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.
 	Trigger *string `json:"trigger,omitempty" xml:"trigger,omitempty"`
 	// Procedure ID of the folder this procedure is placed in. None means root.
-	FolderParentId  *string `json:"folder_parent_id,omitempty" xml:"folder_parent_id,omitempty"`
+	FolderParentId *string `json:"folder_parent_id,omitempty" xml:"folder_parent_id,omitempty"`
+	// The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+	Visibility      *ProcedureVisibilityOutput `json:"visibility,omitempty" xml:"visibility,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -51,7 +53,7 @@ func (p *ProcedureAtVersionResponseModel) GetContent() (value string) {
 	return p.Content
 }
 
-func (p *ProcedureAtVersionResponseModel) GetType() (value *ProcedureType) {
+func (p *ProcedureAtVersionResponseModel) GetType() (value ProcedureType) {
 	if p == nil {
 		return
 	}
@@ -72,6 +74,13 @@ func (p *ProcedureAtVersionResponseModel) GetFolderParentId() (value *string) {
 	return p.FolderParentId
 }
 
+func (p *ProcedureAtVersionResponseModel) GetVisibility() (value *ProcedureVisibilityOutput) {
+	if p == nil {
+		return
+	}
+	return p.Visibility
+}
+
 func (p *ProcedureAtVersionResponseModel) SetProcedureId(procedureId string) {
 	p.ProcedureId = procedureId
 }
@@ -88,7 +97,7 @@ func (p *ProcedureAtVersionResponseModel) SetContent(content string) {
 	p.Content = content
 }
 
-func (p *ProcedureAtVersionResponseModel) SetType(type_ *ProcedureType) {
+func (p *ProcedureAtVersionResponseModel) SetType(type_ ProcedureType) {
 	p.Type = type_
 }
 
@@ -98,6 +107,10 @@ func (p *ProcedureAtVersionResponseModel) SetTrigger(trigger *string) {
 
 func (p *ProcedureAtVersionResponseModel) SetFolderParentId(folderParentId *string) {
 	p.FolderParentId = folderParentId
+}
+
+func (p *ProcedureAtVersionResponseModel) SetVisibility(visibility *ProcedureVisibilityOutput) {
+	p.Visibility = visibility
 }
 
 func (p *ProcedureAtVersionResponseModel) GetExtraProperties() map[string]interface{} {

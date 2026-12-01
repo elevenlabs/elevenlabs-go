@@ -15,6 +15,7 @@ func TestConversationHistorySipTrunkingPhoneCallModelRoundTrip(t *testing.T) {
   "type": "sip_trunking",
   "call_id": "value",
   "call_sid": "value",
+  "conference_transfer_sip_call_id": "value",
   "sip_header_dynamic_variables": {
     "key": "value"
   }

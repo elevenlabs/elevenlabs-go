@@ -96,9 +96,10 @@ type WidgetConfigResponse struct {
 	// Whether the widget opens fullscreen on mobile
 	MobileFullscreen *bool `json:"mobile_fullscreen,omitempty" xml:"mobile_fullscreen,omitempty"`
 	// Whether voice call transcripts are revealed as the agent speaks
-	TranscriptSpeechSyncEnabled *bool    `json:"transcript_speech_sync_enabled,omitempty" xml:"transcript_speech_sync_enabled,omitempty"`
-	Language                    string   `json:"language" xml:"language" required:"true"`
-	SupportedLanguageOverrides  []string `json:"supported_language_overrides,omitempty" xml:"supported_language_overrides,omitempty"`
+	TranscriptSpeechSyncEnabled *bool         `json:"transcript_speech_sync_enabled,omitempty" xml:"transcript_speech_sync_enabled,omitempty"`
+	Layout                      *WidgetLayout `json:"layout,omitempty" xml:"layout,omitempty"`
+	Language                    string        `json:"language" xml:"language" required:"true"`
+	SupportedLanguageOverrides  []string      `json:"supported_language_overrides,omitempty" xml:"supported_language_overrides,omitempty"`
 	// Language presets for the widget
 	LanguagePresets map[string]*WidgetLanguagePresetResponse `json:"language_presets,omitempty"`
 	// Whether the agent uses text-only mode
@@ -448,6 +449,13 @@ func (w *WidgetConfigResponse) GetTranscriptSpeechSyncEnabled() (value *bool) {
 	return w.TranscriptSpeechSyncEnabled
 }
 
+func (w *WidgetConfigResponse) GetLayout() (value *WidgetLayout) {
+	if w == nil {
+		return
+	}
+	return w.Layout
+}
+
 func (w *WidgetConfigResponse) GetLanguage() (value string) {
 	if w == nil {
 		return
@@ -694,6 +702,10 @@ func (w *WidgetConfigResponse) SetMobileFullscreen(mobileFullscreen *bool) {
 
 func (w *WidgetConfigResponse) SetTranscriptSpeechSyncEnabled(transcriptSpeechSyncEnabled *bool) {
 	w.TranscriptSpeechSyncEnabled = transcriptSpeechSyncEnabled
+}
+
+func (w *WidgetConfigResponse) SetLayout(layout *WidgetLayout) {
+	w.Layout = layout
 }
 
 func (w *WidgetConfigResponse) SetLanguage(language string) {

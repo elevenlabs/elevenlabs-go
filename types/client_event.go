@@ -30,6 +30,7 @@ const (
 	ClientEventDtmfRequest                    ClientEvent = "dtmf_request"
 	ClientEventAgentResponseComplete          ClientEvent = "agent_response_complete"
 	ClientEventContextUsage                   ClientEvent = "context_usage"
+	ClientEventAgentSpeaker                   ClientEvent = "agent_speaker"
 	ClientEventInternalTurnProbability        ClientEvent = "internal_turn_probability"
 	ClientEventInternalTentativeAgentResponse ClientEvent = "internal_tentative_agent_response"
 )
@@ -82,6 +83,8 @@ func NewClientEventFromString(s string) (ClientEvent, error) {
 		return ClientEventAgentResponseComplete, nil
 	case "context_usage":
 		return ClientEventContextUsage, nil
+	case "agent_speaker":
+		return ClientEventAgentSpeaker, nil
 	case "internal_turn_probability":
 		return ClientEventInternalTurnProbability, nil
 	case "internal_tentative_agent_response":

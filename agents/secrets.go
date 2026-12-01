@@ -182,17 +182,19 @@ func (p *PatchWorkspaceSecretRequest) MarshalJSON() ([]byte, error) {
 type PatchWorkspaceSecretRequestType = string
 
 var (
-	listSecretsRequestFieldPageSize        = big.NewInt(1 << 0)
-	listSecretsRequestFieldDependencyLimit = big.NewInt(1 << 1)
-	listSecretsRequestFieldSearch          = big.NewInt(1 << 2)
-	listSecretsRequestFieldCursor          = big.NewInt(1 << 3)
+	listSecretsRequestFieldPageSize            = big.NewInt(1 << 0)
+	listSecretsRequestFieldDependencyLimit     = big.NewInt(1 << 1)
+	listSecretsRequestFieldSearch              = big.NewInt(1 << 2)
+	listSecretsRequestFieldIncludeDependencies = big.NewInt(1 << 3)
+	listSecretsRequestFieldCursor              = big.NewInt(1 << 4)
 )
 
 type ListSecretsRequest struct {
-	PageSize        *int    `json:"-" url:"page_size,omitempty"`
-	DependencyLimit *int    `json:"-" url:"dependency_limit,omitempty"`
-	Search          *string `json:"-" url:"search,omitempty"`
-	Cursor          *string `json:"-" url:"cursor,omitempty"`
+	PageSize            *int    `json:"-" url:"page_size,omitempty"`
+	DependencyLimit     *int    `json:"-" url:"dependency_limit,omitempty"`
+	Search              *string `json:"-" url:"search,omitempty"`
+	IncludeDependencies *bool   `json:"-" url:"include_dependencies,omitempty"`
+	Cursor              *string `json:"-" url:"cursor,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -224,6 +226,13 @@ func (l *ListSecretsRequest) SetDependencyLimit(dependencyLimit *int) {
 func (l *ListSecretsRequest) SetSearch(search *string) {
 	l.Search = search
 	l.require(listSecretsRequestFieldSearch)
+}
+
+// SetIncludeDependencies sets the IncludeDependencies field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListSecretsRequest) SetIncludeDependencies(includeDependencies *bool) {
+	l.IncludeDependencies = includeDependencies
+	l.require(listSecretsRequestFieldIncludeDependencies)
 }
 
 // SetCursor sets the Cursor field and marks it as non-optional;

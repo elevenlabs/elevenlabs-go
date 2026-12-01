@@ -92,6 +92,7 @@ func TestSpeechEngineResponseRoundTrip(t *testing.T) {
   "conversation": {
     "text_only": true,
     "max_duration_seconds": 123,
+    "max_duration_warning_seconds": 123,
     "client_events": [
       "conversation_initiation_metadata"
     ],
@@ -132,6 +133,17 @@ func TestSpeechEngineResponseRoundTrip(t *testing.T) {
       "excluded_data_collection_ids": [
         "value"
       ]
+    },
+    "user_memory": {
+      "enabled": true,
+      "scale": "minimal",
+      "identity_policy": {
+        "rules": [
+          {
+            "verification_method": "unverified"
+          }
+        ]
+      }
     }
   },
   "call_limits": {

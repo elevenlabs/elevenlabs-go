@@ -9,6 +9,7 @@ import (
 type AsyncConversationMetadataPlatformMetadata struct {
 	ConversationInitiationSource string
 	PlainIntegration             *PlainPlatformMetadata
+	SlackIntegration             *SlackPlatformMetadata
 	ZendeskIntegration           *ZendeskPlatformMetadata
 }
 
@@ -20,6 +21,16 @@ func (a *AsyncConversationMetadataPlatformMetadata) GetPlainIntegration() *Plain
 		return nil
 	}
 	return a.PlainIntegration
+}
+
+func (a *AsyncConversationMetadataPlatformMetadata) GetSlackIntegration() *SlackPlatformMetadata {
+	if a == nil {
+		return nil
+	}
+	if a.SlackIntegration == nil {
+		return nil
+	}
+	return a.SlackIntegration
 }
 
 func (a *AsyncConversationMetadataPlatformMetadata) GetZendeskIntegration() *ZendeskPlatformMetadata {
@@ -57,6 +68,12 @@ func (a *AsyncConversationMetadataPlatformMetadata) UnmarshalJSON(data []byte) e
 			return err
 		}
 		a.PlainIntegration = value
+	case "slack_integration":
+		value := new(SlackPlatformMetadata)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.SlackIntegration = value
 	case "zendesk_integration":
 		value := new(ZendeskPlatformMetadata)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -74,6 +91,9 @@ func (a AsyncConversationMetadataPlatformMetadata) MarshalJSON() ([]byte, error)
 	if a.PlainIntegration != nil {
 		return internal.MarshalJSONWithDiscriminant(a.PlainIntegration, "conversation_initiation_source", "plain_integration")
 	}
+	if a.SlackIntegration != nil {
+		return internal.MarshalJSONWithDiscriminant(a.SlackIntegration, "conversation_initiation_source", "slack_integration")
+	}
 	if a.ZendeskIntegration != nil {
 		return internal.MarshalJSONWithDiscriminant(a.ZendeskIntegration, "conversation_initiation_source", "zendesk_integration")
 	}
@@ -82,12 +102,16 @@ func (a AsyncConversationMetadataPlatformMetadata) MarshalJSON() ([]byte, error)
 
 type AsyncConversationMetadataPlatformMetadataVisitor interface {
 	VisitPlainIntegration(*PlainPlatformMetadata) error
+	VisitSlackIntegration(*SlackPlatformMetadata) error
 	VisitZendeskIntegration(*ZendeskPlatformMetadata) error
 }
 
 func (a *AsyncConversationMetadataPlatformMetadata) Accept(visitor AsyncConversationMetadataPlatformMetadataVisitor) error {
 	if a.PlainIntegration != nil {
 		return visitor.VisitPlainIntegration(a.PlainIntegration)
+	}
+	if a.SlackIntegration != nil {
+		return visitor.VisitSlackIntegration(a.SlackIntegration)
 	}
 	if a.ZendeskIntegration != nil {
 		return visitor.VisitZendeskIntegration(a.ZendeskIntegration)
@@ -102,6 +126,9 @@ func (a *AsyncConversationMetadataPlatformMetadata) validate() error {
 	var fields []string
 	if a.PlainIntegration != nil {
 		fields = append(fields, "plain_integration")
+	}
+	if a.SlackIntegration != nil {
+		fields = append(fields, "slack_integration")
 	}
 	if a.ZendeskIntegration != nil {
 		fields = append(fields, "zendesk_integration")

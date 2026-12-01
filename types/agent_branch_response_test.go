@@ -17,6 +17,7 @@ func TestAgentBranchResponseRoundTrip(t *testing.T) {
   "protection_status": "writer_perms_required",
   "auto_rebase": true,
   "sync_status": {
+    "branch_id": "value",
     "last_attempt": {
       "outcome": "succeeded",
       "attempted_at": 123

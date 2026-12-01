@@ -19,12 +19,14 @@ type GptImage25FlareRequest struct {
 	Mask *ImageReference `json:"mask,omitempty" xml:"mask,omitempty"`
 	// The quality of the output image.
 	Quality *GptImage25FlareRequestQuality `json:"quality,omitempty" xml:"quality,omitempty"`
-	// The model to use for the generation.
-	modelId string
 	// The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
 	AspectRatio *GptImage25FlareRequestAspectRatio `json:"aspect_ratio,omitempty" xml:"aspect_ratio,omitempty"`
 	// The resolution of the output image.
-	Resolution      *GptImage25FlareRequestResolution `json:"resolution,omitempty" xml:"resolution,omitempty"`
+	Resolution *GptImage25FlareRequestResolution `json:"resolution,omitempty" xml:"resolution,omitempty"`
+	// The background of the output image. With `auto`, the model picks the background that suits the image.
+	Background *GptImage1RequestBackground `json:"background,omitempty" xml:"background,omitempty"`
+	// The model to use for the generation.
+	modelId         string
 	extraProperties map[string]interface{}
 }
 
@@ -77,6 +79,13 @@ func (g *GptImage25FlareRequest) GetResolution() (value *GptImage25FlareRequestR
 	return g.Resolution
 }
 
+func (g *GptImage25FlareRequest) GetBackground() (value *GptImage1RequestBackground) {
+	if g == nil {
+		return
+	}
+	return g.Background
+}
+
 func (g *GptImage25FlareRequest) SetWebhook(webhook *WebhookTarget) {
 	g.Webhook = webhook
 }
@@ -103,6 +112,10 @@ func (g *GptImage25FlareRequest) SetAspectRatio(aspectRatio *GptImage25FlareRequ
 
 func (g *GptImage25FlareRequest) SetResolution(resolution *GptImage25FlareRequestResolution) {
 	g.Resolution = resolution
+}
+
+func (g *GptImage25FlareRequest) SetBackground(background *GptImage1RequestBackground) {
+	g.Background = background
 }
 
 func (g *GptImage25FlareRequest) ModelId() string {

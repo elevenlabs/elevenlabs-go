@@ -43,6 +43,7 @@ func TestConversationInitiationSourceVariantsRoundTrip(t *testing.T) {
 		{variant: ConversationInitiationSourceGenesysBotConnector, wire: "\"genesys_bot_connector\""},
 		{variant: ConversationInitiationSourceSubagentTool, wire: "\"subagent_tool\""},
 		{variant: ConversationInitiationSourceAgentMessagesApi, wire: "\"agent_messages_api\""},
+		{variant: ConversationInitiationSourceWebsocketApi, wire: "\"websocket_api\""},
 	}
 	for _, tc := range cases {
 		tc := tc
@@ -111,6 +112,7 @@ func TestConversationInitiationSourceVariantsRoundTrip2(t *testing.T) {
 		{variant: ConversationInitiationSourceGenesysBotConnector, wire: "\"genesys_bot_connector\""},
 		{variant: ConversationInitiationSourceSubagentTool, wire: "\"subagent_tool\""},
 		{variant: ConversationInitiationSourceAgentMessagesApi, wire: "\"agent_messages_api\""},
+		{variant: ConversationInitiationSourceWebsocketApi, wire: "\"websocket_api\""},
 	}
 	for _, tc := range cases {
 		tc := tc
@@ -179,6 +181,7 @@ func TestConversationInitiationSourceVariantsRoundTrip3(t *testing.T) {
 		{variant: ConversationInitiationSourceGenesysBotConnector, wire: "\"genesys_bot_connector\""},
 		{variant: ConversationInitiationSourceSubagentTool, wire: "\"subagent_tool\""},
 		{variant: ConversationInitiationSourceAgentMessagesApi, wire: "\"agent_messages_api\""},
+		{variant: ConversationInitiationSourceWebsocketApi, wire: "\"websocket_api\""},
 	}
 	for _, tc := range cases {
 		tc := tc
@@ -247,6 +250,7 @@ func TestConversationInitiationSourceVariantsRoundTrip4(t *testing.T) {
 		{variant: ConversationInitiationSourceGenesysBotConnector, wire: "\"genesys_bot_connector\""},
 		{variant: ConversationInitiationSourceSubagentTool, wire: "\"subagent_tool\""},
 		{variant: ConversationInitiationSourceAgentMessagesApi, wire: "\"agent_messages_api\""},
+		{variant: ConversationInitiationSourceWebsocketApi, wire: "\"websocket_api\""},
 	}
 	for _, tc := range cases {
 		tc := tc

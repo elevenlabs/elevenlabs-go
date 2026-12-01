@@ -110,8 +110,15 @@ type ConfigManager struct {
 	speechEngine               apiconfig.Config
 	procedures                 apiconfig.Config
 	analysis                   apiconfig.Config
+	userMemory                 apiconfig.Config
+	facts                      apiconfig.Config
+	entities                   apiconfig.Config
+	agentsUsers                apiconfig.Config
 	environmentVariables       apiconfig.Config
 	environments               apiconfig.Config
+	requesters                 apiconfig.Config
+	slaPolicies                apiconfig.Config
+	tickets                    apiconfig.Config
 	realtime                   apiconfig.Config
 	compositionPlan            apiconfig.Config
 	finetunes                  apiconfig.Config
@@ -138,6 +145,7 @@ type ConfigManager struct {
 	staff                      apiconfig.Config
 	receptionists              apiconfig.Config
 	transferRules              apiconfig.Config
+	pronunciationRules         apiconfig.Config
 	holidays                   apiconfig.Config
 	locations                  apiconfig.Config
 	businessProfile            apiconfig.Config
@@ -258,8 +266,15 @@ func NewConfigManager(config apiconfig.Config) *ConfigManager {
 		speechEngine:               config,
 		procedures:                 config,
 		analysis:                   config,
+		userMemory:                 config,
+		facts:                      config,
+		entities:                   config,
+		agentsUsers:                config,
 		environmentVariables:       config,
 		environments:               config,
+		requesters:                 config,
+		slaPolicies:                config,
+		tickets:                    config,
 		realtime:                   config,
 		compositionPlan:            config,
 		finetunes:                  config,
@@ -286,6 +301,7 @@ func NewConfigManager(config apiconfig.Config) *ConfigManager {
 		staff:                      config,
 		receptionists:              config,
 		transferRules:              config,
+		pronunciationRules:         config,
 		holidays:                   config,
 		locations:                  config,
 		businessProfile:            config,
@@ -406,8 +422,15 @@ func (c *ConfigManager) SetBaseURL(baseURL string) {
 	c.speechEngine.SetBaseURL(baseURL)
 	c.procedures.SetBaseURL(baseURL)
 	c.analysis.SetBaseURL(baseURL)
+	c.userMemory.SetBaseURL(baseURL)
+	c.facts.SetBaseURL(baseURL)
+	c.entities.SetBaseURL(baseURL)
+	c.agentsUsers.SetBaseURL(baseURL)
 	c.environmentVariables.SetBaseURL(baseURL)
 	c.environments.SetBaseURL(baseURL)
+	c.requesters.SetBaseURL(baseURL)
+	c.slaPolicies.SetBaseURL(baseURL)
+	c.tickets.SetBaseURL(baseURL)
 	c.realtime.SetBaseURL(baseURL)
 	c.compositionPlan.SetBaseURL(baseURL)
 	c.finetunes.SetBaseURL(baseURL)
@@ -434,6 +457,7 @@ func (c *ConfigManager) SetBaseURL(baseURL string) {
 	c.staff.SetBaseURL(baseURL)
 	c.receptionists.SetBaseURL(baseURL)
 	c.transferRules.SetBaseURL(baseURL)
+	c.pronunciationRules.SetBaseURL(baseURL)
 	c.holidays.SetBaseURL(baseURL)
 	c.locations.SetBaseURL(baseURL)
 	c.businessProfile.SetBaseURL(baseURL)
@@ -553,8 +577,15 @@ func (c *ConfigManager) SetTimeout(timeout time.Duration) {
 	c.speechEngine.SetTimeout(timeout)
 	c.procedures.SetTimeout(timeout)
 	c.analysis.SetTimeout(timeout)
+	c.userMemory.SetTimeout(timeout)
+	c.facts.SetTimeout(timeout)
+	c.entities.SetTimeout(timeout)
+	c.agentsUsers.SetTimeout(timeout)
 	c.environmentVariables.SetTimeout(timeout)
 	c.environments.SetTimeout(timeout)
+	c.requesters.SetTimeout(timeout)
+	c.slaPolicies.SetTimeout(timeout)
+	c.tickets.SetTimeout(timeout)
 	c.realtime.SetTimeout(timeout)
 	c.compositionPlan.SetTimeout(timeout)
 	c.finetunes.SetTimeout(timeout)
@@ -581,6 +612,7 @@ func (c *ConfigManager) SetTimeout(timeout time.Duration) {
 	c.staff.SetTimeout(timeout)
 	c.receptionists.SetTimeout(timeout)
 	c.transferRules.SetTimeout(timeout)
+	c.pronunciationRules.SetTimeout(timeout)
 	c.holidays.SetTimeout(timeout)
 	c.locations.SetTimeout(timeout)
 	c.businessProfile.SetTimeout(timeout)
@@ -700,8 +732,15 @@ func (c *ConfigManager) SetRetryConfig(retry apiconfig.RetryConfig) {
 	c.speechEngine.SetRetryConfig(retry)
 	c.procedures.SetRetryConfig(retry)
 	c.analysis.SetRetryConfig(retry)
+	c.userMemory.SetRetryConfig(retry)
+	c.facts.SetRetryConfig(retry)
+	c.entities.SetRetryConfig(retry)
+	c.agentsUsers.SetRetryConfig(retry)
 	c.environmentVariables.SetRetryConfig(retry)
 	c.environments.SetRetryConfig(retry)
+	c.requesters.SetRetryConfig(retry)
+	c.slaPolicies.SetRetryConfig(retry)
+	c.tickets.SetRetryConfig(retry)
 	c.realtime.SetRetryConfig(retry)
 	c.compositionPlan.SetRetryConfig(retry)
 	c.finetunes.SetRetryConfig(retry)
@@ -728,6 +767,7 @@ func (c *ConfigManager) SetRetryConfig(retry apiconfig.RetryConfig) {
 	c.staff.SetRetryConfig(retry)
 	c.receptionists.SetRetryConfig(retry)
 	c.transferRules.SetRetryConfig(retry)
+	c.pronunciationRules.SetRetryConfig(retry)
 	c.holidays.SetRetryConfig(retry)
 	c.locations.SetRetryConfig(retry)
 	c.businessProfile.SetRetryConfig(retry)
@@ -1354,6 +1394,30 @@ func (c *ConfigManager) GetAnalysis() *apiconfig.Config {
 	return &c.analysis
 }
 
+// GetUserMemory returns the configuration for the UserMemory service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetUserMemory() *apiconfig.Config {
+	return &c.userMemory
+}
+
+// GetFacts returns the configuration for the Facts service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetFacts() *apiconfig.Config {
+	return &c.facts
+}
+
+// GetEntities returns the configuration for the Entities service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetEntities() *apiconfig.Config {
+	return &c.entities
+}
+
+// GetAgentsUsers returns the configuration for the AgentsUsers service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetAgentsUsers() *apiconfig.Config {
+	return &c.agentsUsers
+}
+
 // GetEnvironmentVariables returns the configuration for the EnvironmentVariables service.
 // Returns a pointer to the service-specific config for use in API calls.
 func (c *ConfigManager) GetEnvironmentVariables() *apiconfig.Config {
@@ -1364,6 +1428,24 @@ func (c *ConfigManager) GetEnvironmentVariables() *apiconfig.Config {
 // Returns a pointer to the service-specific config for use in API calls.
 func (c *ConfigManager) GetEnvironments() *apiconfig.Config {
 	return &c.environments
+}
+
+// GetRequesters returns the configuration for the Requesters service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetRequesters() *apiconfig.Config {
+	return &c.requesters
+}
+
+// GetSlaPolicies returns the configuration for the SlaPolicies service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetSlaPolicies() *apiconfig.Config {
+	return &c.slaPolicies
+}
+
+// GetTickets returns the configuration for the Tickets service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetTickets() *apiconfig.Config {
+	return &c.tickets
 }
 
 // GetRealtime returns the configuration for the Realtime service.
@@ -1520,6 +1602,12 @@ func (c *ConfigManager) GetReceptionists() *apiconfig.Config {
 // Returns a pointer to the service-specific config for use in API calls.
 func (c *ConfigManager) GetTransferRules() *apiconfig.Config {
 	return &c.transferRules
+}
+
+// GetPronunciationRules returns the configuration for the PronunciationRules service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetPronunciationRules() *apiconfig.Config {
+	return &c.pronunciationRules
 }
 
 // GetHolidays returns the configuration for the Holidays service.

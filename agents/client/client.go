@@ -2,6 +2,7 @@ package client
 
 import (
 	context "context"
+	agentsusers "github.com/elevenlabs/elevenlabs-go/agents/agentsusers"
 	analysisitemsclient "github.com/elevenlabs/elevenlabs-go/agents/analysisitems/client"
 	analyticsclient "github.com/elevenlabs/elevenlabs-go/agents/analytics/client"
 	batchcalls "github.com/elevenlabs/elevenlabs-go/agents/batchcalls"
@@ -31,6 +32,7 @@ import (
 	toolsclient "github.com/elevenlabs/elevenlabs-go/agents/tools/client"
 	triagetickets "github.com/elevenlabs/elevenlabs-go/agents/triagetickets"
 	twilio "github.com/elevenlabs/elevenlabs-go/agents/twilio"
+	usermemoryclient "github.com/elevenlabs/elevenlabs-go/agents/usermemory/client"
 	users "github.com/elevenlabs/elevenlabs-go/agents/users"
 	versions "github.com/elevenlabs/elevenlabs-go/agents/versions"
 	whatsapp "github.com/elevenlabs/elevenlabs-go/agents/whatsapp"
@@ -78,6 +80,8 @@ type Client struct {
 	MergeProposals    *mergeproposals.Client
 	OutboundCampaigns *outboundcampaignsclient.Client
 	Procedures        *proceduresclient.Client
+	UserMemory        *usermemoryclient.Client
+	AgentsUsers       *agentsusers.Client
 	Realtime          *realtime.Client
 
 	options *core.RequestOptions
@@ -121,6 +125,8 @@ func NewClient(options *core.RequestOptions) *Client {
 		MergeProposals:    mergeproposals.NewClient(options),
 		OutboundCampaigns: outboundcampaignsclient.NewClient(options),
 		Procedures:        proceduresclient.NewClient(options),
+		UserMemory:        usermemoryclient.NewClient(options),
+		AgentsUsers:       agentsusers.NewClient(options),
 		Realtime:          realtime.NewClient(options),
 		options:           options,
 		baseURL:           options.BaseURL,

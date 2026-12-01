@@ -241,3 +241,43 @@ func (r *RawClient) Remove(ctx context.Context, agentId string, branchId string,
 		Body:       response,
 	}, nil
 }
+
+// Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+func (r *RawClient) UpdateVisibility(ctx context.Context, agentId string, branchId string, procedureId string, request *agents.UpdateProcedureVisibilityRequestModel, opts ...option.RequestOption) (*core.Response[*types.ProcedureDraftResponseModel], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.elevenlabs.io",
+	)
+	endpointURL := internal.EncodeURL(baseURL+"/v1/convai/agents/%v/branches/%v/procedures/%v/visibility", agentId, branchId, procedureId)
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	headers.Add("Content-Type", "application/json")
+	var response types.ProcedureDraftResponseModel
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodPatch,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Request:         request,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*types.ProcedureDraftResponseModel]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       &response,
+	}, nil
+}

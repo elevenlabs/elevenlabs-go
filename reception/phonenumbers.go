@@ -13,7 +13,7 @@ type CreatePhoneAssignmentRequest struct {
 	XiWorkspaceId string `json:"-" url:"-" explode:"false" serializationStyle:"simple" headerParam:"xi-workspace-id" required:"true"`
 	// The receptionist that answers calls to the number.
 	CustomerFacingAgentId string `json:"customer_facing_agent_id" xml:"customer_facing_agent_id" required:"true"`
-	// Preferred US or Canadian area codes, e.g. `["415", "628"]`. Codes outside the business's country are ignored, and any number is given when none of these is available.
+	// Preferred area codes, e.g. `["415", "628"]`. In the US and Canada, codes outside the business's country are ignored, and any number is given when none of these is available. For a local number in a country that requires paperwork, give the code as dialed in that country, e.g. `["020"]` for London, and only a number in one of the first five of these areas is issued. Ignored where a local number has to be in the business address's own area, or where numbers have no area.
 	AreaCodes []string `json:"area_codes,omitempty" xml:"area_codes,omitempty"`
 	// Local or mobile, in a country that requires paperwork before a number takes calls. Leave unset to try mobile first. Ignored in the US and Canada.
 	NumberType *types.ApplicationNumberType `json:"number_type,omitempty" xml:"number_type,omitempty"`

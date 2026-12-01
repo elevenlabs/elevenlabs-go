@@ -41,6 +41,15 @@ func (c *Client) List(ctx context.Context, campaignId string, request *outboundc
 	return response.Body, nil
 }
 
+// Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+func (c *Client) Create(ctx context.Context, campaignId string, request *outboundcampaigns.AddLeadsRequest, opts ...option.RequestOption) (*types.AddLeadsResponse, error) {
+	response, err := c.WithRawResponse.Create(ctx, campaignId, request, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Get one lead of an outbound campaign.
 func (c *Client) Get(ctx context.Context, campaignId string, leadId string, opts ...option.RequestOption) (*types.LeadDetailResponse, error) {
 	response, err := c.WithRawResponse.Get(ctx, campaignId, leadId, opts...)

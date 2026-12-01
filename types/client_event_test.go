@@ -36,6 +36,7 @@ func TestClientEventVariantsRoundTrip(t *testing.T) {
 		{variant: ClientEventDtmfRequest, wire: "\"dtmf_request\""},
 		{variant: ClientEventAgentResponseComplete, wire: "\"agent_response_complete\""},
 		{variant: ClientEventContextUsage, wire: "\"context_usage\""},
+		{variant: ClientEventAgentSpeaker, wire: "\"agent_speaker\""},
 		{variant: ClientEventInternalTurnProbability, wire: "\"internal_turn_probability\""},
 		{variant: ClientEventInternalTentativeAgentResponse, wire: "\"internal_tentative_agent_response\""},
 	}
@@ -99,6 +100,7 @@ func TestClientEventVariantsRoundTrip2(t *testing.T) {
 		{variant: ClientEventDtmfRequest, wire: "\"dtmf_request\""},
 		{variant: ClientEventAgentResponseComplete, wire: "\"agent_response_complete\""},
 		{variant: ClientEventContextUsage, wire: "\"context_usage\""},
+		{variant: ClientEventAgentSpeaker, wire: "\"agent_speaker\""},
 		{variant: ClientEventInternalTurnProbability, wire: "\"internal_turn_probability\""},
 		{variant: ClientEventInternalTentativeAgentResponse, wire: "\"internal_tentative_agent_response\""},
 	}

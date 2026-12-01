@@ -153,8 +153,10 @@ type BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch struct {
 	IsArchived *bool `json:"is_archived,omitempty" xml:"is_archived,omitempty"`
 	// The protection level for the branch
 	ProtectionStatus *types.BranchProtectionStatus `json:"protection_status,omitempty" xml:"protection_status,omitempty"`
-	// When true, rebase this branch onto main automatically after each new main version. Cannot be enabled on the main branch.
+	// When true, rebase this branch automatically after each new version of the branch it is kept in sync with (`sync_branch_id`, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.
 	AutoRebase *bool `json:"auto_rebase,omitempty" xml:"auto_rebase,omitempty"`
+	// ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.
+	SyncBranchId *string `json:"sync_branch_id,omitempty" xml:"sync_branch_id,omitempty"`
 }
 
 func (b *BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch) GetBranchId() (value string) {
@@ -206,6 +208,13 @@ func (b *BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch) GetAut
 	return b.AutoRebase
 }
 
+func (b *BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch) GetSyncBranchId() (value *string) {
+	if b == nil {
+		return
+	}
+	return b.SyncBranchId
+}
+
 func (b *BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch) SetBranchId(branchId string) {
 	b.BranchId = branchId
 }
@@ -232,6 +241,10 @@ func (b *BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch) SetPro
 
 func (b *BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch) SetAutoRebase(autoRebase *bool) {
 	b.AutoRebase = autoRebase
+}
+
+func (b *BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch) SetSyncBranchId(syncBranchId *string) {
+	b.SyncBranchId = syncBranchId
 }
 
 func (b *BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch) GetExtraProperties() map[string]interface{} {
@@ -503,12 +516,14 @@ func (b *BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePos
 var (
 	listBranchesRequestFieldIncludeArchived     = big.NewInt(1 << 0)
 	listBranchesRequestFieldLimit               = big.NewInt(1 << 1)
-	listBranchesRequestFieldIncludeCommitStatus = big.NewInt(1 << 2)
+	listBranchesRequestFieldPage                = big.NewInt(1 << 2)
+	listBranchesRequestFieldIncludeCommitStatus = big.NewInt(1 << 3)
 )
 
 type ListBranchesRequest struct {
 	IncludeArchived     *bool `json:"-" url:"include_archived,omitempty"`
 	Limit               *int  `json:"-" url:"limit,omitempty"`
+	Page                *int  `json:"-" url:"page,omitempty"`
 	IncludeCommitStatus *bool `json:"-" url:"include_commit_status,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -534,6 +549,13 @@ func (l *ListBranchesRequest) SetIncludeArchived(includeArchived *bool) {
 func (l *ListBranchesRequest) SetLimit(limit *int) {
 	l.Limit = limit
 	l.require(listBranchesRequestFieldLimit)
+}
+
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListBranchesRequest) SetPage(page *int) {
+	l.Page = page
+	l.require(listBranchesRequestFieldPage)
 }
 
 // SetIncludeCommitStatus sets the IncludeCommitStatus field and marks it as non-optional;

@@ -8,16 +8,17 @@ import (
 )
 
 type ConversationHistorySipTrunkingPhoneCallModel struct {
-	Direction                 TelephonyDirection `json:"direction" xml:"direction" required:"true"`
-	PhoneNumberId             string             `json:"phone_number_id" xml:"phone_number_id" required:"true"`
-	AgentNumber               string             `json:"agent_number" xml:"agent_number" required:"true"`
-	ExternalNumber            string             `json:"external_number" xml:"external_number" required:"true"`
-	CallResult                *CallResult        `json:"call_result,omitempty" xml:"call_result,omitempty"`
-	type_                     string
-	CallId                    *string           `json:"call_id,omitempty" xml:"call_id,omitempty"`
-	CallSid                   string            `json:"call_sid" xml:"call_sid" required:"true"`
-	SipHeaderDynamicVariables map[string]string `json:"sip_header_dynamic_variables,omitempty"`
-	extraProperties           map[string]interface{}
+	Direction                   TelephonyDirection `json:"direction" xml:"direction" required:"true"`
+	PhoneNumberId               string             `json:"phone_number_id" xml:"phone_number_id" required:"true"`
+	AgentNumber                 string             `json:"agent_number" xml:"agent_number" required:"true"`
+	ExternalNumber              string             `json:"external_number" xml:"external_number" required:"true"`
+	CallResult                  *CallResult        `json:"call_result,omitempty" xml:"call_result,omitempty"`
+	type_                       string
+	CallId                      *string           `json:"call_id,omitempty" xml:"call_id,omitempty"`
+	CallSid                     string            `json:"call_sid" xml:"call_sid" required:"true"`
+	ConferenceTransferSipCallId *string           `json:"conference_transfer_sip_call_id,omitempty" xml:"conference_transfer_sip_call_id,omitempty"`
+	SipHeaderDynamicVariables   map[string]string `json:"sip_header_dynamic_variables,omitempty"`
+	extraProperties             map[string]interface{}
 }
 
 func (c *ConversationHistorySipTrunkingPhoneCallModel) GetDirection() (value TelephonyDirection) {
@@ -69,6 +70,13 @@ func (c *ConversationHistorySipTrunkingPhoneCallModel) GetCallSid() (value strin
 	return c.CallSid
 }
 
+func (c *ConversationHistorySipTrunkingPhoneCallModel) GetConferenceTransferSipCallId() (value *string) {
+	if c == nil {
+		return
+	}
+	return c.ConferenceTransferSipCallId
+}
+
 func (c *ConversationHistorySipTrunkingPhoneCallModel) GetSipHeaderDynamicVariables() (value map[string]string) {
 	if c == nil {
 		return
@@ -102,6 +110,10 @@ func (c *ConversationHistorySipTrunkingPhoneCallModel) SetCallId(callId *string)
 
 func (c *ConversationHistorySipTrunkingPhoneCallModel) SetCallSid(callSid string) {
 	c.CallSid = callSid
+}
+
+func (c *ConversationHistorySipTrunkingPhoneCallModel) SetConferenceTransferSipCallId(conferenceTransferSipCallId *string) {
+	c.ConferenceTransferSipCallId = conferenceTransferSipCallId
 }
 
 func (c *ConversationHistorySipTrunkingPhoneCallModel) SetSipHeaderDynamicVariables(sipHeaderDynamicVariables map[string]string) {

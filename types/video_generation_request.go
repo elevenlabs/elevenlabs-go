@@ -13,6 +13,7 @@ type VideoGenerationRequest struct {
 	BytedanceSeedanceV2Mini *BytedanceSeedance2MiniRequest
 	BytedanceSeedanceV25    *BytedanceSeedance25Request
 	CreatifyAurora          *CreatifyAuroraRequest
+	CreatifyAurora2         *CreatifyAurora2Request
 	Veo31FastGenerate001    *Veo31FastRequest
 	Veo31Generate001        *Veo31Request
 }
@@ -65,6 +66,16 @@ func (v *VideoGenerationRequest) GetCreatifyAurora() *CreatifyAuroraRequest {
 		return nil
 	}
 	return v.CreatifyAurora
+}
+
+func (v *VideoGenerationRequest) GetCreatifyAurora2() *CreatifyAurora2Request {
+	if v == nil {
+		return nil
+	}
+	if v.CreatifyAurora2 == nil {
+		return nil
+	}
+	return v.CreatifyAurora2
 }
 
 func (v *VideoGenerationRequest) GetVeo31FastGenerate001() *Veo31FastRequest {
@@ -136,6 +147,12 @@ func (v *VideoGenerationRequest) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		v.CreatifyAurora = value
+	case "creatify-aurora-2":
+		value := new(CreatifyAurora2Request)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		v.CreatifyAurora2 = value
 	case "veo-3.1-fast-generate-001":
 		value := new(Veo31FastRequest)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -171,6 +188,9 @@ func (v VideoGenerationRequest) MarshalJSON() ([]byte, error) {
 	if v.CreatifyAurora != nil {
 		return internal.MarshalJSONWithDiscriminant(v.CreatifyAurora, "model_id", "creatify-aurora")
 	}
+	if v.CreatifyAurora2 != nil {
+		return internal.MarshalJSONWithDiscriminant(v.CreatifyAurora2, "model_id", "creatify-aurora-2")
+	}
 	if v.Veo31FastGenerate001 != nil {
 		return internal.MarshalJSONWithDiscriminant(v.Veo31FastGenerate001, "model_id", "veo-3.1-fast-generate-001")
 	}
@@ -186,6 +206,7 @@ type VideoGenerationRequestVisitor interface {
 	VisitBytedanceSeedanceV2Mini(*BytedanceSeedance2MiniRequest) error
 	VisitBytedanceSeedanceV25(*BytedanceSeedance25Request) error
 	VisitCreatifyAurora(*CreatifyAuroraRequest) error
+	VisitCreatifyAurora2(*CreatifyAurora2Request) error
 	VisitVeo31FastGenerate001(*Veo31FastRequest) error
 	VisitVeo31Generate001(*Veo31Request) error
 }
@@ -205,6 +226,9 @@ func (v *VideoGenerationRequest) Accept(visitor VideoGenerationRequestVisitor) e
 	}
 	if v.CreatifyAurora != nil {
 		return visitor.VisitCreatifyAurora(v.CreatifyAurora)
+	}
+	if v.CreatifyAurora2 != nil {
+		return visitor.VisitCreatifyAurora2(v.CreatifyAurora2)
 	}
 	if v.Veo31FastGenerate001 != nil {
 		return visitor.VisitVeo31FastGenerate001(v.Veo31FastGenerate001)
@@ -234,6 +258,9 @@ func (v *VideoGenerationRequest) validate() error {
 	}
 	if v.CreatifyAurora != nil {
 		fields = append(fields, "creatify-aurora")
+	}
+	if v.CreatifyAurora2 != nil {
+		fields = append(fields, "creatify-aurora-2")
 	}
 	if v.Veo31FastGenerate001 != nil {
 		fields = append(fields, "veo-3.1-fast-generate-001")

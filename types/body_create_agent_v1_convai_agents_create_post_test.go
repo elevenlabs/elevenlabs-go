@@ -99,6 +99,7 @@ func TestBodyCreateAgentV1ConvaiAgentsCreatePostRoundTrip(t *testing.T) {
     "conversation": {
       "text_only": true,
       "max_duration_seconds": 123,
+      "max_duration_warning_seconds": 123,
       "client_events": [
         "conversation_initiation_metadata"
       ],
@@ -280,6 +281,21 @@ func TestBodyCreateAgentV1ConvaiAgentsCreatePostRoundTrip(t *testing.T) {
                     ]
                   }
                 ]
+              },
+              "additional_properties": {
+                "type": "boolean",
+                "description": "value",
+                "enum": [
+                  "value"
+                ],
+                "is_system_provided": true,
+                "dynamic_variable": "value",
+                "allowed_values": {
+                  "dynamic_variable": "value"
+                },
+                "allowed_values_dynamic_variable": "value",
+                "constant_value": "value",
+                "is_omitted": true
               }
             }
           }
@@ -650,6 +666,21 @@ func TestBodyCreateAgentV1ConvaiAgentsCreatePostRoundTrip(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_body_schema": {
@@ -696,6 +727,21 @@ func TestBodyCreateAgentV1ConvaiAgentsCreatePostRoundTrip(t *testing.T) {
                       ]
                     }
                   ]
+                },
+                "additional_properties": {
+                  "type": "boolean",
+                  "description": "value",
+                  "enum": [
+                    "value"
+                  ],
+                  "is_system_provided": true,
+                  "dynamic_variable": "value",
+                  "allowed_values": {
+                    "dynamic_variable": "value"
+                  },
+                  "allowed_values_dynamic_variable": "value",
+                  "constant_value": "value",
+                  "is_omitted": true
                 }
               },
               "response_filter": {
@@ -797,17 +843,30 @@ func TestBodyCreateAgentV1ConvaiAgentsCreatePostRoundTrip(t *testing.T) {
         "start_call": "value",
         "start_chat": "value",
         "new_call": "value",
+        "resume_call": "value",
         "end_call": "value",
+        "end_chat": "value",
         "mute_microphone": "value",
         "change_language": "value",
         "collapse": "value",
         "expand": "value",
+        "expand_widget": "value",
+        "collapse_widget": "value",
+        "dismiss": "value",
+        "open_chat": "value",
         "copied": "value",
         "accept_terms": "value",
         "dismiss_terms": "value",
+        "end_chat_confirmation_title": "value",
+        "end_chat_confirmation_description": "value",
+        "end_call_confirmation_title": "value",
+        "end_call_confirmation_description": "value",
+        "end_call_confirm": "value",
+        "cancel_end_confirmation": "value",
         "listening_status": "value",
         "speaking_status": "value",
         "connecting_status": "value",
+        "reconnecting_status": "value",
         "chatting_status": "value",
         "queue_waiting_status": "value",
         "queue_waiting_status_short": "value",
@@ -831,6 +890,8 @@ func TestBodyCreateAgentV1ConvaiAgentsCreatePostRoundTrip(t *testing.T) {
         "send_message": "value",
         "text_mode": "value",
         "voice_mode": "value",
+        "voice_mode_label": "value",
+        "text_mode_label": "value",
         "switched_to_text_mode": "value",
         "switched_to_voice_mode": "value",
         "copy": "value",
@@ -846,7 +907,12 @@ func TestBodyCreateAgentV1ConvaiAgentsCreatePostRoundTrip(t *testing.T) {
         "file_too_large": "value",
         "file_limit_reached": "value",
         "typing_indicator": "value",
-        "rich_content_unavailable": "value"
+        "thinking_status": "value",
+        "rich_content_unavailable": "value",
+        "carousel_previous": "value",
+        "carousel_next": "value",
+        "new_message": "value",
+        "new_messages": "value"
       },
       "styles": {
         "base": "value",
@@ -874,6 +940,7 @@ func TestBodyCreateAgentV1ConvaiAgentsCreatePostRoundTrip(t *testing.T) {
       "end_confirmation_enabled": true,
       "mobile_fullscreen": true,
       "transcript_speech_sync_enabled": true,
+      "layout": "default",
       "language_selector": true,
       "supports_text_only": true,
       "custom_avatar_path": "value",
@@ -884,17 +951,30 @@ func TestBodyCreateAgentV1ConvaiAgentsCreatePostRoundTrip(t *testing.T) {
             "start_call": "value",
             "start_chat": "value",
             "new_call": "value",
+            "resume_call": "value",
             "end_call": "value",
+            "end_chat": "value",
             "mute_microphone": "value",
             "change_language": "value",
             "collapse": "value",
             "expand": "value",
+            "expand_widget": "value",
+            "collapse_widget": "value",
+            "dismiss": "value",
+            "open_chat": "value",
             "copied": "value",
             "accept_terms": "value",
             "dismiss_terms": "value",
+            "end_chat_confirmation_title": "value",
+            "end_chat_confirmation_description": "value",
+            "end_call_confirmation_title": "value",
+            "end_call_confirmation_description": "value",
+            "end_call_confirm": "value",
+            "cancel_end_confirmation": "value",
             "listening_status": "value",
             "speaking_status": "value",
             "connecting_status": "value",
+            "reconnecting_status": "value",
             "chatting_status": "value",
             "queue_waiting_status": "value",
             "queue_waiting_status_short": "value",
@@ -918,6 +998,8 @@ func TestBodyCreateAgentV1ConvaiAgentsCreatePostRoundTrip(t *testing.T) {
             "send_message": "value",
             "text_mode": "value",
             "voice_mode": "value",
+            "voice_mode_label": "value",
+            "text_mode_label": "value",
             "switched_to_text_mode": "value",
             "switched_to_voice_mode": "value",
             "copy": "value",
@@ -933,7 +1015,12 @@ func TestBodyCreateAgentV1ConvaiAgentsCreatePostRoundTrip(t *testing.T) {
             "file_too_large": "value",
             "file_limit_reached": "value",
             "typing_indicator": "value",
-            "rich_content_unavailable": "value"
+            "thinking_status": "value",
+            "rich_content_unavailable": "value",
+            "carousel_previous": "value",
+            "carousel_next": "value",
+            "new_message": "value",
+            "new_messages": "value"
           },
           "text_contents_translation": {
             "source": {
@@ -1176,6 +1263,17 @@ func TestBodyCreateAgentV1ConvaiAgentsCreatePostRoundTrip(t *testing.T) {
         "excluded_data_collection_ids": [
           "value"
         ]
+      },
+      "user_memory": {
+        "enabled": true,
+        "scale": "minimal",
+        "identity_policy": {
+          "rules": [
+            {
+              "verification_method": "unverified"
+            }
+          ]
+        }
       }
     },
     "trust_context": "unknown",

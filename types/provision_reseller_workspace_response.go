@@ -19,10 +19,14 @@ type ProvisionResellerWorkspaceResponse struct {
 	ChargeCustomer *bool `json:"charge_customer,omitempty" xml:"charge_customer,omitempty"`
 	// A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.
 	HasPaymentIssue *bool `json:"has_payment_issue,omitempty" xml:"has_payment_issue,omitempty"`
+	// The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.
+	OwnerEmail *string `json:"owner_email,omitempty" xml:"owner_email,omitempty"`
 	// When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.
-	OnboardingCompletedAtUnix *int                `json:"onboarding_completed_at_unix,omitempty" xml:"onboarding_completed_at_unix,omitempty"`
-	MemberResults             []*TeamInviteResult `json:"member_results,omitempty" xml:"member_results,omitempty"`
-	extraProperties           map[string]interface{}
+	OnboardingCompletedAtUnix *int `json:"onboarding_completed_at_unix,omitempty" xml:"onboarding_completed_at_unix,omitempty"`
+	// Your own key-value pairs for the workspace.
+	Metadata        map[string]string   `json:"metadata,omitempty"`
+	MemberResults   []*TeamInviteResult `json:"member_results,omitempty" xml:"member_results,omitempty"`
+	extraProperties map[string]interface{}
 }
 
 func (p *ProvisionResellerWorkspaceResponse) GetWorkspaceId() (value string) {
@@ -88,11 +92,25 @@ func (p *ProvisionResellerWorkspaceResponse) GetHasPaymentIssue() (value *bool) 
 	return p.HasPaymentIssue
 }
 
+func (p *ProvisionResellerWorkspaceResponse) GetOwnerEmail() (value *string) {
+	if p == nil {
+		return
+	}
+	return p.OwnerEmail
+}
+
 func (p *ProvisionResellerWorkspaceResponse) GetOnboardingCompletedAtUnix() (value *int) {
 	if p == nil {
 		return
 	}
 	return p.OnboardingCompletedAtUnix
+}
+
+func (p *ProvisionResellerWorkspaceResponse) GetMetadata() (value map[string]string) {
+	if p == nil {
+		return
+	}
+	return p.Metadata
 }
 
 func (p *ProvisionResellerWorkspaceResponse) GetMemberResults() (value []*TeamInviteResult) {
@@ -138,8 +156,16 @@ func (p *ProvisionResellerWorkspaceResponse) SetHasPaymentIssue(hasPaymentIssue 
 	p.HasPaymentIssue = hasPaymentIssue
 }
 
+func (p *ProvisionResellerWorkspaceResponse) SetOwnerEmail(ownerEmail *string) {
+	p.OwnerEmail = ownerEmail
+}
+
 func (p *ProvisionResellerWorkspaceResponse) SetOnboardingCompletedAtUnix(onboardingCompletedAtUnix *int) {
 	p.OnboardingCompletedAtUnix = onboardingCompletedAtUnix
+}
+
+func (p *ProvisionResellerWorkspaceResponse) SetMetadata(metadata map[string]string) {
+	p.Metadata = metadata
 }
 
 func (p *ProvisionResellerWorkspaceResponse) SetMemberResults(memberResults []*TeamInviteResult) {

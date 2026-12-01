@@ -59,6 +59,8 @@ type BodySpeechToTextV1SpeechToTextPost struct {
 	UseSpeakerLibrary *bool `json:"use_speaker_library,omitempty" xml:"use_speaker_library,omitempty"`
 	// Whether to detect speaker roles (agent vs customer). Requires diarize=true. Cannot be used with use_multi_channel=true. When enabled, speaker_id values will be 'agent' and 'customer' instead of 'speaker_0', 'speaker_1', etc. Usage incurs an additional 10% surcharge on base transcription cost.
 	DetectSpeakerRoles *bool `json:"detect_speaker_roles,omitempty" xml:"detect_speaker_roles,omitempty"`
+	// Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.
+	InferSpeakerNames *bool `json:"infer_speaker_names,omitempty" xml:"infer_speaker_names,omitempty"`
 	// Redact entities from the transcript text. Accepts the same format as entity_detection: 'all', a category ('pii', 'phi'), or specific entity types. Must be a subset of entity_detection. When redaction is enabled, the entities field will not be returned.
 	EntityRedaction *BodySpeechToTextV1SpeechToTextPostEntityRedaction `json:"entity_redaction,omitempty" xml:"entity_redaction,omitempty"`
 	// How to format redacted entities. 'redacted' replaces with {REDACTED}, 'entity_type' replaces with {ENTITY_TYPE}, 'enumerated_entity_type' replaces with {ENTITY_TYPE_N} where N enumerates each occurrence. Only used when entity_redaction is set.
@@ -256,6 +258,13 @@ func (b *BodySpeechToTextV1SpeechToTextPost) GetDetectSpeakerRoles() (value *boo
 	return b.DetectSpeakerRoles
 }
 
+func (b *BodySpeechToTextV1SpeechToTextPost) GetInferSpeakerNames() (value *bool) {
+	if b == nil {
+		return
+	}
+	return b.InferSpeakerNames
+}
+
 func (b *BodySpeechToTextV1SpeechToTextPost) GetEntityRedaction() (value *BodySpeechToTextV1SpeechToTextPostEntityRedaction) {
 	if b == nil {
 		return
@@ -383,6 +392,10 @@ func (b *BodySpeechToTextV1SpeechToTextPost) SetUseSpeakerLibrary(useSpeakerLibr
 
 func (b *BodySpeechToTextV1SpeechToTextPost) SetDetectSpeakerRoles(detectSpeakerRoles *bool) {
 	b.DetectSpeakerRoles = detectSpeakerRoles
+}
+
+func (b *BodySpeechToTextV1SpeechToTextPost) SetInferSpeakerNames(inferSpeakerNames *bool) {
+	b.InferSpeakerNames = inferSpeakerNames
 }
 
 func (b *BodySpeechToTextV1SpeechToTextPost) SetEntityRedaction(entityRedaction *BodySpeechToTextV1SpeechToTextPostEntityRedaction) {

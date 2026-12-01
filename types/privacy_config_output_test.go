@@ -21,6 +21,17 @@ func TestPrivacyConfigOutputRoundTrip(t *testing.T) {
     "excluded_data_collection_ids": [
       "value"
     ]
+  },
+  "user_memory": {
+    "enabled": true,
+    "scale": "minimal",
+    "identity_policy": {
+      "rules": [
+        {
+          "verification_method": "unverified"
+        }
+      ]
+    }
   }
 }`
 	assertRoundTrip(t, wire, new(PrivacyConfigOutput))
@@ -43,6 +54,17 @@ func TestPrivacyConfigOutputRoundTrip2(t *testing.T) {
     "excluded_data_collection_ids": [
       "value"
     ]
+  },
+  "user_memory": {
+    "enabled": true,
+    "scale": "minimal",
+    "identity_policy": {
+      "rules": [
+        {
+          "verification_method": "unverified"
+        }
+      ]
+    }
   }
 }`
 	assertRoundTrip(t, wire, new(PrivacyConfigOutput))

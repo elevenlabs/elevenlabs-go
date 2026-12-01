@@ -108,6 +108,14 @@ func TestSendConversationMessageStreamRequestInputItemRoundTrip(t *testing.T) {
 	assertRoundTrip(t, wire, new(SendConversationMessageStreamRequestInputItem))
 }
 
+func TestStopConversationTurnRequestRoundTrip(t *testing.T) {
+	t.Parallel()
+	const wire = `{
+  "turn_id": "10"
+}`
+	assertRoundTrip(t, wire, new(StopConversationTurnRequest))
+}
+
 func TestListConversationsRequestExcludeStatusesItemVariantsRoundTrip(t *testing.T) {
 	t.Parallel()
 	type enumCase struct {

@@ -83,12 +83,14 @@ func TestListWire(t *testing.T) {
 	pageSizeValue := int(100)
 	dependencyLimitValue := int(100)
 	searchValue := string("value")
+	includeDependenciesValue := bool(true)
 	cursorValue := string("value")
 	request := &agents.ListSecretsRequest{
-		PageSize:        &pageSizeValue,
-		DependencyLimit: &dependencyLimitValue,
-		Search:          &searchValue,
-		Cursor:          &cursorValue,
+		PageSize:            &pageSizeValue,
+		DependencyLimit:     &dependencyLimitValue,
+		Search:              &searchValue,
+		IncludeDependencies: &includeDependenciesValue,
+		Cursor:              &cursorValue,
 	}
 	result, err := client.List(context.Background(), request)
 	if err != nil {
@@ -228,6 +230,9 @@ func TestListWire(t *testing.T) {
 	if got := req.Query.Get("search"); got != "value" {
 		t.Fatalf("query %s: got %q want %q", "search", got, "value")
 	}
+	if got := req.Query.Get("include_dependencies"); got != "true" {
+		t.Fatalf("query %s: got %q want %q", "include_dependencies", got, "true")
+	}
 	if got := req.Query.Get("cursor"); got != "value" {
 		t.Fatalf("query %s: got %q want %q", "cursor", got, "value")
 	}
@@ -256,12 +261,14 @@ func TestListWireError422(t *testing.T) {
 	pageSizeValue := int(100)
 	dependencyLimitValue := int(100)
 	searchValue := string("value")
+	includeDependenciesValue := bool(true)
 	cursorValue := string("value")
 	request := &agents.ListSecretsRequest{
-		PageSize:        &pageSizeValue,
-		DependencyLimit: &dependencyLimitValue,
-		Search:          &searchValue,
-		Cursor:          &cursorValue,
+		PageSize:            &pageSizeValue,
+		DependencyLimit:     &dependencyLimitValue,
+		Search:              &searchValue,
+		IncludeDependencies: &includeDependenciesValue,
+		Cursor:              &cursorValue,
 	}
 	_, err := client.List(context.Background(), request)
 	if err == nil {

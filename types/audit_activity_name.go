@@ -9,6 +9,8 @@ type AuditActivityName string
 
 const (
 	AuditActivityNameAccountSecurityChange                          AuditActivityName = "Account Security Change"
+	AuditActivityNameAgentsUserDeleted                              AuditActivityName = "Agents User Deleted"
+	AuditActivityNameAgentsUserExported                             AuditActivityName = "Agents User Exported"
 	AuditActivityNameAgentsUserMemoryEntityDeleted                  AuditActivityName = "Agents User Memory Entity Deleted"
 	AuditActivityNameAgentsUserMemoryErased                         AuditActivityName = "Agents User Memory Erased"
 	AuditActivityNameAgentsUserMemoryExported                       AuditActivityName = "Agents User Memory Exported"
@@ -155,6 +157,10 @@ func NewAuditActivityNameFromString(s string) (AuditActivityName, error) {
 	switch s {
 	case "Account Security Change":
 		return AuditActivityNameAccountSecurityChange, nil
+	case "Agents User Deleted":
+		return AuditActivityNameAgentsUserDeleted, nil
+	case "Agents User Exported":
+		return AuditActivityNameAgentsUserExported, nil
 	case "Agents User Memory Entity Deleted":
 		return AuditActivityNameAgentsUserMemoryEntityDeleted, nil
 	case "Agents User Memory Erased":

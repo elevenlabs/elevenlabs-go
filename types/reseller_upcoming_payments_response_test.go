@@ -13,6 +13,7 @@ func TestResellerUpcomingPaymentsResponseRoundTrip(t *testing.T) {
       "workspace_name": "value",
       "subscription": {
         "tier_id": "value",
+        "subscription_price_usd": 9.99,
         "billing_period": "monthly_period",
         "billing_period_end_unix": 123,
         "cancel_at_unix": 123,

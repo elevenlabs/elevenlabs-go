@@ -16,7 +16,7 @@ type AgentBranchResponse struct {
 	IsArchived       bool                    `json:"is_archived" xml:"is_archived" required:"true"`
 	ProtectionStatus *BranchProtectionStatus `json:"protection_status,omitempty" xml:"protection_status,omitempty"`
 	AutoRebase       *bool                   `json:"auto_rebase,omitempty" xml:"auto_rebase,omitempty"`
-	// Set while the branch is kept in sync with another branch (Main today), pulling in its new versions automatically. Null when it is not synced.
+	// Set while the branch is kept in sync with another branch: automatically (`auto_rebase`), or with a chosen branch other than main. Null otherwise.
 	SyncStatus *BranchSyncStatus `json:"sync_status,omitempty" xml:"sync_status,omitempty"`
 	// Access information for the branch
 	AccessInfo *ResourceAccessInfo `json:"access_info,omitempty" xml:"access_info,omitempty"`

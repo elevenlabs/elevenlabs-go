@@ -7,11 +7,12 @@ import (
 )
 
 type TransferToNumberResultSipSuccessModel struct {
-	Status          *string `json:"status,omitempty" xml:"status,omitempty"`
-	TransferNumber  string  `json:"transfer_number" xml:"transfer_number" required:"true"`
-	Reason          *string `json:"reason,omitempty" xml:"reason,omitempty"`
-	Note            *string `json:"note,omitempty" xml:"note,omitempty"`
-	extraProperties map[string]interface{}
+	Status                      *string `json:"status,omitempty" xml:"status,omitempty"`
+	TransferNumber              string  `json:"transfer_number" xml:"transfer_number" required:"true"`
+	Reason                      *string `json:"reason,omitempty" xml:"reason,omitempty"`
+	Note                        *string `json:"note,omitempty" xml:"note,omitempty"`
+	ConferenceTransferSipCallId *string `json:"conference_transfer_sip_call_id,omitempty" xml:"conference_transfer_sip_call_id,omitempty"`
+	extraProperties             map[string]interface{}
 }
 
 func (t *TransferToNumberResultSipSuccessModel) GetStatus() (value *string) {
@@ -42,6 +43,13 @@ func (t *TransferToNumberResultSipSuccessModel) GetNote() (value *string) {
 	return t.Note
 }
 
+func (t *TransferToNumberResultSipSuccessModel) GetConferenceTransferSipCallId() (value *string) {
+	if t == nil {
+		return
+	}
+	return t.ConferenceTransferSipCallId
+}
+
 func (t *TransferToNumberResultSipSuccessModel) SetStatus(status *string) {
 	t.Status = status
 }
@@ -56,6 +64,10 @@ func (t *TransferToNumberResultSipSuccessModel) SetReason(reason *string) {
 
 func (t *TransferToNumberResultSipSuccessModel) SetNote(note *string) {
 	t.Note = note
+}
+
+func (t *TransferToNumberResultSipSuccessModel) SetConferenceTransferSipCallId(conferenceTransferSipCallId *string) {
+	t.ConferenceTransferSipCallId = conferenceTransferSipCallId
 }
 
 func (t *TransferToNumberResultSipSuccessModel) GetExtraProperties() map[string]interface{} {

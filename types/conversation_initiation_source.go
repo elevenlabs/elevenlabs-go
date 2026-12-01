@@ -38,6 +38,7 @@ const (
 	ConversationInitiationSourceGenesysBotConnector   ConversationInitiationSource = "genesys_bot_connector"
 	ConversationInitiationSourceSubagentTool          ConversationInitiationSource = "subagent_tool"
 	ConversationInitiationSourceAgentMessagesApi      ConversationInitiationSource = "agent_messages_api"
+	ConversationInitiationSourceWebsocketApi          ConversationInitiationSource = "websocket_api"
 )
 
 func NewConversationInitiationSourceFromString(s string) (ConversationInitiationSource, error) {
@@ -102,6 +103,8 @@ func NewConversationInitiationSourceFromString(s string) (ConversationInitiation
 		return ConversationInitiationSourceSubagentTool, nil
 	case "agent_messages_api":
 		return ConversationInitiationSourceAgentMessagesApi, nil
+	case "websocket_api":
+		return ConversationInitiationSourceWebsocketApi, nil
 	}
 	var t ConversationInitiationSource
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

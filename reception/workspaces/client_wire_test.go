@@ -30,6 +30,7 @@ func TestListWire(t *testing.T) {
       "created_at_unix": 123,
       "subscription": {
         "tier_id": "value",
+        "subscription_price_usd": 9.99,
         "billing_period": "monthly_period",
         "billing_period_end_unix": 123,
         "cancel_at_unix": 123,
@@ -38,9 +39,14 @@ func TestListWire(t *testing.T) {
       },
       "charge_customer": true,
       "has_payment_issue": true,
-      "onboarding_completed_at_unix": 123
+      "owner_email": "value",
+      "onboarding_completed_at_unix": 123,
+      "metadata": {
+        "key": "value"
+      }
     }
   ],
+  "total": 123,
   "next_cursor": "value",
   "has_more": true
 }`)
@@ -51,9 +57,11 @@ func TestListWire(t *testing.T) {
 
 	cursorValue := string("value")
 	pageSizeValue := int(100)
+	searchValue := string("value")
 	request := &reception.ListWorkspacesRequest{
 		Cursor:   &cursorValue,
 		PageSize: &pageSizeValue,
+		Search:   &searchValue,
 	}
 	result, err := client.List(context.Background(), request)
 	if err != nil {
@@ -74,6 +82,7 @@ func TestListWire(t *testing.T) {
       "created_at_unix": 123,
       "subscription": {
         "tier_id": "value",
+        "subscription_price_usd": 9.99,
         "billing_period": "monthly_period",
         "billing_period_end_unix": 123,
         "cancel_at_unix": 123,
@@ -82,9 +91,14 @@ func TestListWire(t *testing.T) {
       },
       "charge_customer": true,
       "has_payment_issue": true,
-      "onboarding_completed_at_unix": 123
+      "owner_email": "value",
+      "onboarding_completed_at_unix": 123,
+      "metadata": {
+        "key": "value"
+      }
     }
   ],
+  "total": 123,
   "next_cursor": "value",
   "has_more": true
 }`)) {
@@ -99,6 +113,7 @@ func TestListWire(t *testing.T) {
       "created_at_unix": 123,
       "subscription": {
         "tier_id": "value",
+        "subscription_price_usd": 9.99,
         "billing_period": "monthly_period",
         "billing_period_end_unix": 123,
         "cancel_at_unix": 123,
@@ -107,9 +122,14 @@ func TestListWire(t *testing.T) {
       },
       "charge_customer": true,
       "has_payment_issue": true,
-      "onboarding_completed_at_unix": 123
+      "owner_email": "value",
+      "onboarding_completed_at_unix": 123,
+      "metadata": {
+        "key": "value"
+      }
     }
   ],
+  "total": 123,
   "next_cursor": "value",
   "has_more": true
 }`)
@@ -127,6 +147,9 @@ func TestListWire(t *testing.T) {
 	}
 	if got := req.Query.Get("page_size"); got != "100" {
 		t.Fatalf("query %s: got %q want %q", "page_size", got, "100")
+	}
+	if got := req.Query.Get("search"); got != "value" {
+		t.Fatalf("query %s: got %q want %q", "search", got, "value")
 	}
 }
 
@@ -152,9 +175,11 @@ func TestListWireError422(t *testing.T) {
 
 	cursorValue := string("value")
 	pageSizeValue := int(100)
+	searchValue := string("value")
 	request := &reception.ListWorkspacesRequest{
 		Cursor:   &cursorValue,
 		PageSize: &pageSizeValue,
+		Search:   &searchValue,
 	}
 	_, err := client.List(context.Background(), request)
 	if err == nil {
@@ -181,6 +206,7 @@ func TestCreateWire(t *testing.T) {
   "created_at_unix": 123,
   "subscription": {
     "tier_id": "value",
+    "subscription_price_usd": 9.99,
     "billing_period": "monthly_period",
     "billing_period_end_unix": 123,
     "cancel_at_unix": 123,
@@ -189,7 +215,11 @@ func TestCreateWire(t *testing.T) {
   },
   "charge_customer": true,
   "has_payment_issue": true,
+  "owner_email": "value",
   "onboarding_completed_at_unix": 123,
+  "metadata": {
+    "key": "value"
+  },
   "member_results": [
     {
       "email": "value",
@@ -220,6 +250,9 @@ func TestCreateWire(t *testing.T) {
     }
   ],
   "complete_onboarding": true,
+  "metadata": {
+    "key": "value"
+  },
   "idempotency_key": "value"
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -241,6 +274,7 @@ func TestCreateWire(t *testing.T) {
   "created_at_unix": 123,
   "subscription": {
     "tier_id": "value",
+    "subscription_price_usd": 9.99,
     "billing_period": "monthly_period",
     "billing_period_end_unix": 123,
     "cancel_at_unix": 123,
@@ -249,7 +283,11 @@ func TestCreateWire(t *testing.T) {
   },
   "charge_customer": true,
   "has_payment_issue": true,
+  "owner_email": "value",
   "onboarding_completed_at_unix": 123,
+  "metadata": {
+    "key": "value"
+  },
   "member_results": [
     {
       "email": "value",
@@ -267,6 +305,7 @@ func TestCreateWire(t *testing.T) {
   "created_at_unix": 123,
   "subscription": {
     "tier_id": "value",
+    "subscription_price_usd": 9.99,
     "billing_period": "monthly_period",
     "billing_period_end_unix": 123,
     "cancel_at_unix": 123,
@@ -275,7 +314,11 @@ func TestCreateWire(t *testing.T) {
   },
   "charge_customer": true,
   "has_payment_issue": true,
+  "owner_email": "value",
   "onboarding_completed_at_unix": 123,
+  "metadata": {
+    "key": "value"
+  },
   "member_results": [
     {
       "email": "value",
@@ -339,11 +382,171 @@ func TestCreateWireError422(t *testing.T) {
     }
   ],
   "complete_onboarding": true,
+  "metadata": {
+    "key": "value"
+  },
   "idempotency_key": "value"
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
 	_, err := client.Create(context.Background(), &request)
+	if err == nil {
+		t.Fatal("expected an error for a 422 response")
+	}
+	var apiErr *core.APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("expected a *core.APIError, got %T: %v", err, err)
+	}
+	if apiErr.StatusCode != 422 {
+		t.Fatalf("status: got %d want %d", apiErr.StatusCode, 422)
+	}
+}
+
+func TestUpdateWire(t *testing.T) {
+	t.Parallel()
+
+	server, recorded := serveWireReceptionWorkspaces(t, 200, `{
+  "workspace_id": "value",
+  "business_name": "value",
+  "billing_tier": "value",
+  "receptionist_count": 123,
+  "calls_last_30_days": 123,
+  "created_at_unix": 123,
+  "subscription": {
+    "tier_id": "value",
+    "subscription_price_usd": 9.99,
+    "billing_period": "monthly_period",
+    "billing_period_end_unix": 123,
+    "cancel_at_unix": 123,
+    "pending_downgrade_tier": "value",
+    "pending_downgrade_at_unix": 123
+  },
+  "charge_customer": true,
+  "has_payment_issue": true,
+  "owner_email": "value",
+  "onboarding_completed_at_unix": 123,
+  "metadata": {
+    "key": "value"
+  }
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+	))
+
+	var request reception.UpdateResellerWorkspaceRequest
+	if err := json.Unmarshal([]byte(`{
+  "workspace_id": "value",
+  "metadata": {
+    "key": "value"
+  }
+}`), &request); err != nil {
+		t.Fatalf("unmarshal request body: %v", err)
+	}
+	result, err := client.Update(context.Background(), string("value"), &request)
+	if err != nil {
+		t.Fatalf("call: %v", err)
+	}
+	gotResponse, err := json.Marshal(result)
+	if err != nil {
+		t.Fatalf("marshal result: %v", err)
+	}
+	if !wireJSONBytesEqualReceptionWorkspaces(gotResponse, []byte(`{
+  "workspace_id": "value",
+  "business_name": "value",
+  "billing_tier": "value",
+  "receptionist_count": 123,
+  "calls_last_30_days": 123,
+  "created_at_unix": 123,
+  "subscription": {
+    "tier_id": "value",
+    "subscription_price_usd": 9.99,
+    "billing_period": "monthly_period",
+    "billing_period_end_unix": 123,
+    "cancel_at_unix": 123,
+    "pending_downgrade_tier": "value",
+    "pending_downgrade_at_unix": 123
+  },
+  "charge_customer": true,
+  "has_payment_issue": true,
+  "owner_email": "value",
+  "onboarding_completed_at_unix": 123,
+  "metadata": {
+    "key": "value"
+  }
+}`)) {
+		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "workspace_id": "value",
+  "business_name": "value",
+  "billing_tier": "value",
+  "receptionist_count": 123,
+  "calls_last_30_days": 123,
+  "created_at_unix": 123,
+  "subscription": {
+    "tier_id": "value",
+    "subscription_price_usd": 9.99,
+    "billing_period": "monthly_period",
+    "billing_period_end_unix": 123,
+    "cancel_at_unix": 123,
+    "pending_downgrade_tier": "value",
+    "pending_downgrade_at_unix": 123
+  },
+  "charge_customer": true,
+  "has_payment_issue": true,
+  "owner_email": "value",
+  "onboarding_completed_at_unix": 123,
+  "metadata": {
+    "key": "value"
+  }
+}`)
+	}
+
+	req := receiveWireReceptionWorkspaces(t, recorded)
+	if req.Method != "PATCH" {
+		t.Fatalf("method: got %q want %q", req.Method, "PATCH")
+	}
+	if req.Path != "/v1/reception/reseller/workspaces/value" {
+		t.Fatalf("path: got %q want %q", req.Path, "/v1/reception/reseller/workspaces/value")
+	}
+	wantBody, err := json.Marshal(&request)
+	if err != nil {
+		t.Fatalf("marshal request body: %v", err)
+	}
+	if !wireJSONContainsReceptionWorkspaces(req.Body, wantBody) {
+		t.Fatalf("request body mismatch\n got: %s\nwant: %s", string(req.Body), string(wantBody))
+	}
+}
+
+func TestUpdateWireError422(t *testing.T) {
+	t.Parallel()
+
+	server, _ := serveWireReceptionWorkspaces(t, 422, `{
+  "detail": [
+    {
+      "loc": [
+        "value"
+      ],
+      "msg": "value",
+      "type": "value"
+    }
+  ]
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+		option.WithMaxAttempts(1),
+	))
+
+	var request reception.UpdateResellerWorkspaceRequest
+	if err := json.Unmarshal([]byte(`{
+  "workspace_id": "value",
+  "metadata": {
+    "key": "value"
+  }
+}`), &request); err != nil {
+		t.Fatalf("unmarshal request body: %v", err)
+	}
+	_, err := client.Update(context.Background(), string("value"), &request)
 	if err == nil {
 		t.Fatal("expected an error for a 422 response")
 	}

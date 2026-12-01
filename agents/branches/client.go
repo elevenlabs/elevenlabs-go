@@ -59,7 +59,7 @@ func (c *Client) Get(ctx context.Context, agentId string, branchId string, opts 
 	return response.Body, nil
 }
 
-// Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+// Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
 func (c *Client) Update(ctx context.Context, agentId string, branchId string, request *agents.BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch, opts ...option.RequestOption) (*types.AgentBranchResponse, error) {
 	response, err := c.WithRawResponse.Update(ctx, agentId, branchId, request, opts...)
 	if err != nil {
@@ -95,7 +95,7 @@ func (c *Client) PreviewRebase(ctx context.Context, agentId string, branchId str
 	return response.Body, nil
 }
 
-// Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports.
+// Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
 func (c *Client) Rebase(ctx context.Context, agentId string, branchId string, request *agents.BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost, opts ...option.RequestOption) (any, error) {
 	response, err := c.WithRawResponse.Rebase(ctx, agentId, branchId, request, opts...)
 	if err != nil {
