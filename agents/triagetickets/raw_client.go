@@ -30,8 +30,8 @@ func NewRawClient(options *core.RequestOptions) *RawClient {
 	}
 }
 
-// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
-func (r *RawClient) List(ctx context.Context, agentId string, request *agents.ListTriageTicketsRequest, opts ...option.RequestOption) (*core.Response[*types.GetAgentConversationTicketsPageResponseModel], error) {
+// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
+func (r *RawClient) List(ctx context.Context, agentId string, request *agents.ListTriageTicketsRequest, opts ...option.RequestOption) (*core.Response[*types.GetAgentIssuesPageResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -53,7 +53,7 @@ func (r *RawClient) List(ctx context.Context, agentId string, request *agents.Li
 	if request == nil {
 		request = &agents.ListTriageTicketsRequest{}
 	}
-	var response types.GetAgentConversationTicketsPageResponseModel
+	var response types.GetAgentIssuesPageResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -71,7 +71,7 @@ func (r *RawClient) List(ctx context.Context, agentId string, request *agents.Li
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.GetAgentConversationTicketsPageResponseModel]{
+	return &core.Response[*types.GetAgentIssuesPageResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,
@@ -79,7 +79,7 @@ func (r *RawClient) List(ctx context.Context, agentId string, request *agents.Li
 }
 
 // Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
-func (r *RawClient) CreateManual(ctx context.Context, agentId string, request *agents.CreateManualTicketRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentConversationTicketResponseModel], error) {
+func (r *RawClient) CreateManual(ctx context.Context, agentId string, request *types.CreateManualIssueRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentIssueResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -92,7 +92,7 @@ func (r *RawClient) CreateManual(ctx context.Context, agentId string, request *a
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	var response types.AgentConversationTicketResponseModel
+	var response types.AgentIssueResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -111,7 +111,7 @@ func (r *RawClient) CreateManual(ctx context.Context, agentId string, request *a
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.AgentConversationTicketResponseModel]{
+	return &core.Response[*types.AgentIssueResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,
@@ -119,7 +119,7 @@ func (r *RawClient) CreateManual(ctx context.Context, agentId string, request *a
 }
 
 // List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
-func (r *RawClient) ListForWorkspace(ctx context.Context, request *agents.ListForWorkspaceTriageTicketsRequest, opts ...option.RequestOption) (*core.Response[*types.GetAgentConversationTicketsPageResponseModel], error) {
+func (r *RawClient) ListForWorkspace(ctx context.Context, request *agents.ListForWorkspaceTriageTicketsRequest, opts ...option.RequestOption) (*core.Response[*types.GetAgentIssuesPageResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -141,7 +141,7 @@ func (r *RawClient) ListForWorkspace(ctx context.Context, request *agents.ListFo
 	if request == nil {
 		request = &agents.ListForWorkspaceTriageTicketsRequest{}
 	}
-	var response types.GetAgentConversationTicketsPageResponseModel
+	var response types.GetAgentIssuesPageResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -159,7 +159,7 @@ func (r *RawClient) ListForWorkspace(ctx context.Context, request *agents.ListFo
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.GetAgentConversationTicketsPageResponseModel]{
+	return &core.Response[*types.GetAgentIssuesPageResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,
@@ -167,7 +167,7 @@ func (r *RawClient) ListForWorkspace(ctx context.Context, request *agents.ListFo
 }
 
 // Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
-func (r *RawClient) Create(ctx context.Context, request *agents.CreateAgentConversationTicketRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentConversationTicketResponseModel], error) {
+func (r *RawClient) Create(ctx context.Context, request *types.CreateAgentIssueRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentIssueResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -180,10 +180,7 @@ func (r *RawClient) Create(ctx context.Context, request *agents.CreateAgentConve
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	if request == nil {
-		request = &agents.CreateAgentConversationTicketRequestModel{}
-	}
-	var response types.AgentConversationTicketResponseModel
+	var response types.AgentIssueResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -202,7 +199,7 @@ func (r *RawClient) Create(ctx context.Context, request *agents.CreateAgentConve
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.AgentConversationTicketResponseModel]{
+	return &core.Response[*types.AgentIssueResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,
@@ -248,7 +245,7 @@ func (r *RawClient) ListAssignableUsers(ctx context.Context, agentId string, opt
 }
 
 // Get an agent issue by ID.
-func (r *RawClient) Get(ctx context.Context, agentqaTicketId string, opts ...option.RequestOption) (*core.Response[*types.AgentConversationTicketResponseModel], error) {
+func (r *RawClient) Get(ctx context.Context, agentqaTicketId string, opts ...option.RequestOption) (*core.Response[*types.AgentIssueResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -260,7 +257,7 @@ func (r *RawClient) Get(ctx context.Context, agentqaTicketId string, opts ...opt
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	var response types.AgentConversationTicketResponseModel
+	var response types.AgentIssueResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -278,7 +275,7 @@ func (r *RawClient) Get(ctx context.Context, agentqaTicketId string, opts ...opt
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.AgentConversationTicketResponseModel]{
+	return &core.Response[*types.AgentIssueResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,
@@ -286,7 +283,7 @@ func (r *RawClient) Get(ctx context.Context, agentqaTicketId string, opts ...opt
 }
 
 // Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
-func (r *RawClient) Update(ctx context.Context, agentqaTicketId string, request *agents.PatchAgentConversationTicketRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentConversationTicketResponseModel], error) {
+func (r *RawClient) Update(ctx context.Context, agentqaTicketId string, request *types.PatchAgentIssueRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentIssueResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -299,7 +296,7 @@ func (r *RawClient) Update(ctx context.Context, agentqaTicketId string, request 
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	var response types.AgentConversationTicketResponseModel
+	var response types.AgentIssueResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -318,7 +315,7 @@ func (r *RawClient) Update(ctx context.Context, agentqaTicketId string, request 
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.AgentConversationTicketResponseModel]{
+	return &core.Response[*types.AgentIssueResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,
@@ -362,7 +359,7 @@ func (r *RawClient) Delete(ctx context.Context, agentqaTicketId string, opts ...
 }
 
 // Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
-func (r *RawClient) AddComment(ctx context.Context, agentqaTicketId string, request *agents.AddTicketCommentRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentConversationTicketResponseModel], error) {
+func (r *RawClient) AddComment(ctx context.Context, agentqaTicketId string, request *types.AddIssueCommentRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentIssueResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -375,7 +372,7 @@ func (r *RawClient) AddComment(ctx context.Context, agentqaTicketId string, requ
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	var response types.AgentConversationTicketResponseModel
+	var response types.AgentIssueResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -394,7 +391,7 @@ func (r *RawClient) AddComment(ctx context.Context, agentqaTicketId string, requ
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.AgentConversationTicketResponseModel]{
+	return &core.Response[*types.AgentIssueResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,
@@ -402,7 +399,7 @@ func (r *RawClient) AddComment(ctx context.Context, agentqaTicketId string, requ
 }
 
 // Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
-func (r *RawClient) Merge(ctx context.Context, agentqaTicketId string, request *agents.MergeAgentConversationTicketsRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentConversationTicketResponseModel], error) {
+func (r *RawClient) Merge(ctx context.Context, agentqaTicketId string, request *types.MergeAgentIssuesRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentIssueResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -415,7 +412,7 @@ func (r *RawClient) Merge(ctx context.Context, agentqaTicketId string, request *
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	var response types.AgentConversationTicketResponseModel
+	var response types.AgentIssueResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -434,7 +431,7 @@ func (r *RawClient) Merge(ctx context.Context, agentqaTicketId string, request *
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.AgentConversationTicketResponseModel]{
+	return &core.Response[*types.AgentIssueResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,
@@ -442,7 +439,7 @@ func (r *RawClient) Merge(ctx context.Context, agentqaTicketId string, request *
 }
 
 // Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
-func (r *RawClient) AddTurnComment(ctx context.Context, agentqaTicketId string, request *agents.AddTurnCommentRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentConversationTicketResponseModel], error) {
+func (r *RawClient) AddTurnComment(ctx context.Context, agentqaTicketId string, request *types.AddTurnCommentRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentIssueResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -455,7 +452,7 @@ func (r *RawClient) AddTurnComment(ctx context.Context, agentqaTicketId string, 
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	var response types.AgentConversationTicketResponseModel
+	var response types.AgentIssueResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -474,7 +471,7 @@ func (r *RawClient) AddTurnComment(ctx context.Context, agentqaTicketId string, 
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.AgentConversationTicketResponseModel]{
+	return &core.Response[*types.AgentIssueResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,

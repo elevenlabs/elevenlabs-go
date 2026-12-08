@@ -253,6 +253,96 @@ func TestSearchWireError422(t *testing.T) {
 	}
 }
 
+func TestUpdateUsageLimitWire(t *testing.T) {
+	t.Parallel()
+
+	server, recorded := serveWireWorkspaceGroupsClient(t, 200, `{
+  "status": "value"
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+	))
+
+	var request workspace.UpdateWorkspaceGroupUsageLimitRequestModel
+	if err := json.Unmarshal([]byte(`{
+  "group_id": "value",
+  "usage_limit": 123
+}`), &request); err != nil {
+		t.Fatalf("unmarshal request body: %v", err)
+	}
+	result, err := client.UpdateUsageLimit(context.Background(), string("value"), &request)
+	if err != nil {
+		t.Fatalf("call: %v", err)
+	}
+	gotResponse, err := json.Marshal(result)
+	if err != nil {
+		t.Fatalf("marshal result: %v", err)
+	}
+	if !wireJSONBytesEqualWorkspaceGroupsClient(gotResponse, []byte(`{
+  "status": "value"
+}`)) {
+		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "status": "value"
+}`)
+	}
+
+	req := receiveWireWorkspaceGroupsClient(t, recorded)
+	if req.Method != "PUT" {
+		t.Fatalf("method: got %q want %q", req.Method, "PUT")
+	}
+	if req.Path != "/v1/workspace/groups/value/usage-limit" {
+		t.Fatalf("path: got %q want %q", req.Path, "/v1/workspace/groups/value/usage-limit")
+	}
+	wantBody, err := json.Marshal(&request)
+	if err != nil {
+		t.Fatalf("marshal request body: %v", err)
+	}
+	if !wireJSONContainsWorkspaceGroupsClient(req.Body, wantBody) {
+		t.Fatalf("request body mismatch\n got: %s\nwant: %s", string(req.Body), string(wantBody))
+	}
+}
+
+func TestUpdateUsageLimitWireError422(t *testing.T) {
+	t.Parallel()
+
+	server, _ := serveWireWorkspaceGroupsClient(t, 422, `{
+  "detail": [
+    {
+      "loc": [
+        "value"
+      ],
+      "msg": "value",
+      "type": "value"
+    }
+  ]
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+		option.WithMaxAttempts(1),
+	))
+
+	var request workspace.UpdateWorkspaceGroupUsageLimitRequestModel
+	if err := json.Unmarshal([]byte(`{
+  "group_id": "value",
+  "usage_limit": 123
+}`), &request); err != nil {
+		t.Fatalf("unmarshal request body: %v", err)
+	}
+	_, err := client.UpdateUsageLimit(context.Background(), string("value"), &request)
+	if err == nil {
+		t.Fatal("expected an error for a 422 response")
+	}
+	var apiErr *core.APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("expected a *core.APIError, got %T: %v", err, err)
+	}
+	if apiErr.StatusCode != 422 {
+		t.Fatalf("status: got %d want %d", apiErr.StatusCode, 422)
+	}
+}
+
 type wireRequestWorkspaceGroupsClient struct {
 	Method string
 	Path   string

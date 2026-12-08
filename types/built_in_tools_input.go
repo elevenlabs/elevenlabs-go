@@ -13,6 +13,8 @@ import (
 type BuiltInToolsInput struct {
 	// The transfer to agent tool
 	TransferToAgent *SystemToolConfigInput `json:"transfer_to_agent,omitempty" xml:"transfer_to_agent,omitempty"`
+	// The update state tool
+	UpdateState *SystemToolConfigInput `json:"update_state,omitempty" xml:"update_state,omitempty"`
 	// The end call tool
 	EndCall *SystemToolConfigInput `json:"end_call,omitempty" xml:"end_call,omitempty"`
 	// The language detection tool
@@ -33,6 +35,13 @@ func (b *BuiltInToolsInput) GetTransferToAgent() (value *SystemToolConfigInput) 
 		return
 	}
 	return b.TransferToAgent
+}
+
+func (b *BuiltInToolsInput) GetUpdateState() (value *SystemToolConfigInput) {
+	if b == nil {
+		return
+	}
+	return b.UpdateState
 }
 
 func (b *BuiltInToolsInput) GetEndCall() (value *SystemToolConfigInput) {
@@ -79,6 +88,10 @@ func (b *BuiltInToolsInput) GetVoicemailDetection() (value *SystemToolConfigInpu
 
 func (b *BuiltInToolsInput) SetTransferToAgent(transferToAgent *SystemToolConfigInput) {
 	b.TransferToAgent = transferToAgent
+}
+
+func (b *BuiltInToolsInput) SetUpdateState(updateState *SystemToolConfigInput) {
+	b.UpdateState = updateState
 }
 
 func (b *BuiltInToolsInput) SetEndCall(endCall *SystemToolConfigInput) {

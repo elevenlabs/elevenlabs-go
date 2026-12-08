@@ -7,9 +7,11 @@ import (
 )
 
 type RedactedTranscript struct {
-	MessageType     *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
-	Text            string  `json:"text" xml:"text" required:"true"`
-	RedactedText    string  `json:"redacted_text" xml:"redacted_text" required:"true"`
+	MessageType *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex    *int   `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
+	Text            string `json:"text" xml:"text" required:"true"`
+	RedactedText    string `json:"redacted_text" xml:"redacted_text" required:"true"`
 	extraProperties map[string]interface{}
 }
 
@@ -18,6 +20,13 @@ func (r *RedactedTranscript) GetMessageType() (value *string) {
 		return
 	}
 	return r.MessageType
+}
+
+func (r *RedactedTranscript) GetChannelIndex() (value *int) {
+	if r == nil {
+		return
+	}
+	return r.ChannelIndex
 }
 
 func (r *RedactedTranscript) GetText() (value string) {
@@ -36,6 +45,10 @@ func (r *RedactedTranscript) GetRedactedText() (value string) {
 
 func (r *RedactedTranscript) SetMessageType(messageType *string) {
 	r.MessageType = messageType
+}
+
+func (r *RedactedTranscript) SetChannelIndex(channelIndex *int) {
+	r.ChannelIndex = channelIndex
 }
 
 func (r *RedactedTranscript) SetText(text string) {
@@ -62,15 +75,9 @@ func (r RedactedTranscript) String() string {
 }
 
 func (r *RedactedTranscript) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, r); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, r); err != nil {
 		return err
 	}
-	type alias RedactedTranscript
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*r = RedactedTranscript(tmp)
 	extraProperties, err := internal.ExtractExtraProperties(data, *r)
 	if err != nil {
 		return err

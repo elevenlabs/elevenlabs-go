@@ -12,6 +12,7 @@ func TestReceptionProcedureResponseRoundTrip(t *testing.T) {
   "body": "value",
   "id": "value",
   "created_at_unix": 123,
+  "updated_at_unix": 123,
   "source_key": "value",
   "missing_tools": [
     "value"

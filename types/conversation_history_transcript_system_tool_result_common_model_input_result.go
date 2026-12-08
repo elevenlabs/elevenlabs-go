@@ -28,6 +28,8 @@ type ConversationHistoryTranscriptSystemToolResultCommonModelInputResult struct 
 	TransferToNumberExotelSuccess        *TransferToNumberResultExotelSuccessModel
 	TransferToNumberSipSuccess           *TransferToNumberResultSipSuccessModel
 	TransferToNumberTwilioSuccess        *TransferToNumberResultTwilioSuccessModel
+	UpdateStateError                     *UpdateStateToolErrorModelInput
+	UpdateStateSuccess                   *UpdateStateToolSuccessModelInput
 	VoicemailDetectionSuccess            *VoiceMailDetectionResultSuccessModel
 }
 
@@ -231,6 +233,26 @@ func (c *ConversationHistoryTranscriptSystemToolResultCommonModelInputResult) Ge
 	return c.TransferToNumberTwilioSuccess
 }
 
+func (c *ConversationHistoryTranscriptSystemToolResultCommonModelInputResult) GetUpdateStateError() *UpdateStateToolErrorModelInput {
+	if c == nil {
+		return nil
+	}
+	if c.UpdateStateError == nil {
+		return nil
+	}
+	return c.UpdateStateError
+}
+
+func (c *ConversationHistoryTranscriptSystemToolResultCommonModelInputResult) GetUpdateStateSuccess() *UpdateStateToolSuccessModelInput {
+	if c == nil {
+		return nil
+	}
+	if c.UpdateStateSuccess == nil {
+		return nil
+	}
+	return c.UpdateStateSuccess
+}
+
 func (c *ConversationHistoryTranscriptSystemToolResultCommonModelInputResult) GetVoicemailDetectionSuccess() *VoiceMailDetectionResultSuccessModel {
 	if c == nil {
 		return nil
@@ -380,6 +402,18 @@ func (c *ConversationHistoryTranscriptSystemToolResultCommonModelInputResult) Un
 			return err
 		}
 		c.TransferToNumberTwilioSuccess = value
+	case "update_state_error":
+		value := new(UpdateStateToolErrorModelInput)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.UpdateStateError = value
+	case "update_state_success":
+		value := new(UpdateStateToolSuccessModelInput)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.UpdateStateSuccess = value
 	case "voicemail_detection_success":
 		value := new(VoiceMailDetectionResultSuccessModel)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -454,6 +488,12 @@ func (c ConversationHistoryTranscriptSystemToolResultCommonModelInputResult) Mar
 	if c.TransferToNumberTwilioSuccess != nil {
 		return internal.MarshalJSONWithDiscriminant(c.TransferToNumberTwilioSuccess, "result_type", "transfer_to_number_twilio_success")
 	}
+	if c.UpdateStateError != nil {
+		return internal.MarshalJSONWithDiscriminant(c.UpdateStateError, "result_type", "update_state_error")
+	}
+	if c.UpdateStateSuccess != nil {
+		return internal.MarshalJSONWithDiscriminant(c.UpdateStateSuccess, "result_type", "update_state_success")
+	}
 	if c.VoicemailDetectionSuccess != nil {
 		return internal.MarshalJSONWithDiscriminant(c.VoicemailDetectionSuccess, "result_type", "voicemail_detection_success")
 	}
@@ -481,6 +521,8 @@ type ConversationHistoryTranscriptSystemToolResultCommonModelInputResultVisitor 
 	VisitTransferToNumberExotelSuccess(*TransferToNumberResultExotelSuccessModel) error
 	VisitTransferToNumberSipSuccess(*TransferToNumberResultSipSuccessModel) error
 	VisitTransferToNumberTwilioSuccess(*TransferToNumberResultTwilioSuccessModel) error
+	VisitUpdateStateError(*UpdateStateToolErrorModelInput) error
+	VisitUpdateStateSuccess(*UpdateStateToolSuccessModelInput) error
 	VisitVoicemailDetectionSuccess(*VoiceMailDetectionResultSuccessModel) error
 }
 
@@ -544,6 +586,12 @@ func (c *ConversationHistoryTranscriptSystemToolResultCommonModelInputResult) Ac
 	}
 	if c.TransferToNumberTwilioSuccess != nil {
 		return visitor.VisitTransferToNumberTwilioSuccess(c.TransferToNumberTwilioSuccess)
+	}
+	if c.UpdateStateError != nil {
+		return visitor.VisitUpdateStateError(c.UpdateStateError)
+	}
+	if c.UpdateStateSuccess != nil {
+		return visitor.VisitUpdateStateSuccess(c.UpdateStateSuccess)
 	}
 	if c.VoicemailDetectionSuccess != nil {
 		return visitor.VisitVoicemailDetectionSuccess(c.VoicemailDetectionSuccess)
@@ -615,6 +663,12 @@ func (c *ConversationHistoryTranscriptSystemToolResultCommonModelInputResult) va
 	}
 	if c.TransferToNumberTwilioSuccess != nil {
 		fields = append(fields, "transfer_to_number_twilio_success")
+	}
+	if c.UpdateStateError != nil {
+		fields = append(fields, "update_state_error")
+	}
+	if c.UpdateStateSuccess != nil {
+		fields = append(fields, "update_state_success")
 	}
 	if c.VoicemailDetectionSuccess != nil {
 		fields = append(fields, "voicemail_detection_success")

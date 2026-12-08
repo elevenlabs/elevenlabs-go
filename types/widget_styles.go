@@ -33,6 +33,26 @@ type WidgetStyles struct {
 	AccentSubtle *string `json:"accent_subtle,omitempty" xml:"accent_subtle,omitempty"`
 	// The color of primary text against the accent background.
 	AccentPrimary *string `json:"accent_primary,omitempty" xml:"accent_primary,omitempty"`
+	// The launcher background color. Defaults to base.
+	LauncherBase *string `json:"launcher_base,omitempty" xml:"launcher_base,omitempty"`
+	// The color of the launcher background when hovered. Defaults to base_hover.
+	LauncherBaseHover *string `json:"launcher_base_hover,omitempty" xml:"launcher_base_hover,omitempty"`
+	// The color of the launcher background when active (clicked). Defaults to base_active.
+	LauncherBaseActive *string `json:"launcher_base_active,omitempty" xml:"launcher_base_active,omitempty"`
+	// The color of the border against the launcher background. Defaults to base_border.
+	LauncherBaseBorder *string `json:"launcher_base_border,omitempty" xml:"launcher_base_border,omitempty"`
+	// The color of subtle text against the launcher background. Defaults to base_subtle.
+	LauncherBaseSubtle *string `json:"launcher_base_subtle,omitempty" xml:"launcher_base_subtle,omitempty"`
+	// The color of primary text against the launcher background. Defaults to base_primary.
+	LauncherBasePrimary *string `json:"launcher_base_primary,omitempty" xml:"launcher_base_primary,omitempty"`
+	// The launcher accent background color. Defaults to accent.
+	LauncherAccent *string `json:"launcher_accent,omitempty" xml:"launcher_accent,omitempty"`
+	// The color of the launcher accent background when hovered. Defaults to accent_hover.
+	LauncherAccentHover *string `json:"launcher_accent_hover,omitempty" xml:"launcher_accent_hover,omitempty"`
+	// The color of the launcher accent background when active (clicked). Defaults to accent_active.
+	LauncherAccentActive *string `json:"launcher_accent_active,omitempty" xml:"launcher_accent_active,omitempty"`
+	// The color of primary text against the launcher accent background. Defaults to accent_primary.
+	LauncherAccentPrimary *string `json:"launcher_accent_primary,omitempty" xml:"launcher_accent_primary,omitempty"`
 	// The padding around the edges of the viewport.
 	OverlayPadding *float64 `json:"overlay_padding,omitempty" xml:"overlay_padding,omitempty"`
 	// The radius of the buttons.
@@ -141,6 +161,76 @@ func (w *WidgetStyles) GetAccentPrimary() (value *string) {
 	return w.AccentPrimary
 }
 
+func (w *WidgetStyles) GetLauncherBase() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.LauncherBase
+}
+
+func (w *WidgetStyles) GetLauncherBaseHover() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.LauncherBaseHover
+}
+
+func (w *WidgetStyles) GetLauncherBaseActive() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.LauncherBaseActive
+}
+
+func (w *WidgetStyles) GetLauncherBaseBorder() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.LauncherBaseBorder
+}
+
+func (w *WidgetStyles) GetLauncherBaseSubtle() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.LauncherBaseSubtle
+}
+
+func (w *WidgetStyles) GetLauncherBasePrimary() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.LauncherBasePrimary
+}
+
+func (w *WidgetStyles) GetLauncherAccent() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.LauncherAccent
+}
+
+func (w *WidgetStyles) GetLauncherAccentHover() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.LauncherAccentHover
+}
+
+func (w *WidgetStyles) GetLauncherAccentActive() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.LauncherAccentActive
+}
+
+func (w *WidgetStyles) GetLauncherAccentPrimary() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.LauncherAccentPrimary
+}
+
 func (w *WidgetStyles) GetOverlayPadding() (value *float64) {
 	if w == nil {
 		return
@@ -240,6 +330,46 @@ func (w *WidgetStyles) SetAccentSubtle(accentSubtle *string) {
 
 func (w *WidgetStyles) SetAccentPrimary(accentPrimary *string) {
 	w.AccentPrimary = accentPrimary
+}
+
+func (w *WidgetStyles) SetLauncherBase(launcherBase *string) {
+	w.LauncherBase = launcherBase
+}
+
+func (w *WidgetStyles) SetLauncherBaseHover(launcherBaseHover *string) {
+	w.LauncherBaseHover = launcherBaseHover
+}
+
+func (w *WidgetStyles) SetLauncherBaseActive(launcherBaseActive *string) {
+	w.LauncherBaseActive = launcherBaseActive
+}
+
+func (w *WidgetStyles) SetLauncherBaseBorder(launcherBaseBorder *string) {
+	w.LauncherBaseBorder = launcherBaseBorder
+}
+
+func (w *WidgetStyles) SetLauncherBaseSubtle(launcherBaseSubtle *string) {
+	w.LauncherBaseSubtle = launcherBaseSubtle
+}
+
+func (w *WidgetStyles) SetLauncherBasePrimary(launcherBasePrimary *string) {
+	w.LauncherBasePrimary = launcherBasePrimary
+}
+
+func (w *WidgetStyles) SetLauncherAccent(launcherAccent *string) {
+	w.LauncherAccent = launcherAccent
+}
+
+func (w *WidgetStyles) SetLauncherAccentHover(launcherAccentHover *string) {
+	w.LauncherAccentHover = launcherAccentHover
+}
+
+func (w *WidgetStyles) SetLauncherAccentActive(launcherAccentActive *string) {
+	w.LauncherAccentActive = launcherAccentActive
+}
+
+func (w *WidgetStyles) SetLauncherAccentPrimary(launcherAccentPrimary *string) {
+	w.LauncherAccentPrimary = launcherAccentPrimary
 }
 
 func (w *WidgetStyles) SetOverlayPadding(overlayPadding *float64) {

@@ -30,7 +30,7 @@ func NewRawClient(options *core.RequestOptions) *RawClient {
 }
 
 // Gets information about the user
-func (r *RawClient) Get(ctx context.Context, opts ...option.RequestOption) (*core.Response[*types.User], error) {
+func (r *RawClient) Get(ctx context.Context, request *types.GetUserRequest, opts ...option.RequestOption) (*core.Response[*types.User], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -38,10 +38,20 @@ func (r *RawClient) Get(ctx context.Context, opts ...option.RequestOption) (*cor
 		"https://api.elevenlabs.io",
 	)
 	endpointURL := baseURL + "/v1/user"
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
 	headers := internal.MergeHeaders(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
+	if request == nil {
+		request = &types.GetUserRequest{}
+	}
 	var response types.User
 	raw, err := r.caller.Call(
 		ctx,

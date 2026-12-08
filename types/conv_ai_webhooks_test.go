@@ -12,6 +12,7 @@ func TestConvAiWebhooksRoundTrip(t *testing.T) {
     "transcript"
   ],
   "transcript_format": "json",
+  "include_envelope": true,
   "exclude_transcript": true,
   "send_audio": true
 }`
@@ -26,6 +27,7 @@ func TestConvAiWebhooksRoundTrip2(t *testing.T) {
     "transcript"
   ],
   "transcript_format": "json",
+  "include_envelope": true,
   "exclude_transcript": true,
   "send_audio": true
 }`

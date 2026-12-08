@@ -8,8 +8,10 @@ import (
 )
 
 type ScribeRateLimitedError struct {
-	messageType     string
-	Error           string `json:"error" xml:"error" required:"true"`
+	messageType string
+	Error       string `json:"error" xml:"error" required:"true"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex    *int `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -20,8 +22,19 @@ func (s *ScribeRateLimitedError) GetError() (value string) {
 	return s.Error
 }
 
+func (s *ScribeRateLimitedError) GetChannelIndex() (value *int) {
+	if s == nil {
+		return
+	}
+	return s.ChannelIndex
+}
+
 func (s *ScribeRateLimitedError) SetError(error string) {
 	s.Error = error
+}
+
+func (s *ScribeRateLimitedError) SetChannelIndex(channelIndex *int) {
+	s.ChannelIndex = channelIndex
 }
 
 func (s *ScribeRateLimitedError) MessageType() string {
@@ -44,15 +57,9 @@ func (s ScribeRateLimitedError) String() string {
 }
 
 func (s *ScribeRateLimitedError) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, s); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, s); err != nil {
 		return err
 	}
-	type alias ScribeRateLimitedError
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*s = ScribeRateLimitedError(tmp)
 	var literals struct {
 		MessageType *string `json:"message_type"`
 	}

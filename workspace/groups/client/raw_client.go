@@ -115,3 +115,43 @@ func (r *RawClient) Search(ctx context.Context, request *workspace.SearchGroupsR
 		Body:       response,
 	}, nil
 }
+
+// Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+func (r *RawClient) UpdateUsageLimit(ctx context.Context, groupId string, request *workspace.UpdateWorkspaceGroupUsageLimitRequestModel, opts ...option.RequestOption) (*core.Response[*types.UpdateWorkspaceGroupUsageLimitResponseModel], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.elevenlabs.io",
+	)
+	endpointURL := internal.EncodeURL(baseURL+"/v1/workspace/groups/%v/usage-limit", groupId)
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	headers.Add("Content-Type", "application/json")
+	var response types.UpdateWorkspaceGroupUsageLimitResponseModel
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodPut,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Request:         request,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*types.UpdateWorkspaceGroupUsageLimitResponseModel]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       &response,
+	}, nil
+}

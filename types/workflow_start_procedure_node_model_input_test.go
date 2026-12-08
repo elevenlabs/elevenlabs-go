@@ -8,6 +8,7 @@ func TestWorkflowStartProcedureNodeModelInputRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
   "type": "start_procedure",
+  "label": "value",
   "position": {
     "x": 9.99,
     "y": 9.99

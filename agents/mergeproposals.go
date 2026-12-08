@@ -21,6 +21,8 @@ type BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost struct {
 	// User IDs to request a review from.
 	RequestedReviewerUserIds []string `json:"requested_reviewer_user_ids,omitempty" xml:"requested_reviewer_user_ids,omitempty" maxItems:"100"`
 	// Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+	IssueId *string `json:"issue_id,omitempty" xml:"issue_id,omitempty"`
+	// Deprecated: use `issue_id`.
 	TriageTicketId *string `json:"triage_ticket_id,omitempty" xml:"triage_ticket_id,omitempty"`
 }
 
@@ -66,6 +68,13 @@ func (b *BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost) GetReq
 	return b.RequestedReviewerUserIds
 }
 
+func (b *BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost) GetIssueId() (value *string) {
+	if b == nil {
+		return
+	}
+	return b.IssueId
+}
+
 func (b *BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost) GetTriageTicketId() (value *string) {
 	if b == nil {
 		return
@@ -95,6 +104,10 @@ func (b *BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost) SetDes
 
 func (b *BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost) SetRequestedReviewerUserIds(requestedReviewerUserIds []string) {
 	b.RequestedReviewerUserIds = requestedReviewerUserIds
+}
+
+func (b *BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost) SetIssueId(issueId *string) {
+	b.IssueId = issueId
 }
 
 func (b *BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost) SetTriageTicketId(triageTicketId *string) {

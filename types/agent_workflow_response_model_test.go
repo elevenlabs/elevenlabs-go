@@ -30,6 +30,7 @@ func TestAgentWorkflowResponseModelRoundTrip(t *testing.T) {
   "nodes": {
     "key": {
       "type": "start",
+      "label": "value",
       "position": {
         "x": 9.99,
         "y": 9.99
@@ -70,6 +71,7 @@ func TestAgentWorkflowResponseModelRoundTrip2(t *testing.T) {
   "nodes": {
     "key": {
       "type": "start",
+      "label": "value",
       "position": {
         "x": 9.99,
         "y": 9.99
@@ -110,6 +112,7 @@ func TestAgentWorkflowResponseModelRoundTrip3(t *testing.T) {
   "nodes": {
     "key": {
       "type": "start",
+      "label": "value",
       "position": {
         "x": 9.99,
         "y": 9.99

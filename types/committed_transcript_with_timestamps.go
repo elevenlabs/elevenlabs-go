@@ -7,7 +7,9 @@ import (
 )
 
 type CommittedTranscriptWithTimestamps struct {
-	MessageType     *string                                       `json:"message_type,omitempty" xml:"message_type,omitempty"`
+	MessageType *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex    *int                                          `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
 	Text            string                                        `json:"text" xml:"text" required:"true"`
 	LanguageCode    *string                                       `json:"language_code,omitempty" xml:"language_code,omitempty"`
 	Words           []*CommittedTranscriptWithTimestampsWordsItem `json:"words,omitempty" xml:"words,omitempty"`
@@ -19,6 +21,13 @@ func (c *CommittedTranscriptWithTimestamps) GetMessageType() (value *string) {
 		return
 	}
 	return c.MessageType
+}
+
+func (c *CommittedTranscriptWithTimestamps) GetChannelIndex() (value *int) {
+	if c == nil {
+		return
+	}
+	return c.ChannelIndex
 }
 
 func (c *CommittedTranscriptWithTimestamps) GetText() (value string) {
@@ -44,6 +53,10 @@ func (c *CommittedTranscriptWithTimestamps) GetWords() (value []*CommittedTransc
 
 func (c *CommittedTranscriptWithTimestamps) SetMessageType(messageType *string) {
 	c.MessageType = messageType
+}
+
+func (c *CommittedTranscriptWithTimestamps) SetChannelIndex(channelIndex *int) {
+	c.ChannelIndex = channelIndex
 }
 
 func (c *CommittedTranscriptWithTimestamps) SetText(text string) {

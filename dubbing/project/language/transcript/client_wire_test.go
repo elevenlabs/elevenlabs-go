@@ -392,7 +392,14 @@ func TestRegenerateWire(t *testing.T) {
 		option.WithBaseURL(server.URL),
 	))
 
-	result, err := client.Regenerate(context.Background(), string("value"), string("value2"))
+	var request language.BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
+	if err := json.Unmarshal([]byte(`{
+  "language_id": "value",
+  "project_id": "value"
+}`), &request); err != nil {
+		t.Fatalf("unmarshal request body: %v", err)
+	}
+	result, err := client.Regenerate(context.Background(), string("value"), string("value2"), &request)
 	if err != nil {
 		t.Fatalf("call: %v", err)
 	}
@@ -425,6 +432,13 @@ func TestRegenerateWire(t *testing.T) {
 	if req.Path != "/v1/dubbing/project/value/language/value2/transcript/regenerate" {
 		t.Fatalf("path: got %q want %q", req.Path, "/v1/dubbing/project/value/language/value2/transcript/regenerate")
 	}
+	wantBody, err := json.Marshal(&request)
+	if err != nil {
+		t.Fatalf("marshal request body: %v", err)
+	}
+	if !wireJSONContainsDubbingProjectLanguageTranscript(req.Body, wantBody) {
+		t.Fatalf("request body mismatch\n got: %s\nwant: %s", string(req.Body), string(wantBody))
+	}
 }
 
 func TestRegenerateWireError422(t *testing.T) {
@@ -447,7 +461,14 @@ func TestRegenerateWireError422(t *testing.T) {
 		option.WithMaxAttempts(1),
 	))
 
-	_, err := client.Regenerate(context.Background(), string("value"), string("value2"))
+	var request language.BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
+	if err := json.Unmarshal([]byte(`{
+  "language_id": "value",
+  "project_id": "value"
+}`), &request); err != nil {
+		t.Fatalf("unmarshal request body: %v", err)
+	}
+	_, err := client.Regenerate(context.Background(), string("value"), string("value2"), &request)
 	if err == nil {
 		t.Fatal("expected an error for a 422 response")
 	}

@@ -202,6 +202,75 @@ func TestUpdateWireError422(t *testing.T) {
 	}
 }
 
+func TestGetUsageLimitWire(t *testing.T) {
+	t.Parallel()
+
+	server, recorded := serveWireWorkspaceMembers(t, 200, `{
+  "usage_limit": 123
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+	))
+
+	result, err := client.GetUsageLimit(context.Background(), string("value"))
+	if err != nil {
+		t.Fatalf("call: %v", err)
+	}
+	gotResponse, err := json.Marshal(result)
+	if err != nil {
+		t.Fatalf("marshal result: %v", err)
+	}
+	if !wireJSONBytesEqualWorkspaceMembers(gotResponse, []byte(`{
+  "usage_limit": 123
+}`)) {
+		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "usage_limit": 123
+}`)
+	}
+
+	req := receiveWireWorkspaceMembers(t, recorded)
+	if req.Method != "GET" {
+		t.Fatalf("method: got %q want %q", req.Method, "GET")
+	}
+	if req.Path != "/v1/workspace/members/value/usage-limit" {
+		t.Fatalf("path: got %q want %q", req.Path, "/v1/workspace/members/value/usage-limit")
+	}
+}
+
+func TestGetUsageLimitWireError422(t *testing.T) {
+	t.Parallel()
+
+	server, _ := serveWireWorkspaceMembers(t, 422, `{
+  "detail": [
+    {
+      "loc": [
+        "value"
+      ],
+      "msg": "value",
+      "type": "value"
+    }
+  ]
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+		option.WithMaxAttempts(1),
+	))
+
+	_, err := client.GetUsageLimit(context.Background(), string("value"))
+	if err == nil {
+		t.Fatal("expected an error for a 422 response")
+	}
+	var apiErr *core.APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("expected a *core.APIError, got %T: %v", err, err)
+	}
+	if apiErr.StatusCode != 422 {
+		t.Fatalf("status: got %d want %d", apiErr.StatusCode, 422)
+	}
+}
+
 func TestUpdateUsageLimitWire(t *testing.T) {
 	t.Parallel()
 

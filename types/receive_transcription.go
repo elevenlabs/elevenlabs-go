@@ -17,6 +17,8 @@ type ReceiveTranscription struct {
 	RedactedTranscript                   *RedactedTranscript
 	EditedTranscript                     *EditedTranscript
 	ScribeWarning                        *ScribeWarning
+	KeytermsUpdated                      *KeytermsUpdated
+	KeytermsUpdateRejected               *KeytermsUpdateRejected
 	ScribeError                          *ScribeError
 	ScribeAuthError                      *ScribeAuthError
 	ScribeQuotaExceededError             *ScribeQuotaExceededError
@@ -142,6 +144,26 @@ func (r *ReceiveTranscription) GetScribeWarning() *ScribeWarning {
 		return nil
 	}
 	return r.ScribeWarning
+}
+
+func (r *ReceiveTranscription) GetKeytermsUpdated() *KeytermsUpdated {
+	if r == nil {
+		return nil
+	}
+	if r.KeytermsUpdated == nil {
+		return nil
+	}
+	return r.KeytermsUpdated
+}
+
+func (r *ReceiveTranscription) GetKeytermsUpdateRejected() *KeytermsUpdateRejected {
+	if r == nil {
+		return nil
+	}
+	if r.KeytermsUpdateRejected == nil {
+		return nil
+	}
+	return r.KeytermsUpdateRejected
 }
 
 func (r *ReceiveTranscription) GetScribeError() *ScribeError {
@@ -386,6 +408,24 @@ func (r *ReceiveTranscription) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if hasLiteral("message_type", "keyterms_updated") {
+		matchedLiteral = true
+		var valueKeytermsUpdatedLiteral *KeytermsUpdated
+		if err := json.Unmarshal(data, &valueKeytermsUpdatedLiteral); err == nil {
+			r.typ = "KeytermsUpdated"
+			r.KeytermsUpdated = valueKeytermsUpdatedLiteral
+			return nil
+		}
+	}
+	if hasLiteral("message_type", "keyterms_update_rejected") {
+		matchedLiteral = true
+		var valueKeytermsUpdateRejectedLiteral *KeytermsUpdateRejected
+		if err := json.Unmarshal(data, &valueKeytermsUpdateRejectedLiteral); err == nil {
+			r.typ = "KeytermsUpdateRejected"
+			r.KeytermsUpdateRejected = valueKeytermsUpdateRejectedLiteral
+			return nil
+		}
+	}
 	if hasLiteral("message_type", "error") {
 		matchedLiteral = true
 		var valueScribeErrorLiteral *ScribeError
@@ -581,6 +621,18 @@ func (r *ReceiveTranscription) UnmarshalJSON(data []byte) error {
 		r.ScribeWarning = valueScribeWarning
 		return nil
 	}
+	var valueKeytermsUpdated *KeytermsUpdated
+	if err := json.Unmarshal(data, &valueKeytermsUpdated); err == nil {
+		r.typ = "KeytermsUpdated"
+		r.KeytermsUpdated = valueKeytermsUpdated
+		return nil
+	}
+	var valueKeytermsUpdateRejected *KeytermsUpdateRejected
+	if err := json.Unmarshal(data, &valueKeytermsUpdateRejected); err == nil {
+		r.typ = "KeytermsUpdateRejected"
+		r.KeytermsUpdateRejected = valueKeytermsUpdateRejected
+		return nil
+	}
 	var valueScribeError *ScribeError
 	if err := json.Unmarshal(data, &valueScribeError); err == nil {
 		r.typ = "ScribeError"
@@ -702,6 +754,12 @@ func (r ReceiveTranscription) MarshalJSON() ([]byte, error) {
 	if r.typ == "ScribeWarning" || r.ScribeWarning != nil {
 		return json.Marshal(r.ScribeWarning)
 	}
+	if r.typ == "KeytermsUpdated" || r.KeytermsUpdated != nil {
+		return json.Marshal(r.KeytermsUpdated)
+	}
+	if r.typ == "KeytermsUpdateRejected" || r.KeytermsUpdateRejected != nil {
+		return json.Marshal(r.KeytermsUpdateRejected)
+	}
 	if r.typ == "ScribeError" || r.ScribeError != nil {
 		return json.Marshal(r.ScribeError)
 	}
@@ -759,6 +817,8 @@ type ReceiveTranscriptionVisitor interface {
 	VisitRedactedTranscript(*RedactedTranscript) error
 	VisitEditedTranscript(*EditedTranscript) error
 	VisitScribeWarning(*ScribeWarning) error
+	VisitKeytermsUpdated(*KeytermsUpdated) error
+	VisitKeytermsUpdateRejected(*KeytermsUpdateRejected) error
 	VisitScribeError(*ScribeError) error
 	VisitScribeAuthError(*ScribeAuthError) error
 	VisitScribeQuotaExceededError(*ScribeQuotaExceededError) error
@@ -808,6 +868,12 @@ func (r *ReceiveTranscription) Accept(visitor ReceiveTranscriptionVisitor) error
 	}
 	if r.typ == "ScribeWarning" || r.ScribeWarning != nil {
 		return visitor.VisitScribeWarning(r.ScribeWarning)
+	}
+	if r.typ == "KeytermsUpdated" || r.KeytermsUpdated != nil {
+		return visitor.VisitKeytermsUpdated(r.KeytermsUpdated)
+	}
+	if r.typ == "KeytermsUpdateRejected" || r.KeytermsUpdateRejected != nil {
+		return visitor.VisitKeytermsUpdateRejected(r.KeytermsUpdateRejected)
 	}
 	if r.typ == "ScribeError" || r.ScribeError != nil {
 		return visitor.VisitScribeError(r.ScribeError)

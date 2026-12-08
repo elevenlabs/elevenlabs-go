@@ -37,6 +37,7 @@ func TestBodyCreateAgentDraftV1ConvaiAgentsAgentIdDraftsPostRoundTrip(t *testing
     "nodes": {
       "key": {
         "type": "start",
+        "label": "value",
         "position": {
           "x": 9.99,
           "y": 9.99

@@ -36,6 +36,16 @@ func EncodeURL(urlFormat string, args ...interface{}) string {
 	return fmt.Sprintf(urlFormat, escapedArgs...)
 }
 
+// ResolveSDKVariable returns the first non-empty value, or an error with the given message.
+func ResolveSDKVariable(message string, values ...string) (string, error) {
+	for _, value := range values {
+		if value != "" {
+			return value, nil
+		}
+	}
+	return "", fmt.Errorf("%s", message)
+}
+
 // dereferenceArg dereferences a pointer argument if necessary, returning the underlying value.
 // If the argument is not a pointer or is nil, it returns the argument as-is.
 func dereferenceArg(arg interface{}) interface{} {

@@ -51,7 +51,6 @@ type ConfigManager struct {
 	invites                    apiconfig.Config
 	resources                  apiconfig.Config
 	webhooks                   apiconfig.Config
-	music                      apiconfig.Config
 	speechToText               apiconfig.Config
 	singleUse                  apiconfig.Config
 	forcedAlignment            apiconfig.Config
@@ -76,6 +75,7 @@ type ConfigManager struct {
 	feedback                   apiconfig.Config
 	messages                   apiconfig.Config
 	tags                       apiconfig.Config
+	issues                     apiconfig.Config
 	triageTickets              apiconfig.Config
 	phoneNumbers               apiconfig.Config
 	llm                        apiconfig.Config
@@ -120,6 +120,7 @@ type ConfigManager struct {
 	slaPolicies                apiconfig.Config
 	tickets                    apiconfig.Config
 	realtime                   apiconfig.Config
+	music                      apiconfig.Config
 	compositionPlan            apiconfig.Config
 	finetunes                  apiconfig.Config
 	orders                     apiconfig.Config
@@ -151,9 +152,13 @@ type ConfigManager struct {
 	businessProfile            apiconfig.Config
 	knowledgeSources           apiconfig.Config
 	workspaces                 apiconfig.Config
+	team                       apiconfig.Config
 	subscriptions              apiconfig.Config
 	tiers                      apiconfig.Config
+	emailBranding              apiconfig.Config
+	welcomeEmail               apiconfig.Config
 	billing                    apiconfig.Config
+	bulkOperations             apiconfig.Config
 	textToDialogueMultiContext apiconfig.Config
 	textToSpeechMultiContext   apiconfig.Config
 	translation                apiconfig.Config
@@ -207,7 +212,6 @@ func NewConfigManager(config apiconfig.Config) *ConfigManager {
 		invites:                    config,
 		resources:                  config,
 		webhooks:                   config,
-		music:                      config,
 		speechToText:               config,
 		singleUse:                  config,
 		forcedAlignment:            config,
@@ -232,6 +236,7 @@ func NewConfigManager(config apiconfig.Config) *ConfigManager {
 		feedback:                   config,
 		messages:                   config,
 		tags:                       config,
+		issues:                     config,
 		triageTickets:              config,
 		phoneNumbers:               config,
 		llm:                        config,
@@ -276,6 +281,7 @@ func NewConfigManager(config apiconfig.Config) *ConfigManager {
 		slaPolicies:                config,
 		tickets:                    config,
 		realtime:                   config,
+		music:                      config,
 		compositionPlan:            config,
 		finetunes:                  config,
 		orders:                     config,
@@ -307,9 +313,13 @@ func NewConfigManager(config apiconfig.Config) *ConfigManager {
 		businessProfile:            config,
 		knowledgeSources:           config,
 		workspaces:                 config,
+		team:                       config,
 		subscriptions:              config,
 		tiers:                      config,
+		emailBranding:              config,
+		welcomeEmail:               config,
 		billing:                    config,
+		bulkOperations:             config,
 		textToDialogueMultiContext: config,
 		textToSpeechMultiContext:   config,
 		translation:                config,
@@ -363,7 +373,6 @@ func (c *ConfigManager) SetBaseURL(baseURL string) {
 	c.invites.SetBaseURL(baseURL)
 	c.resources.SetBaseURL(baseURL)
 	c.webhooks.SetBaseURL(baseURL)
-	c.music.SetBaseURL(baseURL)
 	c.speechToText.SetBaseURL(baseURL)
 	c.singleUse.SetBaseURL(baseURL)
 	c.forcedAlignment.SetBaseURL(baseURL)
@@ -388,6 +397,7 @@ func (c *ConfigManager) SetBaseURL(baseURL string) {
 	c.feedback.SetBaseURL(baseURL)
 	c.messages.SetBaseURL(baseURL)
 	c.tags.SetBaseURL(baseURL)
+	c.issues.SetBaseURL(baseURL)
 	c.triageTickets.SetBaseURL(baseURL)
 	c.phoneNumbers.SetBaseURL(baseURL)
 	c.llm.SetBaseURL(baseURL)
@@ -432,6 +442,7 @@ func (c *ConfigManager) SetBaseURL(baseURL string) {
 	c.slaPolicies.SetBaseURL(baseURL)
 	c.tickets.SetBaseURL(baseURL)
 	c.realtime.SetBaseURL(baseURL)
+	c.music.SetBaseURL(baseURL)
 	c.compositionPlan.SetBaseURL(baseURL)
 	c.finetunes.SetBaseURL(baseURL)
 	c.orders.SetBaseURL(baseURL)
@@ -463,9 +474,13 @@ func (c *ConfigManager) SetBaseURL(baseURL string) {
 	c.businessProfile.SetBaseURL(baseURL)
 	c.knowledgeSources.SetBaseURL(baseURL)
 	c.workspaces.SetBaseURL(baseURL)
+	c.team.SetBaseURL(baseURL)
 	c.subscriptions.SetBaseURL(baseURL)
 	c.tiers.SetBaseURL(baseURL)
+	c.emailBranding.SetBaseURL(baseURL)
+	c.welcomeEmail.SetBaseURL(baseURL)
 	c.billing.SetBaseURL(baseURL)
+	c.bulkOperations.SetBaseURL(baseURL)
 	c.textToDialogueMultiContext.SetBaseURL(baseURL)
 	c.textToSpeechMultiContext.SetBaseURL(baseURL)
 	c.translation.SetBaseURL(baseURL)
@@ -518,7 +533,6 @@ func (c *ConfigManager) SetTimeout(timeout time.Duration) {
 	c.invites.SetTimeout(timeout)
 	c.resources.SetTimeout(timeout)
 	c.webhooks.SetTimeout(timeout)
-	c.music.SetTimeout(timeout)
 	c.speechToText.SetTimeout(timeout)
 	c.singleUse.SetTimeout(timeout)
 	c.forcedAlignment.SetTimeout(timeout)
@@ -543,6 +557,7 @@ func (c *ConfigManager) SetTimeout(timeout time.Duration) {
 	c.feedback.SetTimeout(timeout)
 	c.messages.SetTimeout(timeout)
 	c.tags.SetTimeout(timeout)
+	c.issues.SetTimeout(timeout)
 	c.triageTickets.SetTimeout(timeout)
 	c.phoneNumbers.SetTimeout(timeout)
 	c.llm.SetTimeout(timeout)
@@ -587,6 +602,7 @@ func (c *ConfigManager) SetTimeout(timeout time.Duration) {
 	c.slaPolicies.SetTimeout(timeout)
 	c.tickets.SetTimeout(timeout)
 	c.realtime.SetTimeout(timeout)
+	c.music.SetTimeout(timeout)
 	c.compositionPlan.SetTimeout(timeout)
 	c.finetunes.SetTimeout(timeout)
 	c.orders.SetTimeout(timeout)
@@ -618,9 +634,13 @@ func (c *ConfigManager) SetTimeout(timeout time.Duration) {
 	c.businessProfile.SetTimeout(timeout)
 	c.knowledgeSources.SetTimeout(timeout)
 	c.workspaces.SetTimeout(timeout)
+	c.team.SetTimeout(timeout)
 	c.subscriptions.SetTimeout(timeout)
 	c.tiers.SetTimeout(timeout)
+	c.emailBranding.SetTimeout(timeout)
+	c.welcomeEmail.SetTimeout(timeout)
 	c.billing.SetTimeout(timeout)
+	c.bulkOperations.SetTimeout(timeout)
 	c.textToDialogueMultiContext.SetTimeout(timeout)
 	c.textToSpeechMultiContext.SetTimeout(timeout)
 	c.translation.SetTimeout(timeout)
@@ -673,7 +693,6 @@ func (c *ConfigManager) SetRetryConfig(retry apiconfig.RetryConfig) {
 	c.invites.SetRetryConfig(retry)
 	c.resources.SetRetryConfig(retry)
 	c.webhooks.SetRetryConfig(retry)
-	c.music.SetRetryConfig(retry)
 	c.speechToText.SetRetryConfig(retry)
 	c.singleUse.SetRetryConfig(retry)
 	c.forcedAlignment.SetRetryConfig(retry)
@@ -698,6 +717,7 @@ func (c *ConfigManager) SetRetryConfig(retry apiconfig.RetryConfig) {
 	c.feedback.SetRetryConfig(retry)
 	c.messages.SetRetryConfig(retry)
 	c.tags.SetRetryConfig(retry)
+	c.issues.SetRetryConfig(retry)
 	c.triageTickets.SetRetryConfig(retry)
 	c.phoneNumbers.SetRetryConfig(retry)
 	c.llm.SetRetryConfig(retry)
@@ -742,6 +762,7 @@ func (c *ConfigManager) SetRetryConfig(retry apiconfig.RetryConfig) {
 	c.slaPolicies.SetRetryConfig(retry)
 	c.tickets.SetRetryConfig(retry)
 	c.realtime.SetRetryConfig(retry)
+	c.music.SetRetryConfig(retry)
 	c.compositionPlan.SetRetryConfig(retry)
 	c.finetunes.SetRetryConfig(retry)
 	c.orders.SetRetryConfig(retry)
@@ -773,9 +794,13 @@ func (c *ConfigManager) SetRetryConfig(retry apiconfig.RetryConfig) {
 	c.businessProfile.SetRetryConfig(retry)
 	c.knowledgeSources.SetRetryConfig(retry)
 	c.workspaces.SetRetryConfig(retry)
+	c.team.SetRetryConfig(retry)
 	c.subscriptions.SetRetryConfig(retry)
 	c.tiers.SetRetryConfig(retry)
+	c.emailBranding.SetRetryConfig(retry)
+	c.welcomeEmail.SetRetryConfig(retry)
 	c.billing.SetRetryConfig(retry)
+	c.bulkOperations.SetRetryConfig(retry)
 	c.textToDialogueMultiContext.SetRetryConfig(retry)
 	c.textToSpeechMultiContext.SetRetryConfig(retry)
 	c.translation.SetRetryConfig(retry)
@@ -1040,12 +1065,6 @@ func (c *ConfigManager) GetWebhooks() *apiconfig.Config {
 	return &c.webhooks
 }
 
-// GetMusic returns the configuration for the Music service.
-// Returns a pointer to the service-specific config for use in API calls.
-func (c *ConfigManager) GetMusic() *apiconfig.Config {
-	return &c.music
-}
-
 // GetSpeechToText returns the configuration for the SpeechToText service.
 // Returns a pointer to the service-specific config for use in API calls.
 func (c *ConfigManager) GetSpeechToText() *apiconfig.Config {
@@ -1188,6 +1207,12 @@ func (c *ConfigManager) GetMessages() *apiconfig.Config {
 // Returns a pointer to the service-specific config for use in API calls.
 func (c *ConfigManager) GetTags() *apiconfig.Config {
 	return &c.tags
+}
+
+// GetIssues returns the configuration for the Issues service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetIssues() *apiconfig.Config {
+	return &c.issues
 }
 
 // GetTriageTickets returns the configuration for the TriageTickets service.
@@ -1454,6 +1479,12 @@ func (c *ConfigManager) GetRealtime() *apiconfig.Config {
 	return &c.realtime
 }
 
+// GetMusic returns the configuration for the Music service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetMusic() *apiconfig.Config {
+	return &c.music
+}
+
 // GetCompositionPlan returns the configuration for the CompositionPlan service.
 // Returns a pointer to the service-specific config for use in API calls.
 func (c *ConfigManager) GetCompositionPlan() *apiconfig.Config {
@@ -1640,6 +1671,12 @@ func (c *ConfigManager) GetWorkspaces() *apiconfig.Config {
 	return &c.workspaces
 }
 
+// GetTeam returns the configuration for the Team service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetTeam() *apiconfig.Config {
+	return &c.team
+}
+
 // GetSubscriptions returns the configuration for the Subscriptions service.
 // Returns a pointer to the service-specific config for use in API calls.
 func (c *ConfigManager) GetSubscriptions() *apiconfig.Config {
@@ -1652,10 +1689,28 @@ func (c *ConfigManager) GetTiers() *apiconfig.Config {
 	return &c.tiers
 }
 
+// GetEmailBranding returns the configuration for the EmailBranding service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetEmailBranding() *apiconfig.Config {
+	return &c.emailBranding
+}
+
+// GetWelcomeEmail returns the configuration for the WelcomeEmail service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetWelcomeEmail() *apiconfig.Config {
+	return &c.welcomeEmail
+}
+
 // GetBilling returns the configuration for the Billing service.
 // Returns a pointer to the service-specific config for use in API calls.
 func (c *ConfigManager) GetBilling() *apiconfig.Config {
 	return &c.billing
+}
+
+// GetBulkOperations returns the configuration for the BulkOperations service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetBulkOperations() *apiconfig.Config {
+	return &c.bulkOperations
 }
 
 // GetTextToDialogueMultiContext returns the configuration for the TextToDialogueMultiContext service.

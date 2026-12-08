@@ -8,6 +8,7 @@ func TestCommittedTranscriptWithTimestampsRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
   "message_type": "committed_transcript_with_timestamps",
+  "channel_index": 123,
   "text": "value",
   "language_code": "value",
   "words": [

@@ -36,8 +36,8 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Gets information about the user
-func (c *Client) Get(ctx context.Context, opts ...option.RequestOption) (*types.User, error) {
-	response, err := c.WithRawResponse.Get(ctx, opts...)
+func (c *Client) Get(ctx context.Context, request *types.GetUserRequest, opts ...option.RequestOption) (*types.User, error) {
+	response, err := c.WithRawResponse.Get(ctx, request, opts...)
 	if err != nil {
 		return nil, err
 	}

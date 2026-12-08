@@ -7,6 +7,8 @@ import (
 )
 
 type WorkflowStandaloneAgentNodeModelInput struct {
+	// Human-readable label for the node used throughout the UI.
+	Label    *string        `json:"label,omitempty" xml:"label,omitempty"`
 	Position *PositionInput `json:"position,omitempty" xml:"position,omitempty"`
 	// The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder []string `json:"edge_order,omitempty" xml:"edge_order,omitempty"`
@@ -27,6 +29,13 @@ type WorkflowStandaloneAgentNodeModelInput struct {
 	// Defines whether the base voice, TTS model and voice settings should be carried over to the transferred agent.
 	PreserveVoiceSettings *bool `json:"preserve_voice_settings,omitempty" xml:"preserve_voice_settings,omitempty"`
 	extraProperties       map[string]interface{}
+}
+
+func (w *WorkflowStandaloneAgentNodeModelInput) GetLabel() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.Label
 }
 
 func (w *WorkflowStandaloneAgentNodeModelInput) GetPosition() (value *PositionInput) {
@@ -97,6 +106,10 @@ func (w *WorkflowStandaloneAgentNodeModelInput) GetPreserveVoiceSettings() (valu
 		return
 	}
 	return w.PreserveVoiceSettings
+}
+
+func (w *WorkflowStandaloneAgentNodeModelInput) SetLabel(label *string) {
+	w.Label = label
 }
 
 func (w *WorkflowStandaloneAgentNodeModelInput) SetPosition(position *PositionInput) {

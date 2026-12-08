@@ -41,7 +41,21 @@ func (c *Client) Upstream(ctx context.Context, request *SpeechEngineConnectReque
 		Header: func() (http.Header, error) {
 			declared := http.Header{}
 			internal.SetWebSocketHeader(declared, "X-ElevenLabs-Speech-Engine-Authorization", request.XElevenLabsSpeechEngineAuthorization)
-			return c.options.HandshakeHeader(declared, options)
+			header, err := c.options.HandshakeHeader(declared, options)
+			if err != nil {
+				return nil, err
+			}
+			for _, platformHeader := range [][2]string{
+				{"X-Fern-Language", "Go"},
+				{"X-Fern-SDK-Name", "github.com/elevenlabs/elevenlabs-go"},
+				{"X-Fern-SDK-Version", "v1.2.0"},
+				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.2.0"},
+			} {
+				if header.Get(platformHeader[0]) == "" {
+					header.Set(platformHeader[0], platformHeader[1])
+				}
+			}
+			return header, nil
 		},
 		HTTPClient: internal.WebSocketHTTPClient(options, c.options),
 		Reconnect:  internal.WebSocketReconnect(c.options, options),

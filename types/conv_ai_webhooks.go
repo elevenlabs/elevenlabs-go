@@ -11,6 +11,8 @@ type ConvAiWebhooks struct {
 	// List of event types to send via webhook. Options: transcript, audio, call_initiation_failure, answering_machine_detection, unredacted_transcript, unredacted_audio.
 	Events           []WebhookEventType       `json:"events,omitempty" xml:"events,omitempty"`
 	TranscriptFormat *WebhookTranscriptFormat `json:"transcript_format,omitempty" xml:"transcript_format,omitempty"`
+	// When the transcript format is OpenTelemetry, send the webhook envelope around the OTLP export. Set false to POST the export itself. Stored as true for every other transcript format.
+	IncludeEnvelope *bool `json:"include_envelope,omitempty" xml:"include_envelope,omitempty"`
 	// When true, JSON post-call transcription webhooks omit the turn-by-turn transcript. Analysis, metadata, and other conversation fields are still sent. Ignored for OpenTelemetry transcript format.
 	ExcludeTranscript *bool `json:"exclude_transcript,omitempty" xml:"exclude_transcript,omitempty"`
 	// DEPRECATED: Use 'events' field instead. Whether to send audio data with post-call webhooks for ConvAI conversations
@@ -39,6 +41,13 @@ func (c *ConvAiWebhooks) GetTranscriptFormat() (value *WebhookTranscriptFormat) 
 	return c.TranscriptFormat
 }
 
+func (c *ConvAiWebhooks) GetIncludeEnvelope() (value *bool) {
+	if c == nil {
+		return
+	}
+	return c.IncludeEnvelope
+}
+
 func (c *ConvAiWebhooks) GetExcludeTranscript() (value *bool) {
 	if c == nil {
 		return
@@ -63,6 +72,10 @@ func (c *ConvAiWebhooks) SetEvents(events []WebhookEventType) {
 
 func (c *ConvAiWebhooks) SetTranscriptFormat(transcriptFormat *WebhookTranscriptFormat) {
 	c.TranscriptFormat = transcriptFormat
+}
+
+func (c *ConvAiWebhooks) SetIncludeEnvelope(includeEnvelope *bool) {
+	c.IncludeEnvelope = includeEnvelope
 }
 
 func (c *ConvAiWebhooks) SetExcludeTranscript(excludeTranscript *bool) {

@@ -8,6 +8,7 @@ func TestDiarizedTranscriptRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
   "message_type": "diarized_transcript",
+  "channel_index": 123,
   "segment_index": 123,
   "text": "value",
   "words": [

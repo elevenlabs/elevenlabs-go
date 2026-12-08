@@ -7,8 +7,10 @@ import (
 )
 
 type ScribeWarning struct {
-	MessageType     *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
-	Warning         string  `json:"warning" xml:"warning" required:"true"`
+	MessageType *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex    *int   `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
+	Warning         string `json:"warning" xml:"warning" required:"true"`
 	extraProperties map[string]interface{}
 }
 
@@ -17,6 +19,13 @@ func (s *ScribeWarning) GetMessageType() (value *string) {
 		return
 	}
 	return s.MessageType
+}
+
+func (s *ScribeWarning) GetChannelIndex() (value *int) {
+	if s == nil {
+		return
+	}
+	return s.ChannelIndex
 }
 
 func (s *ScribeWarning) GetWarning() (value string) {
@@ -28,6 +37,10 @@ func (s *ScribeWarning) GetWarning() (value string) {
 
 func (s *ScribeWarning) SetMessageType(messageType *string) {
 	s.MessageType = messageType
+}
+
+func (s *ScribeWarning) SetChannelIndex(channelIndex *int) {
+	s.ChannelIndex = channelIndex
 }
 
 func (s *ScribeWarning) SetWarning(warning string) {
@@ -50,15 +63,9 @@ func (s ScribeWarning) String() string {
 }
 
 func (s *ScribeWarning) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, s); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, s); err != nil {
 		return err
 	}
-	type alias ScribeWarning
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*s = ScribeWarning(tmp)
 	extraProperties, err := internal.ExtractExtraProperties(data, *s)
 	if err != nil {
 		return err

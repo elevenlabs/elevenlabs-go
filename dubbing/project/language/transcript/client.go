@@ -60,8 +60,8 @@ func (c *Client) UpdateSegments(ctx context.Context, projectId string, languageI
 }
 
 // Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
-func (c *Client) Regenerate(ctx context.Context, projectId string, languageId string, opts ...option.RequestOption) (*types.DubbingRegenerateResponse, error) {
-	response, err := c.WithRawResponse.Regenerate(ctx, projectId, languageId, opts...)
+func (c *Client) Regenerate(ctx context.Context, projectId string, languageId string, request *language.BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost, opts ...option.RequestOption) (*types.DubbingRegenerateResponse, error) {
+	response, err := c.WithRawResponse.Regenerate(ctx, projectId, languageId, request, opts...)
 	if err != nil {
 		return nil, err
 	}

@@ -73,7 +73,7 @@ func (r *RawClient) List(ctx context.Context, request *team.ListInvitesRequest, 
 }
 
 // Email an invite to join the workspace. A pending invite takes a seat, so this is refused once members and invites reach the plan's team limit.
-func (r *RawClient) Create(ctx context.Context, request *team.CreateTeamInviteRequest, opts ...option.RequestOption) (*core.Response[map[string]string], error) {
+func (r *RawClient) Create(ctx context.Context, request *team.CreateInvitesRequest, opts ...option.RequestOption) (*core.Response[map[string]string], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -87,7 +87,7 @@ func (r *RawClient) Create(ctx context.Context, request *team.CreateTeamInviteRe
 	)
 	headers.Add("Content-Type", "application/json")
 	if request == nil {
-		request = &team.CreateTeamInviteRequest{}
+		request = &team.CreateInvitesRequest{}
 	}
 	internal.SetHeader(headers, "xi-workspace-id", request.XiWorkspaceId)
 	var response map[string]string

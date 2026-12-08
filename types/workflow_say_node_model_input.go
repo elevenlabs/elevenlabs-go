@@ -7,6 +7,8 @@ import (
 )
 
 type WorkflowSayNodeModelInput struct {
+	// Human-readable label for the node used throughout the UI.
+	Label    *string        `json:"label" xml:"label" required:"true"`
 	Position *PositionInput `json:"position,omitempty" xml:"position,omitempty"`
 	// The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder          []string                                           `json:"edge_order,omitempty" xml:"edge_order,omitempty"`
@@ -17,8 +19,6 @@ type WorkflowSayNodeModelInput struct {
 	AdditionalKnowledgeBase []*KnowledgeBaseLocator `json:"additional_knowledge_base,omitempty" xml:"additional_knowledge_base,omitempty"`
 	// Accepted for consistency with subagent nodes but not used. A say node cannot call tools.
 	AdditionalToolIds []string `json:"additional_tool_ids,omitempty" xml:"additional_tool_ids,omitempty"`
-	// Human-readable label for the node used throughout the UI.
-	Label string `json:"label" xml:"label" required:"true"`
 	// Message spoken by this node. Use `literal` for exact text or `prompt` to have the LLM generate the message from a description.
 	Message *WorkflowSayNodeModelInputMessage `json:"message" xml:"message" required:"true"`
 	// When true, the workflow only moves to the next node after the message has been fully spoken.
@@ -26,6 +26,13 @@ type WorkflowSayNodeModelInput struct {
 	// When true, the node speaks its message and then waits for the user to reply before evaluating outgoing edges, so edges can branch on the reply. If the user stays silent, the workflow advances after the turn timeout.
 	WaitForUserResponse *bool `json:"wait_for_user_response,omitempty" xml:"wait_for_user_response,omitempty"`
 	extraProperties     map[string]interface{}
+}
+
+func (w *WorkflowSayNodeModelInput) GetLabel() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.Label
 }
 
 func (w *WorkflowSayNodeModelInput) GetPosition() (value *PositionInput) {
@@ -70,13 +77,6 @@ func (w *WorkflowSayNodeModelInput) GetAdditionalToolIds() (value []string) {
 	return w.AdditionalToolIds
 }
 
-func (w *WorkflowSayNodeModelInput) GetLabel() (value string) {
-	if w == nil {
-		return
-	}
-	return w.Label
-}
-
 func (w *WorkflowSayNodeModelInput) GetMessage() (value *WorkflowSayNodeModelInputMessage) {
 	if w == nil {
 		return
@@ -96,6 +96,10 @@ func (w *WorkflowSayNodeModelInput) GetWaitForUserResponse() (value *bool) {
 		return
 	}
 	return w.WaitForUserResponse
+}
+
+func (w *WorkflowSayNodeModelInput) SetLabel(label *string) {
+	w.Label = label
 }
 
 func (w *WorkflowSayNodeModelInput) SetPosition(position *PositionInput) {
@@ -120,10 +124,6 @@ func (w *WorkflowSayNodeModelInput) SetAdditionalKnowledgeBase(additionalKnowled
 
 func (w *WorkflowSayNodeModelInput) SetAdditionalToolIds(additionalToolIds []string) {
 	w.AdditionalToolIds = additionalToolIds
-}
-
-func (w *WorkflowSayNodeModelInput) SetLabel(label string) {
-	w.Label = label
 }
 
 func (w *WorkflowSayNodeModelInput) SetMessage(message *WorkflowSayNodeModelInputMessage) {
@@ -154,15 +154,9 @@ func (w WorkflowSayNodeModelInput) String() string {
 }
 
 func (w *WorkflowSayNodeModelInput) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, w); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, w); err != nil {
 		return err
 	}
-	type alias WorkflowSayNodeModelInput
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*w = WorkflowSayNodeModelInput(tmp)
 	extraProperties, err := internal.ExtractExtraProperties(data, *w, "type")
 	if err != nil {
 		return err

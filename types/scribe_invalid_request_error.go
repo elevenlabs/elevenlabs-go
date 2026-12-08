@@ -8,8 +8,10 @@ import (
 )
 
 type ScribeInvalidRequestError struct {
-	messageType     string
-	Error           string `json:"error" xml:"error" required:"true"`
+	messageType string
+	Error       string `json:"error" xml:"error" required:"true"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex    *int `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -20,8 +22,19 @@ func (s *ScribeInvalidRequestError) GetError() (value string) {
 	return s.Error
 }
 
+func (s *ScribeInvalidRequestError) GetChannelIndex() (value *int) {
+	if s == nil {
+		return
+	}
+	return s.ChannelIndex
+}
+
 func (s *ScribeInvalidRequestError) SetError(error string) {
 	s.Error = error
+}
+
+func (s *ScribeInvalidRequestError) SetChannelIndex(channelIndex *int) {
+	s.ChannelIndex = channelIndex
 }
 
 func (s *ScribeInvalidRequestError) MessageType() string {
@@ -44,15 +57,9 @@ func (s ScribeInvalidRequestError) String() string {
 }
 
 func (s *ScribeInvalidRequestError) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, s); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, s); err != nil {
 		return err
 	}
-	type alias ScribeInvalidRequestError
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*s = ScribeInvalidRequestError(tmp)
 	var literals struct {
 		MessageType *string `json:"message_type"`
 	}

@@ -5,7 +5,9 @@ import (
 	internal "github.com/elevenlabs/elevenlabs-go/internal"
 	assets "github.com/elevenlabs/elevenlabs-go/reception/assets"
 	billing "github.com/elevenlabs/elevenlabs-go/reception/billing"
+	bulkoperations "github.com/elevenlabs/elevenlabs-go/reception/bulkoperations"
 	businessprofile "github.com/elevenlabs/elevenlabs-go/reception/businessprofile"
+	emailbranding "github.com/elevenlabs/elevenlabs-go/reception/emailbranding"
 	holidays "github.com/elevenlabs/elevenlabs-go/reception/holidays"
 	knowledgesources "github.com/elevenlabs/elevenlabs-go/reception/knowledgesources"
 	locations "github.com/elevenlabs/elevenlabs-go/reception/locations"
@@ -18,7 +20,8 @@ import (
 	subscriptions "github.com/elevenlabs/elevenlabs-go/reception/subscriptions"
 	teamclient "github.com/elevenlabs/elevenlabs-go/reception/team/client"
 	tiers "github.com/elevenlabs/elevenlabs-go/reception/tiers"
-	workspaces "github.com/elevenlabs/elevenlabs-go/reception/workspaces"
+	welcomeemail "github.com/elevenlabs/elevenlabs-go/reception/welcomeemail"
+	workspacesclient "github.com/elevenlabs/elevenlabs-go/reception/workspaces/client"
 )
 
 type Client struct {
@@ -33,10 +36,13 @@ type Client struct {
 	Locations          *locations.Client
 	BusinessProfile    *businessprofile.Client
 	KnowledgeSources   *knowledgesources.Client
-	Workspaces         *workspaces.Client
+	Workspaces         *workspacesclient.Client
 	Subscriptions      *subscriptions.Client
 	Tiers              *tiers.Client
+	EmailBranding      *emailbranding.Client
+	WelcomeEmail       *welcomeemail.Client
 	Billing            *billing.Client
+	BulkOperations     *bulkoperations.Client
 	Team               *teamclient.Client
 
 	options *core.RequestOptions
@@ -57,10 +63,13 @@ func NewClient(options *core.RequestOptions) *Client {
 		Locations:          locations.NewClient(options),
 		BusinessProfile:    businessprofile.NewClient(options),
 		KnowledgeSources:   knowledgesources.NewClient(options),
-		Workspaces:         workspaces.NewClient(options),
+		Workspaces:         workspacesclient.NewClient(options),
 		Subscriptions:      subscriptions.NewClient(options),
 		Tiers:              tiers.NewClient(options),
+		EmailBranding:      emailbranding.NewClient(options),
+		WelcomeEmail:       welcomeemail.NewClient(options),
 		Billing:            billing.NewClient(options),
+		BulkOperations:     bulkoperations.NewClient(options),
 		Team:               teamclient.NewClient(options),
 		options:            options,
 		baseURL:            options.BaseURL,

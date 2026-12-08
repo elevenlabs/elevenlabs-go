@@ -32,6 +32,7 @@ func TestGetWire(t *testing.T) {
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": true,
     "send_audio": true
   },
@@ -69,6 +70,7 @@ func TestGetWire(t *testing.T) {
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": true,
     "send_audio": true
   },
@@ -93,6 +95,7 @@ func TestGetWire(t *testing.T) {
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": true,
     "send_audio": true
   },
@@ -164,6 +167,7 @@ func TestUpdateWire(t *testing.T) {
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": true,
     "send_audio": true
   },
@@ -194,6 +198,7 @@ func TestUpdateWire(t *testing.T) {
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": true,
     "send_audio": true
   },
@@ -228,6 +233,7 @@ func TestUpdateWire(t *testing.T) {
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": true,
     "send_audio": true
   },
@@ -252,6 +258,7 @@ func TestUpdateWire(t *testing.T) {
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": true,
     "send_audio": true
   },
@@ -315,6 +322,7 @@ func TestUpdateWireError422(t *testing.T) {
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": true,
     "send_audio": true
   },

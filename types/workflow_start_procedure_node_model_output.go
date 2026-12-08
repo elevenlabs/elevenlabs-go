@@ -14,13 +14,22 @@ import (
 // compiled island with this node as the return node; when it ends, the
 // workflow runner hosts this node and evaluates its outgoing edges.
 type WorkflowStartProcedureNodeModelOutput struct {
-	type_    string
+	type_ string
+	// Human-readable label for the node used throughout the UI.
+	Label    *string         `json:"label" xml:"label" required:"true"`
 	Position *PositionOutput `json:"position" xml:"position" required:"true"`
 	// The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder []string `json:"edge_order" xml:"edge_order" required:"true"`
 	// ID of the procedure to start when the workflow reaches this node.
 	ProcedureId     string `json:"procedure_id" xml:"procedure_id" required:"true" minLength:"1"`
 	extraProperties map[string]interface{}
+}
+
+func (w *WorkflowStartProcedureNodeModelOutput) GetLabel() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.Label
 }
 
 func (w *WorkflowStartProcedureNodeModelOutput) GetPosition() (value *PositionOutput) {
@@ -42,6 +51,10 @@ func (w *WorkflowStartProcedureNodeModelOutput) GetProcedureId() (value string) 
 		return
 	}
 	return w.ProcedureId
+}
+
+func (w *WorkflowStartProcedureNodeModelOutput) SetLabel(label *string) {
+	w.Label = label
 }
 
 func (w *WorkflowStartProcedureNodeModelOutput) SetPosition(position *PositionOutput) {
@@ -76,15 +89,9 @@ func (w WorkflowStartProcedureNodeModelOutput) String() string {
 }
 
 func (w *WorkflowStartProcedureNodeModelOutput) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, w); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, w); err != nil {
 		return err
 	}
-	type alias WorkflowStartProcedureNodeModelOutput
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*w = WorkflowStartProcedureNodeModelOutput(tmp)
 	var literals struct {
 		Type *string `json:"type"`
 	}

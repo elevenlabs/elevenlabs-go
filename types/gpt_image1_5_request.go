@@ -7,7 +7,9 @@ import (
 	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
 )
 
-// Request body for the OpenAI GPT Image 1.5 model.
+// Request body for the OpenAI GPT Image 1.5 model. This model was retired on
+// December 1, 2026, and requests that name it fail with a `410`
+// `model_retired` error. Use `gpt-image-2.5-sunburst` instead.
 type GptImage15Request struct {
 	// Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.
 	Webhook *WebhookTarget `json:"webhook,omitempty" xml:"webhook,omitempty"`

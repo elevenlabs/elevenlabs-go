@@ -8,7 +8,9 @@ import (
 )
 
 type WorkflowOverrideAgentNodeModelOutput struct {
-	type_    string
+	type_ string
+	// Human-readable label for the node used throughout the UI.
+	Label    *string         `json:"label" xml:"label" required:"true"`
 	Position *PositionOutput `json:"position" xml:"position" required:"true"`
 	// The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder          []string                                            `json:"edge_order" xml:"edge_order" required:"true"`
@@ -18,13 +20,18 @@ type WorkflowOverrideAgentNodeModelOutput struct {
 	// Additional knowledge base documents that the subagent has access to. These will be used in addition to the main agent's documents.
 	AdditionalKnowledgeBase []*KnowledgeBaseLocator `json:"additional_knowledge_base" xml:"additional_knowledge_base" required:"true"`
 	// IDs of additional tools that the subagent has access to. These will be used in addition to the main agent's tools.
-	AdditionalToolIds []string `json:"additional_tool_ids" xml:"additional_tool_ids" required:"true"`
-	// Human-readable label for the node used throughout the UI.
-	Label         string        `json:"label" xml:"label" required:"true"`
-	EntryBehavior EntryBehavior `json:"entry_behavior" xml:"entry_behavior" required:"true"`
+	AdditionalToolIds []string      `json:"additional_tool_ids" xml:"additional_tool_ids" required:"true"`
+	EntryBehavior     EntryBehavior `json:"entry_behavior" xml:"entry_behavior" required:"true"`
 	// Lets the caller interrupt the response this node gives on entry. Ignored unless entry_behavior is "generate_immediately".
 	AllowInterruptionsOnEntry bool `json:"allow_interruptions_on_entry" xml:"allow_interruptions_on_entry" required:"true"`
 	extraProperties           map[string]interface{}
+}
+
+func (w *WorkflowOverrideAgentNodeModelOutput) GetLabel() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.Label
 }
 
 func (w *WorkflowOverrideAgentNodeModelOutput) GetPosition() (value *PositionOutput) {
@@ -69,13 +76,6 @@ func (w *WorkflowOverrideAgentNodeModelOutput) GetAdditionalToolIds() (value []s
 	return w.AdditionalToolIds
 }
 
-func (w *WorkflowOverrideAgentNodeModelOutput) GetLabel() (value string) {
-	if w == nil {
-		return
-	}
-	return w.Label
-}
-
 func (w *WorkflowOverrideAgentNodeModelOutput) GetEntryBehavior() (value EntryBehavior) {
 	if w == nil {
 		return
@@ -88,6 +88,10 @@ func (w *WorkflowOverrideAgentNodeModelOutput) GetAllowInterruptionsOnEntry() (v
 		return
 	}
 	return w.AllowInterruptionsOnEntry
+}
+
+func (w *WorkflowOverrideAgentNodeModelOutput) SetLabel(label *string) {
+	w.Label = label
 }
 
 func (w *WorkflowOverrideAgentNodeModelOutput) SetPosition(position *PositionOutput) {
@@ -112,10 +116,6 @@ func (w *WorkflowOverrideAgentNodeModelOutput) SetAdditionalKnowledgeBase(additi
 
 func (w *WorkflowOverrideAgentNodeModelOutput) SetAdditionalToolIds(additionalToolIds []string) {
 	w.AdditionalToolIds = additionalToolIds
-}
-
-func (w *WorkflowOverrideAgentNodeModelOutput) SetLabel(label string) {
-	w.Label = label
 }
 
 func (w *WorkflowOverrideAgentNodeModelOutput) SetEntryBehavior(entryBehavior EntryBehavior) {
@@ -146,15 +146,9 @@ func (w WorkflowOverrideAgentNodeModelOutput) String() string {
 }
 
 func (w *WorkflowOverrideAgentNodeModelOutput) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, w); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, w); err != nil {
 		return err
 	}
-	type alias WorkflowOverrideAgentNodeModelOutput
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*w = WorkflowOverrideAgentNodeModelOutput(tmp)
 	var literals struct {
 		Type *string `json:"type"`
 	}

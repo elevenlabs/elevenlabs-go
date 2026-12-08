@@ -14,14 +14,16 @@ import (
 	agents "github.com/elevenlabs/elevenlabs-go/agents"
 	core "github.com/elevenlabs/elevenlabs-go/core"
 	option "github.com/elevenlabs/elevenlabs-go/option"
+	types "github.com/elevenlabs/elevenlabs-go/types"
 )
 
 func TestListWire(t *testing.T) {
 	t.Parallel()
 
 	server, recorded := serveWireAgentsTriagetickets(t, 200, `{
-  "agent_conversation_tickets": [
+  "issues": [
     {
+      "issue_id": "value",
       "agentqa_ticket_id": "value",
       "workspace_id": "value",
       "owner_user_id": "value",
@@ -38,6 +40,13 @@ func TestListWire(t *testing.T) {
       "first_seen_unix_secs": 123,
       "last_seen_unix_secs": 123,
       "qa_comment": "value",
+      "comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
       "ticket_comments": [
         {
           "comment": "value",
@@ -69,6 +78,79 @@ func TestListWire(t *testing.T) {
           "changed_at_unix_secs": 123
         }
       ],
+      "merged_into_issue_id": "value",
+      "merged_into_ticket_id": "value",
+      "source": "qa",
+      "assignee_user_id": "value",
+      "created_at_unix_secs": 123,
+      "updated_at_unix_secs": 123,
+      "search_match": {
+        "field": "title",
+        "snippet": "value",
+        "highlight_start": 123,
+        "highlight_end": 123,
+        "turn_index": 123
+      }
+    }
+  ],
+  "agent_conversation_tickets": [
+    {
+      "issue_id": "value",
+      "agentqa_ticket_id": "value",
+      "workspace_id": "value",
+      "owner_user_id": "value",
+      "agent_id": "value",
+      "needs_clustering": true,
+      "title": "value",
+      "issue_type": {},
+      "labels": [
+        "value"
+      ],
+      "conversation_ids": [
+        "value"
+      ],
+      "first_seen_unix_secs": 123,
+      "last_seen_unix_secs": 123,
+      "qa_comment": "value",
+      "comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 123,
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "value",
+          "changed_at_unix_secs": 123
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "value",
+          "changed_at_unix_secs": 123
+        }
+      ],
+      "merged_into_issue_id": "value",
       "merged_into_ticket_id": "value",
       "source": "qa",
       "assignee_user_id": "value",
@@ -96,6 +178,7 @@ func TestListWire(t *testing.T) {
 	ownerUserIdValue := string("value")
 	assigneeUserIdValue := string("value")
 	labelValue := string("value")
+	mergedIntoIssueIdValue := string("value")
 	mergedIntoTicketIdValue := string("value")
 	searchValue := string("value")
 	cursorValue := string("value")
@@ -105,6 +188,7 @@ func TestListWire(t *testing.T) {
 		OwnerUserId:        &ownerUserIdValue,
 		AssigneeUserId:     &assigneeUserIdValue,
 		Label:              &labelValue,
+		MergedIntoIssueId:  &mergedIntoIssueIdValue,
 		MergedIntoTicketId: &mergedIntoTicketIdValue,
 		Search:             &searchValue,
 		Cursor:             &cursorValue,
@@ -118,8 +202,9 @@ func TestListWire(t *testing.T) {
 		t.Fatalf("marshal result: %v", err)
 	}
 	if !wireJSONBytesEqualAgentsTriagetickets(gotResponse, []byte(`{
-  "agent_conversation_tickets": [
+  "issues": [
     {
+      "issue_id": "value",
       "agentqa_ticket_id": "value",
       "workspace_id": "value",
       "owner_user_id": "value",
@@ -136,6 +221,13 @@ func TestListWire(t *testing.T) {
       "first_seen_unix_secs": 123,
       "last_seen_unix_secs": 123,
       "qa_comment": "value",
+      "comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
       "ticket_comments": [
         {
           "comment": "value",
@@ -167,6 +259,79 @@ func TestListWire(t *testing.T) {
           "changed_at_unix_secs": 123
         }
       ],
+      "merged_into_issue_id": "value",
+      "merged_into_ticket_id": "value",
+      "source": "qa",
+      "assignee_user_id": "value",
+      "created_at_unix_secs": 123,
+      "updated_at_unix_secs": 123,
+      "search_match": {
+        "field": "title",
+        "snippet": "value",
+        "highlight_start": 123,
+        "highlight_end": 123,
+        "turn_index": 123
+      }
+    }
+  ],
+  "agent_conversation_tickets": [
+    {
+      "issue_id": "value",
+      "agentqa_ticket_id": "value",
+      "workspace_id": "value",
+      "owner_user_id": "value",
+      "agent_id": "value",
+      "needs_clustering": true,
+      "title": "value",
+      "issue_type": {},
+      "labels": [
+        "value"
+      ],
+      "conversation_ids": [
+        "value"
+      ],
+      "first_seen_unix_secs": 123,
+      "last_seen_unix_secs": 123,
+      "qa_comment": "value",
+      "comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 123,
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "value",
+          "changed_at_unix_secs": 123
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "value",
+          "changed_at_unix_secs": 123
+        }
+      ],
+      "merged_into_issue_id": "value",
       "merged_into_ticket_id": "value",
       "source": "qa",
       "assignee_user_id": "value",
@@ -185,8 +350,9 @@ func TestListWire(t *testing.T) {
   "has_more": true
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
-  "agent_conversation_tickets": [
+  "issues": [
     {
+      "issue_id": "value",
       "agentqa_ticket_id": "value",
       "workspace_id": "value",
       "owner_user_id": "value",
@@ -203,6 +369,13 @@ func TestListWire(t *testing.T) {
       "first_seen_unix_secs": 123,
       "last_seen_unix_secs": 123,
       "qa_comment": "value",
+      "comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
       "ticket_comments": [
         {
           "comment": "value",
@@ -234,6 +407,79 @@ func TestListWire(t *testing.T) {
           "changed_at_unix_secs": 123
         }
       ],
+      "merged_into_issue_id": "value",
+      "merged_into_ticket_id": "value",
+      "source": "qa",
+      "assignee_user_id": "value",
+      "created_at_unix_secs": 123,
+      "updated_at_unix_secs": 123,
+      "search_match": {
+        "field": "title",
+        "snippet": "value",
+        "highlight_start": 123,
+        "highlight_end": 123,
+        "turn_index": 123
+      }
+    }
+  ],
+  "agent_conversation_tickets": [
+    {
+      "issue_id": "value",
+      "agentqa_ticket_id": "value",
+      "workspace_id": "value",
+      "owner_user_id": "value",
+      "agent_id": "value",
+      "needs_clustering": true,
+      "title": "value",
+      "issue_type": {},
+      "labels": [
+        "value"
+      ],
+      "conversation_ids": [
+        "value"
+      ],
+      "first_seen_unix_secs": 123,
+      "last_seen_unix_secs": 123,
+      "qa_comment": "value",
+      "comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 123,
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "value",
+          "changed_at_unix_secs": 123
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "value",
+          "changed_at_unix_secs": 123
+        }
+      ],
+      "merged_into_issue_id": "value",
       "merged_into_ticket_id": "value",
       "source": "qa",
       "assignee_user_id": "value",
@@ -275,6 +521,9 @@ func TestListWire(t *testing.T) {
 	if got := req.Query.Get("label"); got != "value" {
 		t.Fatalf("query %s: got %q want %q", "label", got, "value")
 	}
+	if got := req.Query.Get("merged_into_issue_id"); got != "value" {
+		t.Fatalf("query %s: got %q want %q", "merged_into_issue_id", got, "value")
+	}
 	if got := req.Query.Get("merged_into_ticket_id"); got != "value" {
 		t.Fatalf("query %s: got %q want %q", "merged_into_ticket_id", got, "value")
 	}
@@ -311,6 +560,7 @@ func TestListWireError422(t *testing.T) {
 	ownerUserIdValue := string("value")
 	assigneeUserIdValue := string("value")
 	labelValue := string("value")
+	mergedIntoIssueIdValue := string("value")
 	mergedIntoTicketIdValue := string("value")
 	searchValue := string("value")
 	cursorValue := string("value")
@@ -320,6 +570,7 @@ func TestListWireError422(t *testing.T) {
 		OwnerUserId:        &ownerUserIdValue,
 		AssigneeUserId:     &assigneeUserIdValue,
 		Label:              &labelValue,
+		MergedIntoIssueId:  &mergedIntoIssueIdValue,
 		MergedIntoTicketId: &mergedIntoTicketIdValue,
 		Search:             &searchValue,
 		Cursor:             &cursorValue,
@@ -341,6 +592,7 @@ func TestCreateManualWire(t *testing.T) {
 	t.Parallel()
 
 	server, recorded := serveWireAgentsTriagetickets(t, 200, `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -357,6 +609,13 @@ func TestCreateManualWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -388,6 +647,7 @@ func TestCreateManualWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -406,14 +666,13 @@ func TestCreateManualWire(t *testing.T) {
 		option.WithBaseURL(server.URL),
 	))
 
-	var request agents.CreateManualTicketRequestModel
+	var request types.CreateManualIssueRequestModel
 	if err := json.Unmarshal([]byte(`{
-  "agent_id": "value",
   "title": "value",
   "qa_comment": "value",
   "priority": "low"
 }`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+		t.Fatalf("unmarshal request: %v", err)
 	}
 	result, err := client.CreateManual(context.Background(), string("value"), &request)
 	if err != nil {
@@ -424,6 +683,7 @@ func TestCreateManualWire(t *testing.T) {
 		t.Fatalf("marshal result: %v", err)
 	}
 	if !wireJSONBytesEqualAgentsTriagetickets(gotResponse, []byte(`{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -440,6 +700,13 @@ func TestCreateManualWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -471,6 +738,7 @@ func TestCreateManualWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -485,6 +753,7 @@ func TestCreateManualWire(t *testing.T) {
   }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -501,6 +770,13 @@ func TestCreateManualWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -532,6 +808,7 @@ func TestCreateManualWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -583,14 +860,13 @@ func TestCreateManualWireError422(t *testing.T) {
 		option.WithMaxAttempts(1),
 	))
 
-	var request agents.CreateManualTicketRequestModel
+	var request types.CreateManualIssueRequestModel
 	if err := json.Unmarshal([]byte(`{
-  "agent_id": "value",
   "title": "value",
   "qa_comment": "value",
   "priority": "low"
 }`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+		t.Fatalf("unmarshal request: %v", err)
 	}
 	_, err := client.CreateManual(context.Background(), string("value"), &request)
 	if err == nil {
@@ -609,8 +885,9 @@ func TestListForWorkspaceWire(t *testing.T) {
 	t.Parallel()
 
 	server, recorded := serveWireAgentsTriagetickets(t, 200, `{
-  "agent_conversation_tickets": [
+  "issues": [
     {
+      "issue_id": "value",
       "agentqa_ticket_id": "value",
       "workspace_id": "value",
       "owner_user_id": "value",
@@ -627,6 +904,13 @@ func TestListForWorkspaceWire(t *testing.T) {
       "first_seen_unix_secs": 123,
       "last_seen_unix_secs": 123,
       "qa_comment": "value",
+      "comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
       "ticket_comments": [
         {
           "comment": "value",
@@ -658,6 +942,79 @@ func TestListForWorkspaceWire(t *testing.T) {
           "changed_at_unix_secs": 123
         }
       ],
+      "merged_into_issue_id": "value",
+      "merged_into_ticket_id": "value",
+      "source": "qa",
+      "assignee_user_id": "value",
+      "created_at_unix_secs": 123,
+      "updated_at_unix_secs": 123,
+      "search_match": {
+        "field": "title",
+        "snippet": "value",
+        "highlight_start": 123,
+        "highlight_end": 123,
+        "turn_index": 123
+      }
+    }
+  ],
+  "agent_conversation_tickets": [
+    {
+      "issue_id": "value",
+      "agentqa_ticket_id": "value",
+      "workspace_id": "value",
+      "owner_user_id": "value",
+      "agent_id": "value",
+      "needs_clustering": true,
+      "title": "value",
+      "issue_type": {},
+      "labels": [
+        "value"
+      ],
+      "conversation_ids": [
+        "value"
+      ],
+      "first_seen_unix_secs": 123,
+      "last_seen_unix_secs": 123,
+      "qa_comment": "value",
+      "comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 123,
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "value",
+          "changed_at_unix_secs": 123
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "value",
+          "changed_at_unix_secs": 123
+        }
+      ],
+      "merged_into_issue_id": "value",
       "merged_into_ticket_id": "value",
       "source": "qa",
       "assignee_user_id": "value",
@@ -682,18 +1039,22 @@ func TestListForWorkspaceWire(t *testing.T) {
 
 	pageSizeValue := int(100)
 	agentIdValue := string("value")
+	conversationIdValue := string("value")
 	ownerUserIdValue := string("value")
 	assigneeUserIdValue := string("value")
 	labelValue := string("value")
+	mergedIntoIssueIdValue := string("value")
 	mergedIntoTicketIdValue := string("value")
 	searchValue := string("value")
 	cursorValue := string("value")
 	request := &agents.ListForWorkspaceTriageTicketsRequest{
 		PageSize:           &pageSizeValue,
 		AgentId:            &agentIdValue,
+		ConversationId:     &conversationIdValue,
 		OwnerUserId:        &ownerUserIdValue,
 		AssigneeUserId:     &assigneeUserIdValue,
 		Label:              &labelValue,
+		MergedIntoIssueId:  &mergedIntoIssueIdValue,
 		MergedIntoTicketId: &mergedIntoTicketIdValue,
 		Search:             &searchValue,
 		Cursor:             &cursorValue,
@@ -707,8 +1068,9 @@ func TestListForWorkspaceWire(t *testing.T) {
 		t.Fatalf("marshal result: %v", err)
 	}
 	if !wireJSONBytesEqualAgentsTriagetickets(gotResponse, []byte(`{
-  "agent_conversation_tickets": [
+  "issues": [
     {
+      "issue_id": "value",
       "agentqa_ticket_id": "value",
       "workspace_id": "value",
       "owner_user_id": "value",
@@ -725,6 +1087,13 @@ func TestListForWorkspaceWire(t *testing.T) {
       "first_seen_unix_secs": 123,
       "last_seen_unix_secs": 123,
       "qa_comment": "value",
+      "comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
       "ticket_comments": [
         {
           "comment": "value",
@@ -756,6 +1125,79 @@ func TestListForWorkspaceWire(t *testing.T) {
           "changed_at_unix_secs": 123
         }
       ],
+      "merged_into_issue_id": "value",
+      "merged_into_ticket_id": "value",
+      "source": "qa",
+      "assignee_user_id": "value",
+      "created_at_unix_secs": 123,
+      "updated_at_unix_secs": 123,
+      "search_match": {
+        "field": "title",
+        "snippet": "value",
+        "highlight_start": 123,
+        "highlight_end": 123,
+        "turn_index": 123
+      }
+    }
+  ],
+  "agent_conversation_tickets": [
+    {
+      "issue_id": "value",
+      "agentqa_ticket_id": "value",
+      "workspace_id": "value",
+      "owner_user_id": "value",
+      "agent_id": "value",
+      "needs_clustering": true,
+      "title": "value",
+      "issue_type": {},
+      "labels": [
+        "value"
+      ],
+      "conversation_ids": [
+        "value"
+      ],
+      "first_seen_unix_secs": 123,
+      "last_seen_unix_secs": 123,
+      "qa_comment": "value",
+      "comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 123,
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "value",
+          "changed_at_unix_secs": 123
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "value",
+          "changed_at_unix_secs": 123
+        }
+      ],
+      "merged_into_issue_id": "value",
       "merged_into_ticket_id": "value",
       "source": "qa",
       "assignee_user_id": "value",
@@ -774,8 +1216,9 @@ func TestListForWorkspaceWire(t *testing.T) {
   "has_more": true
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
-  "agent_conversation_tickets": [
+  "issues": [
     {
+      "issue_id": "value",
       "agentqa_ticket_id": "value",
       "workspace_id": "value",
       "owner_user_id": "value",
@@ -792,6 +1235,13 @@ func TestListForWorkspaceWire(t *testing.T) {
       "first_seen_unix_secs": 123,
       "last_seen_unix_secs": 123,
       "qa_comment": "value",
+      "comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
       "ticket_comments": [
         {
           "comment": "value",
@@ -823,6 +1273,79 @@ func TestListForWorkspaceWire(t *testing.T) {
           "changed_at_unix_secs": 123
         }
       ],
+      "merged_into_issue_id": "value",
+      "merged_into_ticket_id": "value",
+      "source": "qa",
+      "assignee_user_id": "value",
+      "created_at_unix_secs": 123,
+      "updated_at_unix_secs": 123,
+      "search_match": {
+        "field": "title",
+        "snippet": "value",
+        "highlight_start": 123,
+        "highlight_end": 123,
+        "turn_index": 123
+      }
+    }
+  ],
+  "agent_conversation_tickets": [
+    {
+      "issue_id": "value",
+      "agentqa_ticket_id": "value",
+      "workspace_id": "value",
+      "owner_user_id": "value",
+      "agent_id": "value",
+      "needs_clustering": true,
+      "title": "value",
+      "issue_type": {},
+      "labels": [
+        "value"
+      ],
+      "conversation_ids": [
+        "value"
+      ],
+      "first_seen_unix_secs": 123,
+      "last_seen_unix_secs": 123,
+      "qa_comment": "value",
+      "comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 123,
+          "comment": "value",
+          "created_at_unix_secs": 123,
+          "owner_user_id": "value"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "value",
+          "changed_at_unix_secs": 123
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "value",
+          "changed_at_unix_secs": 123
+        }
+      ],
+      "merged_into_issue_id": "value",
       "merged_into_ticket_id": "value",
       "source": "qa",
       "assignee_user_id": "value",
@@ -855,6 +1378,9 @@ func TestListForWorkspaceWire(t *testing.T) {
 	if got := req.Query.Get("agent_id"); got != "value" {
 		t.Fatalf("query %s: got %q want %q", "agent_id", got, "value")
 	}
+	if got := req.Query.Get("conversation_id"); got != "value" {
+		t.Fatalf("query %s: got %q want %q", "conversation_id", got, "value")
+	}
 	if got := req.Query.Get("owner_user_id"); got != "value" {
 		t.Fatalf("query %s: got %q want %q", "owner_user_id", got, "value")
 	}
@@ -863,6 +1389,9 @@ func TestListForWorkspaceWire(t *testing.T) {
 	}
 	if got := req.Query.Get("label"); got != "value" {
 		t.Fatalf("query %s: got %q want %q", "label", got, "value")
+	}
+	if got := req.Query.Get("merged_into_issue_id"); got != "value" {
+		t.Fatalf("query %s: got %q want %q", "merged_into_issue_id", got, "value")
 	}
 	if got := req.Query.Get("merged_into_ticket_id"); got != "value" {
 		t.Fatalf("query %s: got %q want %q", "merged_into_ticket_id", got, "value")
@@ -897,18 +1426,22 @@ func TestListForWorkspaceWireError422(t *testing.T) {
 
 	pageSizeValue := int(100)
 	agentIdValue := string("value")
+	conversationIdValue := string("value")
 	ownerUserIdValue := string("value")
 	assigneeUserIdValue := string("value")
 	labelValue := string("value")
+	mergedIntoIssueIdValue := string("value")
 	mergedIntoTicketIdValue := string("value")
 	searchValue := string("value")
 	cursorValue := string("value")
 	request := &agents.ListForWorkspaceTriageTicketsRequest{
 		PageSize:           &pageSizeValue,
 		AgentId:            &agentIdValue,
+		ConversationId:     &conversationIdValue,
 		OwnerUserId:        &ownerUserIdValue,
 		AssigneeUserId:     &assigneeUserIdValue,
 		Label:              &labelValue,
+		MergedIntoIssueId:  &mergedIntoIssueIdValue,
 		MergedIntoTicketId: &mergedIntoTicketIdValue,
 		Search:             &searchValue,
 		Cursor:             &cursorValue,
@@ -930,6 +1463,7 @@ func TestCreateWire(t *testing.T) {
 	t.Parallel()
 
 	server, recorded := serveWireAgentsTriagetickets(t, 200, `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -946,6 +1480,13 @@ func TestCreateWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -977,6 +1518,7 @@ func TestCreateWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -995,7 +1537,7 @@ func TestCreateWire(t *testing.T) {
 		option.WithBaseURL(server.URL),
 	))
 
-	var request agents.CreateAgentConversationTicketRequestModel
+	var request types.CreateAgentIssueRequestModel
 	if err := json.Unmarshal([]byte(`{
   "conversation_id": "value",
   "title": "value",
@@ -1008,7 +1550,7 @@ func TestCreateWire(t *testing.T) {
   ],
   "priority": "low"
 }`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+		t.Fatalf("unmarshal request: %v", err)
 	}
 	result, err := client.Create(context.Background(), &request)
 	if err != nil {
@@ -1019,6 +1561,7 @@ func TestCreateWire(t *testing.T) {
 		t.Fatalf("marshal result: %v", err)
 	}
 	if !wireJSONBytesEqualAgentsTriagetickets(gotResponse, []byte(`{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -1035,6 +1578,13 @@ func TestCreateWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -1066,6 +1616,7 @@ func TestCreateWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -1080,6 +1631,7 @@ func TestCreateWire(t *testing.T) {
   }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -1096,6 +1648,13 @@ func TestCreateWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -1127,6 +1686,7 @@ func TestCreateWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -1178,7 +1738,7 @@ func TestCreateWireError422(t *testing.T) {
 		option.WithMaxAttempts(1),
 	))
 
-	var request agents.CreateAgentConversationTicketRequestModel
+	var request types.CreateAgentIssueRequestModel
 	if err := json.Unmarshal([]byte(`{
   "conversation_id": "value",
   "title": "value",
@@ -1191,7 +1751,7 @@ func TestCreateWireError422(t *testing.T) {
   ],
   "priority": "low"
 }`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+		t.Fatalf("unmarshal request: %v", err)
 	}
 	_, err := client.Create(context.Background(), &request)
 	if err == nil {
@@ -1297,6 +1857,7 @@ func TestGetWire(t *testing.T) {
 	t.Parallel()
 
 	server, recorded := serveWireAgentsTriagetickets(t, 200, `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -1313,6 +1874,13 @@ func TestGetWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -1344,6 +1912,7 @@ func TestGetWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -1371,6 +1940,7 @@ func TestGetWire(t *testing.T) {
 		t.Fatalf("marshal result: %v", err)
 	}
 	if !wireJSONBytesEqualAgentsTriagetickets(gotResponse, []byte(`{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -1387,6 +1957,13 @@ func TestGetWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -1418,6 +1995,7 @@ func TestGetWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -1432,6 +2010,7 @@ func TestGetWire(t *testing.T) {
   }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -1448,6 +2027,13 @@ func TestGetWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -1479,6 +2065,7 @@ func TestGetWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -1540,6 +2127,7 @@ func TestUpdateWire(t *testing.T) {
 	t.Parallel()
 
 	server, recorded := serveWireAgentsTriagetickets(t, 200, `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -1556,6 +2144,13 @@ func TestUpdateWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -1587,6 +2182,7 @@ func TestUpdateWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -1605,16 +2201,15 @@ func TestUpdateWire(t *testing.T) {
 		option.WithBaseURL(server.URL),
 	))
 
-	var request agents.PatchAgentConversationTicketRequestModel
+	var request types.PatchAgentIssueRequestModel
 	if err := json.Unmarshal([]byte(`{
-  "agentqa_ticket_id": "value",
   "title": "value",
   "qa_comment": "value",
   "status": "open",
   "assignee_user_id": "value",
   "priority": "low"
 }`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+		t.Fatalf("unmarshal request: %v", err)
 	}
 	result, err := client.Update(context.Background(), string("value"), &request)
 	if err != nil {
@@ -1625,6 +2220,7 @@ func TestUpdateWire(t *testing.T) {
 		t.Fatalf("marshal result: %v", err)
 	}
 	if !wireJSONBytesEqualAgentsTriagetickets(gotResponse, []byte(`{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -1641,6 +2237,13 @@ func TestUpdateWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -1672,6 +2275,7 @@ func TestUpdateWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -1686,6 +2290,7 @@ func TestUpdateWire(t *testing.T) {
   }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -1702,6 +2307,13 @@ func TestUpdateWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -1733,6 +2345,7 @@ func TestUpdateWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -1784,16 +2397,15 @@ func TestUpdateWireError422(t *testing.T) {
 		option.WithMaxAttempts(1),
 	))
 
-	var request agents.PatchAgentConversationTicketRequestModel
+	var request types.PatchAgentIssueRequestModel
 	if err := json.Unmarshal([]byte(`{
-  "agentqa_ticket_id": "value",
   "title": "value",
   "qa_comment": "value",
   "status": "open",
   "assignee_user_id": "value",
   "priority": "low"
 }`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+		t.Fatalf("unmarshal request: %v", err)
 	}
 	_, err := client.Update(context.Background(), string("value"), &request)
 	if err == nil {
@@ -1868,6 +2480,7 @@ func TestAddCommentWire(t *testing.T) {
 	t.Parallel()
 
 	server, recorded := serveWireAgentsTriagetickets(t, 200, `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -1884,6 +2497,13 @@ func TestAddCommentWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -1915,6 +2535,7 @@ func TestAddCommentWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -1933,12 +2554,11 @@ func TestAddCommentWire(t *testing.T) {
 		option.WithBaseURL(server.URL),
 	))
 
-	var request agents.AddTicketCommentRequestModel
+	var request types.AddIssueCommentRequestModel
 	if err := json.Unmarshal([]byte(`{
-  "agentqa_ticket_id": "value",
   "comment": "value"
 }`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+		t.Fatalf("unmarshal request: %v", err)
 	}
 	result, err := client.AddComment(context.Background(), string("value"), &request)
 	if err != nil {
@@ -1949,6 +2569,7 @@ func TestAddCommentWire(t *testing.T) {
 		t.Fatalf("marshal result: %v", err)
 	}
 	if !wireJSONBytesEqualAgentsTriagetickets(gotResponse, []byte(`{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -1965,6 +2586,13 @@ func TestAddCommentWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -1996,6 +2624,7 @@ func TestAddCommentWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -2010,6 +2639,7 @@ func TestAddCommentWire(t *testing.T) {
   }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -2026,6 +2656,13 @@ func TestAddCommentWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -2057,6 +2694,7 @@ func TestAddCommentWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -2108,12 +2746,11 @@ func TestAddCommentWireError422(t *testing.T) {
 		option.WithMaxAttempts(1),
 	))
 
-	var request agents.AddTicketCommentRequestModel
+	var request types.AddIssueCommentRequestModel
 	if err := json.Unmarshal([]byte(`{
-  "agentqa_ticket_id": "value",
   "comment": "value"
 }`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+		t.Fatalf("unmarshal request: %v", err)
 	}
 	_, err := client.AddComment(context.Background(), string("value"), &request)
 	if err == nil {
@@ -2132,6 +2769,7 @@ func TestMergeWire(t *testing.T) {
 	t.Parallel()
 
 	server, recorded := serveWireAgentsTriagetickets(t, 200, `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -2148,6 +2786,13 @@ func TestMergeWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -2179,6 +2824,7 @@ func TestMergeWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -2197,14 +2843,16 @@ func TestMergeWire(t *testing.T) {
 		option.WithBaseURL(server.URL),
 	))
 
-	var request agents.MergeAgentConversationTicketsRequestModel
+	var request types.MergeAgentIssuesRequestModel
 	if err := json.Unmarshal([]byte(`{
-  "agentqa_ticket_id": "value",
+  "source_issue_ids": [
+    "value"
+  ],
   "source_ticket_ids": [
     "value"
   ]
 }`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+		t.Fatalf("unmarshal request: %v", err)
 	}
 	result, err := client.Merge(context.Background(), string("value"), &request)
 	if err != nil {
@@ -2215,6 +2863,7 @@ func TestMergeWire(t *testing.T) {
 		t.Fatalf("marshal result: %v", err)
 	}
 	if !wireJSONBytesEqualAgentsTriagetickets(gotResponse, []byte(`{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -2231,6 +2880,13 @@ func TestMergeWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -2262,6 +2918,7 @@ func TestMergeWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -2276,6 +2933,7 @@ func TestMergeWire(t *testing.T) {
   }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -2292,6 +2950,13 @@ func TestMergeWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -2323,6 +2988,7 @@ func TestMergeWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -2374,14 +3040,16 @@ func TestMergeWireError422(t *testing.T) {
 		option.WithMaxAttempts(1),
 	))
 
-	var request agents.MergeAgentConversationTicketsRequestModel
+	var request types.MergeAgentIssuesRequestModel
 	if err := json.Unmarshal([]byte(`{
-  "agentqa_ticket_id": "value",
+  "source_issue_ids": [
+    "value"
+  ],
   "source_ticket_ids": [
     "value"
   ]
 }`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+		t.Fatalf("unmarshal request: %v", err)
 	}
 	_, err := client.Merge(context.Background(), string("value"), &request)
 	if err == nil {
@@ -2400,6 +3068,7 @@ func TestAddTurnCommentWire(t *testing.T) {
 	t.Parallel()
 
 	server, recorded := serveWireAgentsTriagetickets(t, 200, `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -2416,6 +3085,13 @@ func TestAddTurnCommentWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -2447,6 +3123,7 @@ func TestAddTurnCommentWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -2465,13 +3142,12 @@ func TestAddTurnCommentWire(t *testing.T) {
 		option.WithBaseURL(server.URL),
 	))
 
-	var request agents.AddTurnCommentRequestModel
+	var request types.AddTurnCommentRequestModel
 	if err := json.Unmarshal([]byte(`{
-  "agentqa_ticket_id": "value",
   "turn_index": 123,
   "comment": "value"
 }`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+		t.Fatalf("unmarshal request: %v", err)
 	}
 	result, err := client.AddTurnComment(context.Background(), string("value"), &request)
 	if err != nil {
@@ -2482,6 +3158,7 @@ func TestAddTurnCommentWire(t *testing.T) {
 		t.Fatalf("marshal result: %v", err)
 	}
 	if !wireJSONBytesEqualAgentsTriagetickets(gotResponse, []byte(`{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -2498,6 +3175,13 @@ func TestAddTurnCommentWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -2529,6 +3213,7 @@ func TestAddTurnCommentWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -2543,6 +3228,7 @@ func TestAddTurnCommentWire(t *testing.T) {
   }
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "issue_id": "value",
   "agentqa_ticket_id": "value",
   "workspace_id": "value",
   "owner_user_id": "value",
@@ -2559,6 +3245,13 @@ func TestAddTurnCommentWire(t *testing.T) {
   "first_seen_unix_secs": 123,
   "last_seen_unix_secs": 123,
   "qa_comment": "value",
+  "comments": [
+    {
+      "comment": "value",
+      "created_at_unix_secs": 123,
+      "owner_user_id": "value"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "value",
@@ -2590,6 +3283,7 @@ func TestAddTurnCommentWire(t *testing.T) {
       "changed_at_unix_secs": 123
     }
   ],
+  "merged_into_issue_id": "value",
   "merged_into_ticket_id": "value",
   "source": "qa",
   "assignee_user_id": "value",
@@ -2641,13 +3335,12 @@ func TestAddTurnCommentWireError422(t *testing.T) {
 		option.WithMaxAttempts(1),
 	))
 
-	var request agents.AddTurnCommentRequestModel
+	var request types.AddTurnCommentRequestModel
 	if err := json.Unmarshal([]byte(`{
-  "agentqa_ticket_id": "value",
   "turn_index": 123,
   "comment": "value"
 }`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+		t.Fatalf("unmarshal request: %v", err)
 	}
 	_, err := client.AddTurnComment(context.Background(), string("value"), &request)
 	if err == nil {

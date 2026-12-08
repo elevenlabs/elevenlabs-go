@@ -26,6 +26,8 @@ type CustomGuardrailConfig struct {
 	// How much recent history the guardrail sees before the reply it evaluates, counted in user messages (the agent replies between them are included too). The guardrail always gets a single <conversation_history> transcript ending in the evaluated reply, marked 'AGENT [current reply]:'. 0 (default) adds no prior history (just that line); 1 adds the latest user message onward.
 	HistoryMessageCount *int                                `json:"history_message_count,omitempty" xml:"history_message_count,omitempty" min:"0" max:"100"`
 	TriggerAction       *CustomGuardrailConfigTriggerAction `json:"trigger_action,omitempty" xml:"trigger_action,omitempty"`
+	// Have the LLM write a rationale before each decision. This improves accuracy and records why the guardrail triggered, but adds latency and token cost. Disabling is recommended only for simple rules or models with adaptive reasoning.
+	IncludeRationale *bool `json:"include_rationale,omitempty" xml:"include_rationale,omitempty"`
 	// Evaluate once against the complete non-TTS response instead of cumulative partials. Requires blocking mode.
 	EvaluateFullResponseOnly *bool `json:"evaluate_full_response_only,omitempty" xml:"evaluate_full_response_only,omitempty"`
 	extraProperties          map[string]interface{}
@@ -87,6 +89,13 @@ func (c *CustomGuardrailConfig) GetTriggerAction() (value *CustomGuardrailConfig
 	return c.TriggerAction
 }
 
+func (c *CustomGuardrailConfig) GetIncludeRationale() (value *bool) {
+	if c == nil {
+		return
+	}
+	return c.IncludeRationale
+}
+
 func (c *CustomGuardrailConfig) GetEvaluateFullResponseOnly() (value *bool) {
 	if c == nil {
 		return
@@ -124,6 +133,10 @@ func (c *CustomGuardrailConfig) SetHistoryMessageCount(historyMessageCount *int)
 
 func (c *CustomGuardrailConfig) SetTriggerAction(triggerAction *CustomGuardrailConfigTriggerAction) {
 	c.TriggerAction = triggerAction
+}
+
+func (c *CustomGuardrailConfig) SetIncludeRationale(includeRationale *bool) {
+	c.IncludeRationale = includeRationale
 }
 
 func (c *CustomGuardrailConfig) SetEvaluateFullResponseOnly(evaluateFullResponseOnly *bool) {

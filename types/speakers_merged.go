@@ -10,9 +10,11 @@ import (
 // from_speaker_id, in partial or diarized transcripts, is to_speaker_id. Ids are never
 // reused; merges chain, so apply them in the order received.
 type SpeakersMerged struct {
-	MessageType     *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
-	FromSpeakerId   string  `json:"from_speaker_id" xml:"from_speaker_id" required:"true"`
-	ToSpeakerId     string  `json:"to_speaker_id" xml:"to_speaker_id" required:"true"`
+	MessageType *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex    *int   `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
+	FromSpeakerId   string `json:"from_speaker_id" xml:"from_speaker_id" required:"true"`
+	ToSpeakerId     string `json:"to_speaker_id" xml:"to_speaker_id" required:"true"`
 	extraProperties map[string]interface{}
 }
 
@@ -21,6 +23,13 @@ func (s *SpeakersMerged) GetMessageType() (value *string) {
 		return
 	}
 	return s.MessageType
+}
+
+func (s *SpeakersMerged) GetChannelIndex() (value *int) {
+	if s == nil {
+		return
+	}
+	return s.ChannelIndex
 }
 
 func (s *SpeakersMerged) GetFromSpeakerId() (value string) {
@@ -39,6 +48,10 @@ func (s *SpeakersMerged) GetToSpeakerId() (value string) {
 
 func (s *SpeakersMerged) SetMessageType(messageType *string) {
 	s.MessageType = messageType
+}
+
+func (s *SpeakersMerged) SetChannelIndex(channelIndex *int) {
+	s.ChannelIndex = channelIndex
 }
 
 func (s *SpeakersMerged) SetFromSpeakerId(fromSpeakerId string) {
@@ -65,15 +78,9 @@ func (s SpeakersMerged) String() string {
 }
 
 func (s *SpeakersMerged) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, s); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, s); err != nil {
 		return err
 	}
-	type alias SpeakersMerged
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*s = SpeakersMerged(tmp)
 	extraProperties, err := internal.ExtractExtraProperties(data, *s)
 	if err != nil {
 		return err

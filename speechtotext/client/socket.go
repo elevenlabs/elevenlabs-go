@@ -17,6 +17,7 @@ type SpeechToTextConnectRequest struct {
 	ModelId                  types.SpeechToTextRealtimeModelId
 	Token                    *string
 	AudioFormat              *string
+	NumChannels              *int
 	LanguageCode             *string
 	SecondaryLanguages       []string
 	CommitStrategy           *types.SpeechToTextRealtimeCommitStrategy
@@ -53,6 +54,7 @@ func (c *Client) Realtime(ctx context.Context, request *SpeechToTextConnectReque
 	internal.AddWebSocketQuery(query, "model_id", request.ModelId)
 	internal.AddWebSocketQuery(query, "token", request.Token)
 	internal.AddWebSocketQuery(query, "audio_format", request.AudioFormat)
+	internal.AddWebSocketQuery(query, "num_channels", request.NumChannels)
 	internal.AddWebSocketQuery(query, "language_code", request.LanguageCode)
 	internal.AddWebSocketQuery(query, "secondary_languages", request.SecondaryLanguages)
 	internal.AddWebSocketQuery(query, "commit_strategy", request.CommitStrategy)
@@ -86,7 +88,21 @@ func (c *Client) Realtime(ctx context.Context, request *SpeechToTextConnectReque
 	connection, err := internal.ConnectWebSocket(ctx, internal.WebSocketConnectionParams{
 		URL: address,
 		Header: func() (http.Header, error) {
-			return c.options.HandshakeHeader(nil, options)
+			header, err := c.options.HandshakeHeader(nil, options)
+			if err != nil {
+				return nil, err
+			}
+			for _, platformHeader := range [][2]string{
+				{"X-Fern-Language", "Go"},
+				{"X-Fern-SDK-Name", "github.com/elevenlabs/elevenlabs-go"},
+				{"X-Fern-SDK-Version", "v1.2.0"},
+				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.2.0"},
+			} {
+				if header.Get(platformHeader[0]) == "" {
+					header.Set(platformHeader[0], platformHeader[1])
+				}
+			}
+			return header, nil
 		},
 		HTTPClient: internal.WebSocketHTTPClient(options, c.options),
 		Reconnect:  internal.WebSocketReconnect(c.options, options),
@@ -107,6 +123,7 @@ func (c *Client) Realtime(ctx context.Context, request *SpeechToTextConnectReque
 // - Audio chunks are sent as `input_audio_chunk` messages
 // - Transcription results are streamed back as `partial_transcript` (interim) and `committed_transcript` (stable/final for that segment)
 // - Supports manual commit (the default), VAD-based automatic commit, or turn prediction for models that predict turns
+// - The keyterm list can be replaced during the session with an `update_keyterms` message, answered with `keyterms_updated` or `keyterms_update_rejected`
 //
 // Authentication is done either by providing a valid API key in the `xi-api-key` header or by providing a valid token in the `token` query parameter. Tokens can be generated from the [single use token endpoint](/docs/api-reference/tokens/create). Use tokens if you want to transcribe audio from the client side.
 type SpeechToTextSocket struct {
@@ -167,9 +184,9 @@ func (s *SpeechToTextSocket) OnDisconnected(handler func(core.DisconnectReason))
 	s.handlers.onDisconnected = handler
 }
 
-// SendInputAudioChunk sends InputAudioChunk as a JSON text frame. While the connection is
+// SendSendAudioChunk sends SendAudioChunk as a JSON text frame. While the connection is
 // reconnecting, it waits for the connection to come back.
-func (s *SpeechToTextSocket) SendInputAudioChunk(ctx context.Context, message *types.InputAudioChunk) error {
+func (s *SpeechToTextSocket) SendSendAudioChunk(ctx context.Context, message *types.SendAudioChunk) error {
 	data, err := json.Marshal(message)
 	if err != nil {
 		return err

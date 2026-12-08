@@ -13,6 +13,7 @@ import (
 	drafts "github.com/elevenlabs/elevenlabs-go/agents/drafts"
 	exotel "github.com/elevenlabs/elevenlabs-go/agents/exotel"
 	holdaudio "github.com/elevenlabs/elevenlabs-go/agents/holdaudio"
+	issues "github.com/elevenlabs/elevenlabs-go/agents/issues"
 	knowledgebaseclient "github.com/elevenlabs/elevenlabs-go/agents/knowledgebase/client"
 	link "github.com/elevenlabs/elevenlabs-go/agents/link"
 	llm "github.com/elevenlabs/elevenlabs-go/agents/llm"
@@ -60,6 +61,7 @@ type Client struct {
 	LlmUsage          *llmusage.Client
 	Tests             *testsclient.Client
 	Users             *users.Client
+	Issues            *issues.Client
 	TriageTickets     *triagetickets.Client
 	PhoneNumbers      *phonenumbers.Client
 	Llm               *llm.Client
@@ -105,6 +107,7 @@ func NewClient(options *core.RequestOptions) *Client {
 		LlmUsage:          llmusage.NewClient(options),
 		Tests:             testsclient.NewClient(options),
 		Users:             users.NewClient(options),
+		Issues:            issues.NewClient(options),
 		TriageTickets:     triagetickets.NewClient(options),
 		PhoneNumbers:      phonenumbers.NewClient(options),
 		Llm:               llm.NewClient(options),

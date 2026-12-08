@@ -8,13 +8,22 @@ import (
 )
 
 type WorkflowEndNodeModelOutput struct {
-	type_    string
+	type_ string
+	// Human-readable label for the node used throughout the UI.
+	Label    *string         `json:"label" xml:"label" required:"true"`
 	Position *PositionOutput `json:"position" xml:"position" required:"true"`
 	// The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder []string `json:"edge_order" xml:"edge_order" required:"true"`
 	// Whether reaching an End node completes successfully or fails.
 	Outcome         WorkflowEndNodeOutcome `json:"outcome" xml:"outcome" required:"true"`
 	extraProperties map[string]interface{}
+}
+
+func (w *WorkflowEndNodeModelOutput) GetLabel() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.Label
 }
 
 func (w *WorkflowEndNodeModelOutput) GetPosition() (value *PositionOutput) {
@@ -36,6 +45,10 @@ func (w *WorkflowEndNodeModelOutput) GetOutcome() (value WorkflowEndNodeOutcome)
 		return
 	}
 	return w.Outcome
+}
+
+func (w *WorkflowEndNodeModelOutput) SetLabel(label *string) {
+	w.Label = label
 }
 
 func (w *WorkflowEndNodeModelOutput) SetPosition(position *PositionOutput) {
@@ -70,15 +83,9 @@ func (w WorkflowEndNodeModelOutput) String() string {
 }
 
 func (w *WorkflowEndNodeModelOutput) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, w); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, w); err != nil {
 		return err
 	}
-	type alias WorkflowEndNodeModelOutput
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*w = WorkflowEndNodeModelOutput(tmp)
 	var literals struct {
 		Type *string `json:"type"`
 	}

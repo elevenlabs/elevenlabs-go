@@ -19,7 +19,9 @@ type WorkflowPhoneNumberNodeModelOutput struct {
 	// DTMF digits to send after call connects (e.g., 'ww1234' for extension). Can be either a static value or a dynamic variable reference. Use 'w' for 0.5s pause. Only supported for Twilio transfers.
 	PostDialDigits *WorkflowPhoneNumberNodeModelOutputPostDialDigits `json:"post_dial_digits" xml:"post_dial_digits" required:"true"`
 	type_          string
-	Position       *PositionOutput `json:"position" xml:"position" required:"true"`
+	// Human-readable label for the node used throughout the UI.
+	Label    *string         `json:"label" xml:"label" required:"true"`
+	Position *PositionOutput `json:"position" xml:"position" required:"true"`
 	// The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder []string `json:"edge_order" xml:"edge_order" required:"true"`
 	// Per-provider transfer configuration. Mutually exclusive with a non-empty `transfer_destination`: when present, the configuration matching the call's telephony provider is executed and the legacy transfer fields are ignored.
@@ -69,6 +71,13 @@ func (w *WorkflowPhoneNumberNodeModelOutput) GetPostDialDigits() (value *Workflo
 	return w.PostDialDigits
 }
 
+func (w *WorkflowPhoneNumberNodeModelOutput) GetLabel() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.Label
+}
+
 func (w *WorkflowPhoneNumberNodeModelOutput) GetPosition() (value *PositionOutput) {
 	if w == nil {
 		return
@@ -112,6 +121,10 @@ func (w *WorkflowPhoneNumberNodeModelOutput) SetUui(uui *UuiTransferConfig) {
 
 func (w *WorkflowPhoneNumberNodeModelOutput) SetPostDialDigits(postDialDigits *WorkflowPhoneNumberNodeModelOutputPostDialDigits) {
 	w.PostDialDigits = postDialDigits
+}
+
+func (w *WorkflowPhoneNumberNodeModelOutput) SetLabel(label *string) {
+	w.Label = label
 }
 
 func (w *WorkflowPhoneNumberNodeModelOutput) SetPosition(position *PositionOutput) {

@@ -7,7 +7,9 @@ import (
 )
 
 type CommittedTranscriptEntities struct {
-	MessageType     *string                                    `json:"message_type,omitempty" xml:"message_type,omitempty"`
+	MessageType *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex    *int                                       `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
 	Text            string                                     `json:"text" xml:"text" required:"true"`
 	Entities        []*CommittedTranscriptEntitiesEntitiesItem `json:"entities,omitempty" xml:"entities,omitempty"`
 	extraProperties map[string]interface{}
@@ -18,6 +20,13 @@ func (c *CommittedTranscriptEntities) GetMessageType() (value *string) {
 		return
 	}
 	return c.MessageType
+}
+
+func (c *CommittedTranscriptEntities) GetChannelIndex() (value *int) {
+	if c == nil {
+		return
+	}
+	return c.ChannelIndex
 }
 
 func (c *CommittedTranscriptEntities) GetText() (value string) {
@@ -36,6 +45,10 @@ func (c *CommittedTranscriptEntities) GetEntities() (value []*CommittedTranscrip
 
 func (c *CommittedTranscriptEntities) SetMessageType(messageType *string) {
 	c.MessageType = messageType
+}
+
+func (c *CommittedTranscriptEntities) SetChannelIndex(channelIndex *int) {
+	c.ChannelIndex = channelIndex
 }
 
 func (c *CommittedTranscriptEntities) SetText(text string) {
@@ -62,15 +75,9 @@ func (c CommittedTranscriptEntities) String() string {
 }
 
 func (c *CommittedTranscriptEntities) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, c); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, c); err != nil {
 		return err
 	}
-	type alias CommittedTranscriptEntities
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*c = CommittedTranscriptEntities(tmp)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err

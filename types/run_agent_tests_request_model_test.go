@@ -355,6 +355,31 @@ func TestRunAgentTestsRequestModelRoundTrip(t *testing.T) {
                 "system_tool_type": "end_call"
               }
             },
+            "update_state": {
+              "type": "system",
+              "name": "value",
+              "description": "value",
+              "response_timeout_secs": 123,
+              "disable_interruptions": true,
+              "interruption_mode": "allow",
+              "force_pre_tool_speech": true,
+              "pre_tool_speech": "auto",
+              "assignments": [
+                {
+                  "source": "response",
+                  "dynamic_variable": "value",
+                  "value_path": "value",
+                  "sanitize": true,
+                  "preserve_native_type": true
+                }
+              ],
+              "tool_call_sound": "typing",
+              "tool_call_sound_behavior": "auto",
+              "tool_error_handling_mode": "auto",
+              "params": {
+                "system_tool_type": "end_call"
+              }
+            },
             "end_call": {
               "type": "system",
               "name": "value",
@@ -844,6 +869,7 @@ func TestRunAgentTestsRequestModelRoundTrip(t *testing.T) {
         "default_expanded": true,
         "always_expanded": true,
         "dismissible": true,
+        "start_collapsed": "never",
         "show_agent_status": true,
         "show_conversation_id": true,
         "strip_audio_tags": true,
@@ -938,6 +964,16 @@ func TestRunAgentTestsRequestModelRoundTrip(t *testing.T) {
           "accent_border": "value",
           "accent_subtle": "value",
           "accent_primary": "value",
+          "launcher_base": "value",
+          "launcher_base_hover": "value",
+          "launcher_base_active": "value",
+          "launcher_base_border": "value",
+          "launcher_base_subtle": "value",
+          "launcher_base_primary": "value",
+          "launcher_accent": "value",
+          "launcher_accent_hover": "value",
+          "launcher_accent_active": "value",
+          "launcher_accent_primary": "value",
           "overlay_padding": 9.99,
           "button_radius": 9.99,
           "input_radius": 9.99,
@@ -1153,6 +1189,7 @@ func TestRunAgentTestsRequestModelRoundTrip(t *testing.T) {
             "transcript"
           ],
           "transcript_format": "json",
+          "include_envelope": true,
           "exclude_transcript": true,
           "send_audio": true
         }
@@ -1224,6 +1261,7 @@ func TestRunAgentTestsRequestModelRoundTrip(t *testing.T) {
                 "trigger_action": {
                   "type": "end_call"
                 },
+                "include_rationale": true,
                 "evaluate_full_response_only": true
               }
             ]
@@ -1339,6 +1377,7 @@ func TestRunAgentTestsRequestModelRoundTrip(t *testing.T) {
       "nodes": {
         "key": {
           "type": "start",
+          "label": "value",
           "position": {
             "x": 9.99,
             "y": 9.99

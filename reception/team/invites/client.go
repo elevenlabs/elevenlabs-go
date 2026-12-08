@@ -42,7 +42,7 @@ func (c *Client) List(ctx context.Context, request *team.ListInvitesRequest, opt
 }
 
 // Email an invite to join the workspace. A pending invite takes a seat, so this is refused once members and invites reach the plan's team limit.
-func (c *Client) Create(ctx context.Context, request *team.CreateTeamInviteRequest, opts ...option.RequestOption) (map[string]string, error) {
+func (c *Client) Create(ctx context.Context, request *team.CreateInvitesRequest, opts ...option.RequestOption) (map[string]string, error) {
 	response, err := c.WithRawResponse.Create(ctx, request, opts...)
 	if err != nil {
 		return nil, err

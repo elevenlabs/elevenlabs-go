@@ -11,7 +11,8 @@ func TestAgentRuleRoundTrip(t *testing.T) {
   "description": "value",
   "priority": "strict",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`
 	assertRoundTrip(t, wire, new(AgentRule))
 }
@@ -23,7 +24,8 @@ func TestAgentRuleRoundTrip2(t *testing.T) {
   "description": "value",
   "priority": "strict",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`
 	assertRoundTrip(t, wire, new(AgentRule))
 }

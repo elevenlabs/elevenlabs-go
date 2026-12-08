@@ -8,6 +8,7 @@ import (
 
 type SmbToolConfigParams struct {
 	SmbToolType                        string
+	AnswerKnowledgeGap                 *AnswerKnowledgeGapParams
 	CancelCalendarEvent                *CancelCalendarEventParams
 	CancelGroupSessionForAll           *CancelGroupSessionForAllParams
 	CancelGroupSessionRegistration     *CancelGroupSessionRegistrationParams
@@ -49,6 +50,7 @@ type SmbToolConfigParams struct {
 	GetClientAppointments              *GetClientAppointmentsParams
 	GetClientByPhone                   *GetClientByPhoneParams
 	GetClientOrders                    *GetClientOrdersParams
+	GetConversationDetails             *GetConversationDetailsParams
 	GetOrderByConfirmationNumber       *GetOrderByConfirmationNumberParams
 	GetSchedule                        *GetScheduleParams
 	GetWorkspacePlan                   *GetWorkspacePlanParams
@@ -63,11 +65,14 @@ type SmbToolConfigParams struct {
 	ListCustomerFacingAgents           *ListCustomerFacingAgentsParams
 	ListGroupSessions                  *ListGroupSessionsParams
 	ListHolidays                       *ListHolidaysParams
+	ListKnowledgeGaps                  *ListKnowledgeGapsParams
 	ListLocations                      *ListLocationsParams
+	ListNewActivity                    *ListNewActivityParams
 	ListProducts                       *ListProductsParams
 	ListServices                       *ListServicesParams
 	ListStaff                          *ListStaffParams
 	ListTransferRules                  *ListTransferRulesParams
+	MarkActivityRead                   *MarkActivityReadParams
 	OptInSmsReminder                   *OptInSmsReminderParams
 	OptOutSmsReminder                  *OptOutSmsReminderParams
 	OwnerGetClientAppointments         *OwnerGetClientAppointmentsParams
@@ -104,6 +109,16 @@ type SmbToolConfigParams struct {
 	UpdateStaff                        *UpdateStaffParams
 	UpdateTransferRule                 *UpdateTransferRuleParams
 	ValidateUserVerificationCode       *ValidateUserVerificationCodeParams
+}
+
+func (s *SmbToolConfigParams) GetAnswerKnowledgeGap() *AnswerKnowledgeGapParams {
+	if s == nil {
+		return nil
+	}
+	if s.AnswerKnowledgeGap == nil {
+		return nil
+	}
+	return s.AnswerKnowledgeGap
 }
 
 func (s *SmbToolConfigParams) GetCancelCalendarEvent() *CancelCalendarEventParams {
@@ -516,6 +531,16 @@ func (s *SmbToolConfigParams) GetGetClientOrders() *GetClientOrdersParams {
 	return s.GetClientOrders
 }
 
+func (s *SmbToolConfigParams) GetGetConversationDetails() *GetConversationDetailsParams {
+	if s == nil {
+		return nil
+	}
+	if s.GetConversationDetails == nil {
+		return nil
+	}
+	return s.GetConversationDetails
+}
+
 func (s *SmbToolConfigParams) GetGetOrderByConfirmationNumber() *GetOrderByConfirmationNumberParams {
 	if s == nil {
 		return nil
@@ -656,6 +681,16 @@ func (s *SmbToolConfigParams) GetListHolidays() *ListHolidaysParams {
 	return s.ListHolidays
 }
 
+func (s *SmbToolConfigParams) GetListKnowledgeGaps() *ListKnowledgeGapsParams {
+	if s == nil {
+		return nil
+	}
+	if s.ListKnowledgeGaps == nil {
+		return nil
+	}
+	return s.ListKnowledgeGaps
+}
+
 func (s *SmbToolConfigParams) GetListLocations() *ListLocationsParams {
 	if s == nil {
 		return nil
@@ -664,6 +699,16 @@ func (s *SmbToolConfigParams) GetListLocations() *ListLocationsParams {
 		return nil
 	}
 	return s.ListLocations
+}
+
+func (s *SmbToolConfigParams) GetListNewActivity() *ListNewActivityParams {
+	if s == nil {
+		return nil
+	}
+	if s.ListNewActivity == nil {
+		return nil
+	}
+	return s.ListNewActivity
 }
 
 func (s *SmbToolConfigParams) GetListProducts() *ListProductsParams {
@@ -704,6 +749,16 @@ func (s *SmbToolConfigParams) GetListTransferRules() *ListTransferRulesParams {
 		return nil
 	}
 	return s.ListTransferRules
+}
+
+func (s *SmbToolConfigParams) GetMarkActivityRead() *MarkActivityReadParams {
+	if s == nil {
+		return nil
+	}
+	if s.MarkActivityRead == nil {
+		return nil
+	}
+	return s.MarkActivityRead
 }
 
 func (s *SmbToolConfigParams) GetOptInSmsReminder() *OptInSmsReminderParams {
@@ -1085,6 +1140,12 @@ func (s *SmbToolConfigParams) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("%T did not include discriminant smb_tool_type", s)
 	}
 	switch unmarshaler.SmbToolType {
+	case "answer_knowledge_gap":
+		value := new(AnswerKnowledgeGapParams)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.AnswerKnowledgeGap = value
 	case "cancel_calendar_event":
 		value := new(CancelCalendarEventParams)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -1331,6 +1392,12 @@ func (s *SmbToolConfigParams) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		s.GetClientOrders = value
+	case "get_conversation_details":
+		value := new(GetConversationDetailsParams)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.GetConversationDetails = value
 	case "get_order_by_confirmation_number":
 		value := new(GetOrderByConfirmationNumberParams)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -1415,12 +1482,24 @@ func (s *SmbToolConfigParams) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		s.ListHolidays = value
+	case "list_knowledge_gaps":
+		value := new(ListKnowledgeGapsParams)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.ListKnowledgeGaps = value
 	case "list_locations":
 		value := new(ListLocationsParams)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		s.ListLocations = value
+	case "list_new_activity":
+		value := new(ListNewActivityParams)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.ListNewActivity = value
 	case "list_products":
 		value := new(ListProductsParams)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -1445,6 +1524,12 @@ func (s *SmbToolConfigParams) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		s.ListTransferRules = value
+	case "mark_activity_read":
+		value := new(MarkActivityReadParams)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.MarkActivityRead = value
 	case "opt_in_sms_reminder":
 		value := new(OptInSmsReminderParams)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -1669,6 +1754,9 @@ func (s SmbToolConfigParams) MarshalJSON() ([]byte, error) {
 	if err := s.validate(); err != nil {
 		return nil, err
 	}
+	if s.AnswerKnowledgeGap != nil {
+		return internal.MarshalJSONWithDiscriminant(s.AnswerKnowledgeGap, "smb_tool_type", "answer_knowledge_gap")
+	}
 	if s.CancelCalendarEvent != nil {
 		return internal.MarshalJSONWithDiscriminant(s.CancelCalendarEvent, "smb_tool_type", "cancel_calendar_event")
 	}
@@ -1792,6 +1880,9 @@ func (s SmbToolConfigParams) MarshalJSON() ([]byte, error) {
 	if s.GetClientOrders != nil {
 		return internal.MarshalJSONWithDiscriminant(s.GetClientOrders, "smb_tool_type", "get_client_orders")
 	}
+	if s.GetConversationDetails != nil {
+		return internal.MarshalJSONWithDiscriminant(s.GetConversationDetails, "smb_tool_type", "get_conversation_details")
+	}
 	if s.GetOrderByConfirmationNumber != nil {
 		return internal.MarshalJSONWithDiscriminant(s.GetOrderByConfirmationNumber, "smb_tool_type", "get_order_by_confirmation_number")
 	}
@@ -1834,8 +1925,14 @@ func (s SmbToolConfigParams) MarshalJSON() ([]byte, error) {
 	if s.ListHolidays != nil {
 		return internal.MarshalJSONWithDiscriminant(s.ListHolidays, "smb_tool_type", "list_holidays")
 	}
+	if s.ListKnowledgeGaps != nil {
+		return internal.MarshalJSONWithDiscriminant(s.ListKnowledgeGaps, "smb_tool_type", "list_knowledge_gaps")
+	}
 	if s.ListLocations != nil {
 		return internal.MarshalJSONWithDiscriminant(s.ListLocations, "smb_tool_type", "list_locations")
+	}
+	if s.ListNewActivity != nil {
+		return internal.MarshalJSONWithDiscriminant(s.ListNewActivity, "smb_tool_type", "list_new_activity")
 	}
 	if s.ListProducts != nil {
 		return internal.MarshalJSONWithDiscriminant(s.ListProducts, "smb_tool_type", "list_products")
@@ -1848,6 +1945,9 @@ func (s SmbToolConfigParams) MarshalJSON() ([]byte, error) {
 	}
 	if s.ListTransferRules != nil {
 		return internal.MarshalJSONWithDiscriminant(s.ListTransferRules, "smb_tool_type", "list_transfer_rules")
+	}
+	if s.MarkActivityRead != nil {
+		return internal.MarshalJSONWithDiscriminant(s.MarkActivityRead, "smb_tool_type", "mark_activity_read")
 	}
 	if s.OptInSmsReminder != nil {
 		return internal.MarshalJSONWithDiscriminant(s.OptInSmsReminder, "smb_tool_type", "opt_in_sms_reminder")
@@ -1961,6 +2061,7 @@ func (s SmbToolConfigParams) MarshalJSON() ([]byte, error) {
 }
 
 type SmbToolConfigParamsVisitor interface {
+	VisitAnswerKnowledgeGap(*AnswerKnowledgeGapParams) error
 	VisitCancelCalendarEvent(*CancelCalendarEventParams) error
 	VisitCancelGroupSessionForAll(*CancelGroupSessionForAllParams) error
 	VisitCancelGroupSessionRegistration(*CancelGroupSessionRegistrationParams) error
@@ -2002,6 +2103,7 @@ type SmbToolConfigParamsVisitor interface {
 	VisitGetClientAppointments(*GetClientAppointmentsParams) error
 	VisitGetClientByPhone(*GetClientByPhoneParams) error
 	VisitGetClientOrders(*GetClientOrdersParams) error
+	VisitGetConversationDetails(*GetConversationDetailsParams) error
 	VisitGetOrderByConfirmationNumber(*GetOrderByConfirmationNumberParams) error
 	VisitGetSchedule(*GetScheduleParams) error
 	VisitGetWorkspacePlan(*GetWorkspacePlanParams) error
@@ -2016,11 +2118,14 @@ type SmbToolConfigParamsVisitor interface {
 	VisitListCustomerFacingAgents(*ListCustomerFacingAgentsParams) error
 	VisitListGroupSessions(*ListGroupSessionsParams) error
 	VisitListHolidays(*ListHolidaysParams) error
+	VisitListKnowledgeGaps(*ListKnowledgeGapsParams) error
 	VisitListLocations(*ListLocationsParams) error
+	VisitListNewActivity(*ListNewActivityParams) error
 	VisitListProducts(*ListProductsParams) error
 	VisitListServices(*ListServicesParams) error
 	VisitListStaff(*ListStaffParams) error
 	VisitListTransferRules(*ListTransferRulesParams) error
+	VisitMarkActivityRead(*MarkActivityReadParams) error
 	VisitOptInSmsReminder(*OptInSmsReminderParams) error
 	VisitOptOutSmsReminder(*OptOutSmsReminderParams) error
 	VisitOwnerGetClientAppointments(*OwnerGetClientAppointmentsParams) error
@@ -2060,6 +2165,9 @@ type SmbToolConfigParamsVisitor interface {
 }
 
 func (s *SmbToolConfigParams) Accept(visitor SmbToolConfigParamsVisitor) error {
+	if s.AnswerKnowledgeGap != nil {
+		return visitor.VisitAnswerKnowledgeGap(s.AnswerKnowledgeGap)
+	}
 	if s.CancelCalendarEvent != nil {
 		return visitor.VisitCancelCalendarEvent(s.CancelCalendarEvent)
 	}
@@ -2183,6 +2291,9 @@ func (s *SmbToolConfigParams) Accept(visitor SmbToolConfigParamsVisitor) error {
 	if s.GetClientOrders != nil {
 		return visitor.VisitGetClientOrders(s.GetClientOrders)
 	}
+	if s.GetConversationDetails != nil {
+		return visitor.VisitGetConversationDetails(s.GetConversationDetails)
+	}
 	if s.GetOrderByConfirmationNumber != nil {
 		return visitor.VisitGetOrderByConfirmationNumber(s.GetOrderByConfirmationNumber)
 	}
@@ -2225,8 +2336,14 @@ func (s *SmbToolConfigParams) Accept(visitor SmbToolConfigParamsVisitor) error {
 	if s.ListHolidays != nil {
 		return visitor.VisitListHolidays(s.ListHolidays)
 	}
+	if s.ListKnowledgeGaps != nil {
+		return visitor.VisitListKnowledgeGaps(s.ListKnowledgeGaps)
+	}
 	if s.ListLocations != nil {
 		return visitor.VisitListLocations(s.ListLocations)
+	}
+	if s.ListNewActivity != nil {
+		return visitor.VisitListNewActivity(s.ListNewActivity)
 	}
 	if s.ListProducts != nil {
 		return visitor.VisitListProducts(s.ListProducts)
@@ -2239,6 +2356,9 @@ func (s *SmbToolConfigParams) Accept(visitor SmbToolConfigParamsVisitor) error {
 	}
 	if s.ListTransferRules != nil {
 		return visitor.VisitListTransferRules(s.ListTransferRules)
+	}
+	if s.MarkActivityRead != nil {
+		return visitor.VisitMarkActivityRead(s.MarkActivityRead)
 	}
 	if s.OptInSmsReminder != nil {
 		return visitor.VisitOptInSmsReminder(s.OptInSmsReminder)
@@ -2356,6 +2476,9 @@ func (s *SmbToolConfigParams) validate() error {
 		return fmt.Errorf("type %T is nil", s)
 	}
 	var fields []string
+	if s.AnswerKnowledgeGap != nil {
+		fields = append(fields, "answer_knowledge_gap")
+	}
 	if s.CancelCalendarEvent != nil {
 		fields = append(fields, "cancel_calendar_event")
 	}
@@ -2479,6 +2602,9 @@ func (s *SmbToolConfigParams) validate() error {
 	if s.GetClientOrders != nil {
 		fields = append(fields, "get_client_orders")
 	}
+	if s.GetConversationDetails != nil {
+		fields = append(fields, "get_conversation_details")
+	}
 	if s.GetOrderByConfirmationNumber != nil {
 		fields = append(fields, "get_order_by_confirmation_number")
 	}
@@ -2521,8 +2647,14 @@ func (s *SmbToolConfigParams) validate() error {
 	if s.ListHolidays != nil {
 		fields = append(fields, "list_holidays")
 	}
+	if s.ListKnowledgeGaps != nil {
+		fields = append(fields, "list_knowledge_gaps")
+	}
 	if s.ListLocations != nil {
 		fields = append(fields, "list_locations")
+	}
+	if s.ListNewActivity != nil {
+		fields = append(fields, "list_new_activity")
 	}
 	if s.ListProducts != nil {
 		fields = append(fields, "list_products")
@@ -2535,6 +2667,9 @@ func (s *SmbToolConfigParams) validate() error {
 	}
 	if s.ListTransferRules != nil {
 		fields = append(fields, "list_transfer_rules")
+	}
+	if s.MarkActivityRead != nil {
+		fields = append(fields, "mark_activity_read")
 	}
 	if s.OptInSmsReminder != nil {
 		fields = append(fields, "opt_in_sms_reminder")

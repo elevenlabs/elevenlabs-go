@@ -16,6 +16,8 @@ type ReceptionProcedure struct {
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
 	// Unix timestamp (seconds since epoch)
 	CreatedAtUnix *int `json:"created_at_unix,omitempty" xml:"created_at_unix,omitempty"`
+	// When the procedure was last edited, as a Unix timestamp in seconds; unset until its first edit.
+	UpdatedAtUnix *int `json:"updated_at_unix,omitempty" xml:"updated_at_unix,omitempty"`
 	// Set when the procedure was copied from an integration's template; null for procedures you create.
 	SourceKey       *string `json:"source_key,omitempty" xml:"source_key,omitempty"`
 	extraProperties map[string]interface{}
@@ -56,6 +58,13 @@ func (r *ReceptionProcedure) GetCreatedAtUnix() (value *int) {
 	return r.CreatedAtUnix
 }
 
+func (r *ReceptionProcedure) GetUpdatedAtUnix() (value *int) {
+	if r == nil {
+		return
+	}
+	return r.UpdatedAtUnix
+}
+
 func (r *ReceptionProcedure) GetSourceKey() (value *string) {
 	if r == nil {
 		return
@@ -81,6 +90,10 @@ func (r *ReceptionProcedure) SetId(id *string) {
 
 func (r *ReceptionProcedure) SetCreatedAtUnix(createdAtUnix *int) {
 	r.CreatedAtUnix = createdAtUnix
+}
+
+func (r *ReceptionProcedure) SetUpdatedAtUnix(updatedAtUnix *int) {
+	r.UpdatedAtUnix = updatedAtUnix
 }
 
 func (r *ReceptionProcedure) SetSourceKey(sourceKey *string) {

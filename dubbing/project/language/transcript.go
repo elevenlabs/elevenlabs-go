@@ -83,3 +83,67 @@ func (d *DubbingBulkTargetSegmentUpdateRequest) MarshalJSON() ([]byte, error) {
 	}
 	return json.Marshal(marshaler)
 }
+
+type BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost struct {
+	// Identifier of the language target.
+	LanguageId string `json:"-" url:"-"`
+	// Identifier of the dubbing project.
+	ProjectId string `json:"-" url:"-"`
+}
+
+func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) GetLanguageId() (value string) {
+	if b == nil {
+		return
+	}
+	return b.LanguageId
+}
+
+func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) GetProjectId() (value string) {
+	if b == nil {
+		return
+	}
+	return b.ProjectId
+}
+
+func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) SetLanguageId(languageId string) {
+	b.LanguageId = languageId
+}
+
+func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) SetProjectId(projectId string) {
+	b.ProjectId = projectId
+}
+
+func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) GetExtraProperties() map[string]interface{} {
+	return nil
+}
+
+func (b BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) String() string {
+	jsonData, err := json.MarshalIndent(b, "", "  ")
+	if err != nil {
+		return "error converting struct: BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost to string"
+	}
+	return string(jsonData)
+}
+
+func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) UnmarshalJSON(data []byte) error {
+	if err := unmarshal.ValidateRequiredJSONKeys(data, b); err != nil {
+		return err
+	}
+	type alias BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
+	var tmp alias
+	if err := json.Unmarshal(data, &tmp); err != nil {
+		return err
+	}
+	*b = BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost(tmp)
+	return nil
+}
+
+func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) MarshalJSON() ([]byte, error) {
+	type embed BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	return json.Marshal(marshaler)
+}
