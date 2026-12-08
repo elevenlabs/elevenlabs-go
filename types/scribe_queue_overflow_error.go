@@ -8,8 +8,10 @@ import (
 )
 
 type ScribeQueueOverflowError struct {
-	messageType     string
-	Error           string `json:"error" xml:"error" required:"true"`
+	messageType string
+	Error       string `json:"error" xml:"error" required:"true"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex    *int `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -20,8 +22,19 @@ func (s *ScribeQueueOverflowError) GetError() (value string) {
 	return s.Error
 }
 
+func (s *ScribeQueueOverflowError) GetChannelIndex() (value *int) {
+	if s == nil {
+		return
+	}
+	return s.ChannelIndex
+}
+
 func (s *ScribeQueueOverflowError) SetError(error string) {
 	s.Error = error
+}
+
+func (s *ScribeQueueOverflowError) SetChannelIndex(channelIndex *int) {
+	s.ChannelIndex = channelIndex
 }
 
 func (s *ScribeQueueOverflowError) MessageType() string {
@@ -44,15 +57,9 @@ func (s ScribeQueueOverflowError) String() string {
 }
 
 func (s *ScribeQueueOverflowError) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, s); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, s); err != nil {
 		return err
 	}
-	type alias ScribeQueueOverflowError
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*s = ScribeQueueOverflowError(tmp)
 	var literals struct {
 		MessageType *string `json:"message_type"`
 	}

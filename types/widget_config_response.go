@@ -78,7 +78,8 @@ type WidgetConfigResponse struct {
 	// Whether the widget should always be expanded
 	AlwaysExpanded *bool `json:"always_expanded,omitempty" xml:"always_expanded,omitempty"`
 	// Whether the widget can be dismissed by the user
-	Dismissible *bool `json:"dismissible,omitempty" xml:"dismissible,omitempty"`
+	Dismissible    *bool                 `json:"dismissible,omitempty" xml:"dismissible,omitempty"`
+	StartCollapsed *WidgetStartCollapsed `json:"start_collapsed,omitempty" xml:"start_collapsed,omitempty"`
 	// Whether to show agent working/done/error status during tool use
 	ShowAgentStatus *bool `json:"show_agent_status,omitempty" xml:"show_agent_status,omitempty"`
 	// Whether to show the conversation ID after disconnection.
@@ -379,6 +380,13 @@ func (w *WidgetConfigResponse) GetDismissible() (value *bool) {
 	return w.Dismissible
 }
 
+func (w *WidgetConfigResponse) GetStartCollapsed() (value *WidgetStartCollapsed) {
+	if w == nil {
+		return
+	}
+	return w.StartCollapsed
+}
+
 func (w *WidgetConfigResponse) GetShowAgentStatus() (value *bool) {
 	if w == nil {
 		return
@@ -662,6 +670,10 @@ func (w *WidgetConfigResponse) SetAlwaysExpanded(alwaysExpanded *bool) {
 
 func (w *WidgetConfigResponse) SetDismissible(dismissible *bool) {
 	w.Dismissible = dismissible
+}
+
+func (w *WidgetConfigResponse) SetStartCollapsed(startCollapsed *WidgetStartCollapsed) {
+	w.StartCollapsed = startCollapsed
 }
 
 func (w *WidgetConfigResponse) SetShowAgentStatus(showAgentStatus *bool) {

@@ -120,16 +120,17 @@ func TestCreateWire(t *testing.T) {
 		option.WithBaseURL(server.URL),
 	))
 
-	var request team.CreateTeamInviteRequest
+	request := &team.CreateInvitesRequest{
+		XiWorkspaceId: "value",
+	}
 	if err := json.Unmarshal([]byte(`{
-  "xi-workspace-id": "value",
+  "workspace_id": "value",
   "email": "value",
   "role": "workspace_admin"
-}`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+}`), &request.Body); err != nil {
+		t.Fatalf("unmarshal body: %v", err)
 	}
-	request.XiWorkspaceId = "value"
-	result, err := client.Create(context.Background(), &request)
+	result, err := client.Create(context.Background(), request)
 	if err != nil {
 		t.Fatalf("call: %v", err)
 	}
@@ -155,7 +156,7 @@ func TestCreateWire(t *testing.T) {
 	if got := req.Header.Get("xi-workspace-id"); got != "value" {
 		t.Fatalf("header %s: got %q want %q", "xi-workspace-id", got, "value")
 	}
-	wantBody, err := json.Marshal(&request)
+	wantBody, err := json.Marshal(request.Body)
 	if err != nil {
 		t.Fatalf("marshal request body: %v", err)
 	}
@@ -184,16 +185,17 @@ func TestCreateWireError422(t *testing.T) {
 		option.WithMaxAttempts(1),
 	))
 
-	var request team.CreateTeamInviteRequest
+	request := &team.CreateInvitesRequest{
+		XiWorkspaceId: "value",
+	}
 	if err := json.Unmarshal([]byte(`{
-  "xi-workspace-id": "value",
+  "workspace_id": "value",
   "email": "value",
   "role": "workspace_admin"
-}`), &request); err != nil {
-		t.Fatalf("unmarshal request body: %v", err)
+}`), &request.Body); err != nil {
+		t.Fatalf("unmarshal body: %v", err)
 	}
-	request.XiWorkspaceId = "value"
-	_, err := client.Create(context.Background(), &request)
+	_, err := client.Create(context.Background(), request)
 	if err == nil {
 		t.Fatal("expected an error for a 422 response")
 	}

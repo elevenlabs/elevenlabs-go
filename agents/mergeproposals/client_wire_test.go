@@ -283,6 +283,7 @@ func TestCreateWire(t *testing.T) {
   "requested_reviewer_user_ids": [
     "value"
   ],
+  "issue_id": "value",
   "triage_ticket_id": "value"
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
@@ -349,6 +350,7 @@ func TestCreateWireError422(t *testing.T) {
   "requested_reviewer_user_ids": [
     "value"
   ],
+  "issue_id": "value",
   "triage_ticket_id": "value"
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)

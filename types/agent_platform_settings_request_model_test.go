@@ -72,6 +72,7 @@ func TestAgentPlatformSettingsRequestModelRoundTrip(t *testing.T) {
     "default_expanded": true,
     "always_expanded": true,
     "dismissible": true,
+    "start_collapsed": "never",
     "show_agent_status": true,
     "show_conversation_id": true,
     "strip_audio_tags": true,
@@ -166,6 +167,16 @@ func TestAgentPlatformSettingsRequestModelRoundTrip(t *testing.T) {
       "accent_border": "value",
       "accent_subtle": "value",
       "accent_primary": "value",
+      "launcher_base": "value",
+      "launcher_base_hover": "value",
+      "launcher_base_active": "value",
+      "launcher_base_border": "value",
+      "launcher_base_subtle": "value",
+      "launcher_base_primary": "value",
+      "launcher_accent": "value",
+      "launcher_accent_hover": "value",
+      "launcher_accent_active": "value",
+      "launcher_accent_primary": "value",
       "overlay_padding": 9.99,
       "button_radius": 9.99,
       "input_radius": 9.99,
@@ -381,6 +392,7 @@ func TestAgentPlatformSettingsRequestModelRoundTrip(t *testing.T) {
         "transcript"
       ],
       "transcript_format": "json",
+      "include_envelope": true,
       "exclude_transcript": true,
       "send_audio": true
     }
@@ -452,6 +464,7 @@ func TestAgentPlatformSettingsRequestModelRoundTrip(t *testing.T) {
             "trigger_action": {
               "type": "end_call"
             },
+            "include_rationale": true,
             "evaluate_full_response_only": true
           }
         ]

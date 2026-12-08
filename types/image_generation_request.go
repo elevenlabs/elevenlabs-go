@@ -19,6 +19,8 @@ type ImageGenerationRequest struct {
 	GptImage2              *GptImage2Request
 	GptImage25Flare        *GptImage25FlareRequest
 	GptImage25Sunburst     *GptImage25SunburstRequest
+	GptImage26Flare        *GptImage26FlareRequest
+	GptImage26Sunburst     *GptImage26SunburstRequest
 }
 
 func (i *ImageGenerationRequest) GetBytedanceSeedream5Lite() *BytedanceSeedream5LiteRequest {
@@ -131,6 +133,26 @@ func (i *ImageGenerationRequest) GetGptImage25Sunburst() *GptImage25SunburstRequ
 	return i.GptImage25Sunburst
 }
 
+func (i *ImageGenerationRequest) GetGptImage26Flare() *GptImage26FlareRequest {
+	if i == nil {
+		return nil
+	}
+	if i.GptImage26Flare == nil {
+		return nil
+	}
+	return i.GptImage26Flare
+}
+
+func (i *ImageGenerationRequest) GetGptImage26Sunburst() *GptImage26SunburstRequest {
+	if i == nil {
+		return nil
+	}
+	if i.GptImage26Sunburst == nil {
+		return nil
+	}
+	return i.GptImage26Sunburst
+}
+
 func (i *ImageGenerationRequest) GetModelId() string {
 	if i == nil {
 		return ""
@@ -216,6 +238,18 @@ func (i *ImageGenerationRequest) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		i.GptImage25Sunburst = value
+	case "gpt-image-2.6-flare":
+		value := new(GptImage26FlareRequest)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		i.GptImage26Flare = value
+	case "gpt-image-2.6-sunburst":
+		value := new(GptImage26SunburstRequest)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		i.GptImage26Sunburst = value
 	}
 	return nil
 }
@@ -257,6 +291,12 @@ func (i ImageGenerationRequest) MarshalJSON() ([]byte, error) {
 	if i.GptImage25Sunburst != nil {
 		return internal.MarshalJSONWithDiscriminant(i.GptImage25Sunburst, "model_id", "gpt-image-2.5-sunburst")
 	}
+	if i.GptImage26Flare != nil {
+		return internal.MarshalJSONWithDiscriminant(i.GptImage26Flare, "model_id", "gpt-image-2.6-flare")
+	}
+	if i.GptImage26Sunburst != nil {
+		return internal.MarshalJSONWithDiscriminant(i.GptImage26Sunburst, "model_id", "gpt-image-2.6-sunburst")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", i)
 }
 
@@ -272,6 +312,8 @@ type ImageGenerationRequestVisitor interface {
 	VisitGptImage2(*GptImage2Request) error
 	VisitGptImage25Flare(*GptImage25FlareRequest) error
 	VisitGptImage25Sunburst(*GptImage25SunburstRequest) error
+	VisitGptImage26Flare(*GptImage26FlareRequest) error
+	VisitGptImage26Sunburst(*GptImage26SunburstRequest) error
 }
 
 func (i *ImageGenerationRequest) Accept(visitor ImageGenerationRequestVisitor) error {
@@ -307,6 +349,12 @@ func (i *ImageGenerationRequest) Accept(visitor ImageGenerationRequestVisitor) e
 	}
 	if i.GptImage25Sunburst != nil {
 		return visitor.VisitGptImage25Sunburst(i.GptImage25Sunburst)
+	}
+	if i.GptImage26Flare != nil {
+		return visitor.VisitGptImage26Flare(i.GptImage26Flare)
+	}
+	if i.GptImage26Sunburst != nil {
+		return visitor.VisitGptImage26Sunburst(i.GptImage26Sunburst)
 	}
 	return fmt.Errorf("type %T does not define a non-empty union type", i)
 }
@@ -348,6 +396,12 @@ func (i *ImageGenerationRequest) validate() error {
 	}
 	if i.GptImage25Sunburst != nil {
 		fields = append(fields, "gpt-image-2.5-sunburst")
+	}
+	if i.GptImage26Flare != nil {
+		fields = append(fields, "gpt-image-2.6-flare")
+	}
+	if i.GptImage26Sunburst != nil {
+		fields = append(fields, "gpt-image-2.6-sunburst")
 	}
 	if len(fields) == 0 {
 		if i.ModelId != "" {

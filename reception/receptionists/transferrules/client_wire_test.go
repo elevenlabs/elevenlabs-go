@@ -25,7 +25,8 @@ func TestCreateWire(t *testing.T) {
   "condition": "value",
   "post_dial_digits": "0",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`)
 
 	client := NewClient(core.NewRequestOptions(
@@ -58,7 +59,8 @@ func TestCreateWire(t *testing.T) {
   "condition": "value",
   "post_dial_digits": "0",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
   "label": "value",
@@ -66,7 +68,8 @@ func TestCreateWire(t *testing.T) {
   "condition": "value",
   "post_dial_digits": "0",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`)
 	}
 
@@ -143,7 +146,8 @@ func TestUpdateWire(t *testing.T) {
   "condition": "value",
   "post_dial_digits": "0",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`)
 
 	client := NewClient(core.NewRequestOptions(
@@ -177,7 +181,8 @@ func TestUpdateWire(t *testing.T) {
   "condition": "value",
   "post_dial_digits": "0",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
   "label": "value",
@@ -185,7 +190,8 @@ func TestUpdateWire(t *testing.T) {
   "condition": "value",
   "post_dial_digits": "0",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`)
 	}
 

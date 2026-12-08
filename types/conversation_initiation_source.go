@@ -15,6 +15,12 @@ const (
 	ConversationInitiationSourceReactSdk              ConversationInitiationSource = "react_sdk"
 	ConversationInitiationSourceJsSdk                 ConversationInitiationSource = "js_sdk"
 	ConversationInitiationSourcePythonSdk             ConversationInitiationSource = "python_sdk"
+	ConversationInitiationSourceDotnetSdk             ConversationInitiationSource = "dotnet_sdk"
+	ConversationInitiationSourceGoSdk                 ConversationInitiationSource = "go_sdk"
+	ConversationInitiationSourceJavaSdk               ConversationInitiationSource = "java_sdk"
+	ConversationInitiationSourcePhpSdk                ConversationInitiationSource = "php_sdk"
+	ConversationInitiationSourceRubySdk               ConversationInitiationSource = "ruby_sdk"
+	ConversationInitiationSourceRustSdk               ConversationInitiationSource = "rust_sdk"
 	ConversationInitiationSourceWidget                ConversationInitiationSource = "widget"
 	ConversationInitiationSourceSipTrunk              ConversationInitiationSource = "sip_trunk"
 	ConversationInitiationSourceTwilio                ConversationInitiationSource = "twilio"
@@ -57,6 +63,18 @@ func NewConversationInitiationSourceFromString(s string) (ConversationInitiation
 		return ConversationInitiationSourceJsSdk, nil
 	case "python_sdk":
 		return ConversationInitiationSourcePythonSdk, nil
+	case "dotnet_sdk":
+		return ConversationInitiationSourceDotnetSdk, nil
+	case "go_sdk":
+		return ConversationInitiationSourceGoSdk, nil
+	case "java_sdk":
+		return ConversationInitiationSourceJavaSdk, nil
+	case "php_sdk":
+		return ConversationInitiationSourcePhpSdk, nil
+	case "ruby_sdk":
+		return ConversationInitiationSourceRubySdk, nil
+	case "rust_sdk":
+		return ConversationInitiationSourceRustSdk, nil
 	case "widget":
 		return ConversationInitiationSourceWidget, nil
 	case "sip_trunk":

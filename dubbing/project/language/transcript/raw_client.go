@@ -149,7 +149,7 @@ func (r *RawClient) UpdateSegments(ctx context.Context, projectId string, langua
 }
 
 // Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
-func (r *RawClient) Regenerate(ctx context.Context, projectId string, languageId string, opts ...option.RequestOption) (*core.Response[*types.DubbingRegenerateResponse], error) {
+func (r *RawClient) Regenerate(ctx context.Context, projectId string, languageId string, request *language.BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost, opts ...option.RequestOption) (*core.Response[*types.DubbingRegenerateResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -161,6 +161,7 @@ func (r *RawClient) Regenerate(ctx context.Context, projectId string, languageId
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
+	headers.Add("Content-Type", "application/json")
 	var response types.DubbingRegenerateResponse
 	raw, err := r.caller.Call(
 		ctx,
@@ -173,6 +174,7 @@ func (r *RawClient) Regenerate(ctx context.Context, projectId string, languageId
 			BodyProperties:  options.BodyProperties,
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
+			Request:         request,
 			Response:        &response,
 		},
 	)

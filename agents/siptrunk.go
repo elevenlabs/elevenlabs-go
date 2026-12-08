@@ -12,6 +12,8 @@ type BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost struct 
 	ToNumber                         string                                              `json:"to_number" xml:"to_number" required:"true"`
 	ConversationInitiationClientData *types.ConversationInitiationClientDataRequestInput `json:"conversation_initiation_client_data,omitempty" xml:"conversation_initiation_client_data,omitempty"`
 	TelephonyCallConfig              *types.TelephonyCallConfigInput                     `json:"telephony_call_config,omitempty" xml:"telephony_call_config,omitempty"`
+	// Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.
+	Async *bool `json:"async,omitempty" xml:"async,omitempty"`
 }
 
 func (b *BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost) GetAgentId() (value string) {
@@ -49,6 +51,13 @@ func (b *BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost) Ge
 	return b.TelephonyCallConfig
 }
 
+func (b *BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost) GetAsync() (value *bool) {
+	if b == nil {
+		return
+	}
+	return b.Async
+}
+
 func (b *BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost) SetAgentId(agentId string) {
 	b.AgentId = agentId
 }
@@ -67,6 +76,10 @@ func (b *BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost) Se
 
 func (b *BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost) SetTelephonyCallConfig(telephonyCallConfig *types.TelephonyCallConfigInput) {
 	b.TelephonyCallConfig = telephonyCallConfig
+}
+
+func (b *BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost) SetAsync(async *bool) {
+	b.Async = async
 }
 
 func (b *BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost) GetExtraProperties() map[string]interface{} {

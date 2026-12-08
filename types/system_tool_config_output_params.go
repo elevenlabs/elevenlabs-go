@@ -18,6 +18,7 @@ type SystemToolConfigOutputParams struct {
 	StartProcedure      *StartProcedureToolConfig
 	TransferToAgent     *TransferToAgentToolConfigOutput
 	TransferToNumber    *TransferToNumberToolConfigOutput
+	UpdateState         *UpdateStateToolConfigOutput
 	VoicemailDetection  *VoicemailDetectionToolConfig
 }
 
@@ -121,6 +122,16 @@ func (s *SystemToolConfigOutputParams) GetTransferToNumber() *TransferToNumberTo
 	return s.TransferToNumber
 }
 
+func (s *SystemToolConfigOutputParams) GetUpdateState() *UpdateStateToolConfigOutput {
+	if s == nil {
+		return nil
+	}
+	if s.UpdateState == nil {
+		return nil
+	}
+	return s.UpdateState
+}
+
 func (s *SystemToolConfigOutputParams) GetVoicemailDetection() *VoicemailDetectionToolConfig {
 	if s == nil {
 		return nil
@@ -210,6 +221,12 @@ func (s *SystemToolConfigOutputParams) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		s.TransferToNumber = value
+	case "update_state":
+		value := new(UpdateStateToolConfigOutput)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.UpdateState = value
 	case "voicemail_detection":
 		value := new(VoicemailDetectionToolConfig)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -254,6 +271,9 @@ func (s SystemToolConfigOutputParams) MarshalJSON() ([]byte, error) {
 	if s.TransferToNumber != nil {
 		return internal.MarshalJSONWithDiscriminant(s.TransferToNumber, "system_tool_type", "transfer_to_number")
 	}
+	if s.UpdateState != nil {
+		return internal.MarshalJSONWithDiscriminant(s.UpdateState, "system_tool_type", "update_state")
+	}
 	if s.VoicemailDetection != nil {
 		return internal.MarshalJSONWithDiscriminant(s.VoicemailDetection, "system_tool_type", "voicemail_detection")
 	}
@@ -271,6 +291,7 @@ type SystemToolConfigOutputParamsVisitor interface {
 	VisitStartProcedure(*StartProcedureToolConfig) error
 	VisitTransferToAgent(*TransferToAgentToolConfigOutput) error
 	VisitTransferToNumber(*TransferToNumberToolConfigOutput) error
+	VisitUpdateState(*UpdateStateToolConfigOutput) error
 	VisitVoicemailDetection(*VoicemailDetectionToolConfig) error
 }
 
@@ -304,6 +325,9 @@ func (s *SystemToolConfigOutputParams) Accept(visitor SystemToolConfigOutputPara
 	}
 	if s.TransferToNumber != nil {
 		return visitor.VisitTransferToNumber(s.TransferToNumber)
+	}
+	if s.UpdateState != nil {
+		return visitor.VisitUpdateState(s.UpdateState)
 	}
 	if s.VoicemailDetection != nil {
 		return visitor.VisitVoicemailDetection(s.VoicemailDetection)
@@ -345,6 +369,9 @@ func (s *SystemToolConfigOutputParams) validate() error {
 	}
 	if s.TransferToNumber != nil {
 		fields = append(fields, "transfer_to_number")
+	}
+	if s.UpdateState != nil {
+		fields = append(fields, "update_state")
 	}
 	if s.VoicemailDetection != nil {
 		fields = append(fields, "voicemail_detection")

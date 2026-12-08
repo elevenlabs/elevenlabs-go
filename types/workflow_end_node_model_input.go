@@ -3,15 +3,25 @@ package types
 import (
 	"encoding/json"
 	"github.com/elevenlabs/elevenlabs-go/internal"
+	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
 )
 
 type WorkflowEndNodeModelInput struct {
+	// Human-readable label for the node used throughout the UI.
+	Label    *string        `json:"label,omitempty" xml:"label,omitempty"`
 	Position *PositionInput `json:"position,omitempty" xml:"position,omitempty"`
 	// The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder []string `json:"edge_order,omitempty" xml:"edge_order,omitempty"`
 	// Whether reaching an End node completes successfully or fails.
 	Outcome         *WorkflowEndNodeOutcome `json:"outcome,omitempty" xml:"outcome,omitempty"`
 	extraProperties map[string]interface{}
+}
+
+func (w *WorkflowEndNodeModelInput) GetLabel() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.Label
 }
 
 func (w *WorkflowEndNodeModelInput) GetPosition() (value *PositionInput) {
@@ -33,6 +43,10 @@ func (w *WorkflowEndNodeModelInput) GetOutcome() (value *WorkflowEndNodeOutcome)
 		return
 	}
 	return w.Outcome
+}
+
+func (w *WorkflowEndNodeModelInput) SetLabel(label *string) {
+	w.Label = label
 }
 
 func (w *WorkflowEndNodeModelInput) SetPosition(position *PositionInput) {
@@ -63,12 +77,9 @@ func (w WorkflowEndNodeModelInput) String() string {
 }
 
 func (w *WorkflowEndNodeModelInput) UnmarshalJSON(data []byte) error {
-	type unmarshaler WorkflowEndNodeModelInput
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, w); err != nil {
 		return err
 	}
-	*w = WorkflowEndNodeModelInput(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *w, "type")
 	if err != nil {
 		return err

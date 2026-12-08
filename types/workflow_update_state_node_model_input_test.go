@@ -8,6 +8,7 @@ func TestWorkflowUpdateStateNodeModelInputRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
   "type": "update_state",
+  "label": "value",
   "position": {
     "x": 9.99,
     "y": 9.99
@@ -15,7 +16,6 @@ func TestWorkflowUpdateStateNodeModelInputRoundTrip(t *testing.T) {
   "edge_order": [
     "value"
   ],
-  "label": "value",
   "updates": [
     {
       "type": "dynamic_variable",

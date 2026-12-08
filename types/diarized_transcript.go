@@ -10,6 +10,8 @@ import (
 // its committed_transcript (which never waits for them), in commit order.
 type DiarizedTranscript struct {
 	MessageType *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex *int `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
 	// The segment_index of the committed_transcript the words are of.
 	SegmentIndex int `json:"segment_index" xml:"segment_index" required:"true"`
 	// The committed transcript text the words are of.
@@ -24,6 +26,13 @@ func (d *DiarizedTranscript) GetMessageType() (value *string) {
 		return
 	}
 	return d.MessageType
+}
+
+func (d *DiarizedTranscript) GetChannelIndex() (value *int) {
+	if d == nil {
+		return
+	}
+	return d.ChannelIndex
 }
 
 func (d *DiarizedTranscript) GetSegmentIndex() (value int) {
@@ -49,6 +58,10 @@ func (d *DiarizedTranscript) GetWords() (value []*DiarizedTranscriptWordsItem) {
 
 func (d *DiarizedTranscript) SetMessageType(messageType *string) {
 	d.MessageType = messageType
+}
+
+func (d *DiarizedTranscript) SetChannelIndex(channelIndex *int) {
+	d.ChannelIndex = channelIndex
 }
 
 func (d *DiarizedTranscript) SetSegmentIndex(segmentIndex int) {
@@ -79,15 +92,9 @@ func (d DiarizedTranscript) String() string {
 }
 
 func (d *DiarizedTranscript) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, d); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, d); err != nil {
 		return err
 	}
-	type alias DiarizedTranscript
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*d = DiarizedTranscript(tmp)
 	extraProperties, err := internal.ExtractExtraProperties(data, *d)
 	if err != nil {
 		return err

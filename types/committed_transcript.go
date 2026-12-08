@@ -8,7 +8,9 @@ import (
 
 type CommittedTranscript struct {
 	MessageType *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
-	Text        string  `json:"text" xml:"text" required:"true"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex *int   `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
+	Text         string `json:"text" xml:"text" required:"true"`
 	// Zero-based commit index when diarize is enabled. Matches the segment_index in the corresponding diarized_transcript.
 	SegmentIndex    *int `json:"segment_index,omitempty" xml:"segment_index,omitempty"`
 	extraProperties map[string]interface{}
@@ -19,6 +21,13 @@ func (c *CommittedTranscript) GetMessageType() (value *string) {
 		return
 	}
 	return c.MessageType
+}
+
+func (c *CommittedTranscript) GetChannelIndex() (value *int) {
+	if c == nil {
+		return
+	}
+	return c.ChannelIndex
 }
 
 func (c *CommittedTranscript) GetText() (value string) {
@@ -37,6 +46,10 @@ func (c *CommittedTranscript) GetSegmentIndex() (value *int) {
 
 func (c *CommittedTranscript) SetMessageType(messageType *string) {
 	c.MessageType = messageType
+}
+
+func (c *CommittedTranscript) SetChannelIndex(channelIndex *int) {
+	c.ChannelIndex = channelIndex
 }
 
 func (c *CommittedTranscript) SetText(text string) {

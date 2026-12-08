@@ -59,6 +59,7 @@ func TestCreateWire(t *testing.T) {
     "nodes": {
       "key": {
         "type": "start",
+        "label": "value",
         "position": {
           "x": 9.99,
           "y": 9.99
@@ -163,6 +164,7 @@ func TestCreateWireError422(t *testing.T) {
     "nodes": {
       "key": {
         "type": "start",
+        "label": "value",
         "position": {
           "x": 9.99,
           "y": 9.99

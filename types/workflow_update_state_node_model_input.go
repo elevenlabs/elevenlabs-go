@@ -7,14 +7,21 @@ import (
 )
 
 type WorkflowUpdateStateNodeModelInput struct {
+	// Human-readable label for the node used throughout the UI.
+	Label    *string        `json:"label" xml:"label" required:"true"`
 	Position *PositionInput `json:"position,omitempty" xml:"position,omitempty"`
 	// The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder []string `json:"edge_order,omitempty" xml:"edge_order,omitempty"`
-	// Human-readable label for the node used throughout the UI.
-	Label string `json:"label" xml:"label" required:"true"`
 	// State updates applied when the workflow reaches this node. A node accepts at most 50 updates.
 	Updates         []*WorkflowStateUpdateInput `json:"updates" xml:"updates" required:"true" maxItems:"50"`
 	extraProperties map[string]interface{}
+}
+
+func (w *WorkflowUpdateStateNodeModelInput) GetLabel() (value *string) {
+	if w == nil {
+		return
+	}
+	return w.Label
 }
 
 func (w *WorkflowUpdateStateNodeModelInput) GetPosition() (value *PositionInput) {
@@ -31,18 +38,15 @@ func (w *WorkflowUpdateStateNodeModelInput) GetEdgeOrder() (value []string) {
 	return w.EdgeOrder
 }
 
-func (w *WorkflowUpdateStateNodeModelInput) GetLabel() (value string) {
-	if w == nil {
-		return
-	}
-	return w.Label
-}
-
 func (w *WorkflowUpdateStateNodeModelInput) GetUpdates() (value []*WorkflowStateUpdateInput) {
 	if w == nil {
 		return
 	}
 	return w.Updates
+}
+
+func (w *WorkflowUpdateStateNodeModelInput) SetLabel(label *string) {
+	w.Label = label
 }
 
 func (w *WorkflowUpdateStateNodeModelInput) SetPosition(position *PositionInput) {
@@ -51,10 +55,6 @@ func (w *WorkflowUpdateStateNodeModelInput) SetPosition(position *PositionInput)
 
 func (w *WorkflowUpdateStateNodeModelInput) SetEdgeOrder(edgeOrder []string) {
 	w.EdgeOrder = edgeOrder
-}
-
-func (w *WorkflowUpdateStateNodeModelInput) SetLabel(label string) {
-	w.Label = label
 }
 
 func (w *WorkflowUpdateStateNodeModelInput) SetUpdates(updates []*WorkflowStateUpdateInput) {
@@ -77,15 +77,9 @@ func (w WorkflowUpdateStateNodeModelInput) String() string {
 }
 
 func (w *WorkflowUpdateStateNodeModelInput) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, w); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, w); err != nil {
 		return err
 	}
-	type alias WorkflowUpdateStateNodeModelInput
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*w = WorkflowUpdateStateNodeModelInput(tmp)
 	extraProperties, err := internal.ExtractExtraProperties(data, *w, "type")
 	if err != nil {
 		return err

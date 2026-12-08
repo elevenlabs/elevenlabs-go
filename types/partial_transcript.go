@@ -8,7 +8,9 @@ import (
 
 type PartialTranscript struct {
 	MessageType *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
-	Text        string  `json:"text" xml:"text" required:"true"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex *int   `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
+	Text         string `json:"text" xml:"text" required:"true"`
 	// Probability that the speaker has finished their turn. Only sent for models that predict turns.
 	TurnProbability *float64 `json:"turn_probability,omitempty" xml:"turn_probability,omitempty"`
 	// The language of the speech so far in the current turn. Only present when include_language_detection is true, and then always present: null until the text is long enough to tell and the same language has been seen on consecutive partials. The committed transcript's language_code is authoritative.
@@ -23,6 +25,13 @@ func (p *PartialTranscript) GetMessageType() (value *string) {
 		return
 	}
 	return p.MessageType
+}
+
+func (p *PartialTranscript) GetChannelIndex() (value *int) {
+	if p == nil {
+		return
+	}
+	return p.ChannelIndex
 }
 
 func (p *PartialTranscript) GetText() (value string) {
@@ -55,6 +64,10 @@ func (p *PartialTranscript) GetWords() (value []*PartialTranscriptWordsItem) {
 
 func (p *PartialTranscript) SetMessageType(messageType *string) {
 	p.MessageType = messageType
+}
+
+func (p *PartialTranscript) SetChannelIndex(channelIndex *int) {
+	p.ChannelIndex = channelIndex
 }
 
 func (p *PartialTranscript) SetText(text string) {

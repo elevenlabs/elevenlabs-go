@@ -24,7 +24,8 @@ func TestCreateWire(t *testing.T) {
   "description": "value",
   "priority": "strict",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`)
 
 	client := NewClient(core.NewRequestOptions(
@@ -55,14 +56,16 @@ func TestCreateWire(t *testing.T) {
   "description": "value",
   "priority": "strict",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
   "title": "value",
   "description": "value",
   "priority": "strict",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`)
 	}
 
@@ -137,7 +140,8 @@ func TestUpdateWire(t *testing.T) {
   "description": "value",
   "priority": "strict",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`)
 
 	client := NewClient(core.NewRequestOptions(
@@ -169,14 +173,16 @@ func TestUpdateWire(t *testing.T) {
   "description": "value",
   "priority": "strict",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
   "title": "value",
   "description": "value",
   "priority": "strict",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`)
 	}
 

@@ -7,10 +7,12 @@ import (
 )
 
 type OpenAiFunctionTool struct {
-	Name            string         `json:"name" xml:"name" required:"true"`
-	Description     *string        `json:"description,omitempty" xml:"description,omitempty"`
-	Parameters      map[string]any `json:"parameters,omitempty"`
-	extraProperties map[string]interface{}
+	Name        string         `json:"name" xml:"name" required:"true"`
+	Description *string        `json:"description,omitempty" xml:"description,omitempty"`
+	Parameters  map[string]any `json:"parameters,omitempty"`
+	// ElevenLabs extension: seconds to wait for this function's output before the call times out. Between 1 and 120, or -1 to wait indefinitely. Defaults to 20.
+	ResponseTimeoutSecs *int `json:"response_timeout_secs,omitempty" xml:"response_timeout_secs,omitempty"`
+	extraProperties     map[string]interface{}
 }
 
 func (o *OpenAiFunctionTool) GetName() (value string) {
@@ -34,6 +36,13 @@ func (o *OpenAiFunctionTool) GetParameters() (value map[string]any) {
 	return o.Parameters
 }
 
+func (o *OpenAiFunctionTool) GetResponseTimeoutSecs() (value *int) {
+	if o == nil {
+		return
+	}
+	return o.ResponseTimeoutSecs
+}
+
 func (o *OpenAiFunctionTool) SetName(name string) {
 	o.Name = name
 }
@@ -44,6 +53,10 @@ func (o *OpenAiFunctionTool) SetDescription(description *string) {
 
 func (o *OpenAiFunctionTool) SetParameters(parameters map[string]any) {
 	o.Parameters = parameters
+}
+
+func (o *OpenAiFunctionTool) SetResponseTimeoutSecs(responseTimeoutSecs *int) {
+	o.ResponseTimeoutSecs = responseTimeoutSecs
 }
 
 func (o *OpenAiFunctionTool) GetExtraProperties() map[string]interface{} {
@@ -62,15 +75,9 @@ func (o OpenAiFunctionTool) String() string {
 }
 
 func (o *OpenAiFunctionTool) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, o); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, o); err != nil {
 		return err
 	}
-	type alias OpenAiFunctionTool
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*o = OpenAiFunctionTool(tmp)
 	extraProperties, err := internal.ExtractExtraProperties(data, *o, "type")
 	if err != nil {
 		return err

@@ -8,8 +8,10 @@ import (
 )
 
 type ScribeUnacceptedTermsError struct {
-	messageType     string
-	Error           string `json:"error" xml:"error" required:"true"`
+	messageType string
+	Error       string `json:"error" xml:"error" required:"true"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex    *int `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -20,8 +22,19 @@ func (s *ScribeUnacceptedTermsError) GetError() (value string) {
 	return s.Error
 }
 
+func (s *ScribeUnacceptedTermsError) GetChannelIndex() (value *int) {
+	if s == nil {
+		return
+	}
+	return s.ChannelIndex
+}
+
 func (s *ScribeUnacceptedTermsError) SetError(error string) {
 	s.Error = error
+}
+
+func (s *ScribeUnacceptedTermsError) SetChannelIndex(channelIndex *int) {
+	s.ChannelIndex = channelIndex
 }
 
 func (s *ScribeUnacceptedTermsError) MessageType() string {
@@ -44,15 +57,9 @@ func (s ScribeUnacceptedTermsError) String() string {
 }
 
 func (s *ScribeUnacceptedTermsError) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, s); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, s); err != nil {
 		return err
 	}
-	type alias ScribeUnacceptedTermsError
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*s = ScribeUnacceptedTermsError(tmp)
 	var literals struct {
 		MessageType *string `json:"message_type"`
 	}

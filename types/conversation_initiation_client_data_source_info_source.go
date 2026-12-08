@@ -15,6 +15,12 @@ const (
 	ConversationInitiationClientDataSourceInfoSourceReactSdk              ConversationInitiationClientDataSourceInfoSource = "react_sdk"
 	ConversationInitiationClientDataSourceInfoSourceJsSdk                 ConversationInitiationClientDataSourceInfoSource = "js_sdk"
 	ConversationInitiationClientDataSourceInfoSourcePythonSdk             ConversationInitiationClientDataSourceInfoSource = "python_sdk"
+	ConversationInitiationClientDataSourceInfoSourceDotnetSdk             ConversationInitiationClientDataSourceInfoSource = "dotnet_sdk"
+	ConversationInitiationClientDataSourceInfoSourceGoSdk                 ConversationInitiationClientDataSourceInfoSource = "go_sdk"
+	ConversationInitiationClientDataSourceInfoSourceJavaSdk               ConversationInitiationClientDataSourceInfoSource = "java_sdk"
+	ConversationInitiationClientDataSourceInfoSourcePhpSdk                ConversationInitiationClientDataSourceInfoSource = "php_sdk"
+	ConversationInitiationClientDataSourceInfoSourceRubySdk               ConversationInitiationClientDataSourceInfoSource = "ruby_sdk"
+	ConversationInitiationClientDataSourceInfoSourceRustSdk               ConversationInitiationClientDataSourceInfoSource = "rust_sdk"
 	ConversationInitiationClientDataSourceInfoSourceWidget                ConversationInitiationClientDataSourceInfoSource = "widget"
 	ConversationInitiationClientDataSourceInfoSourceSipTrunk              ConversationInitiationClientDataSourceInfoSource = "sip_trunk"
 	ConversationInitiationClientDataSourceInfoSourceTwilio                ConversationInitiationClientDataSourceInfoSource = "twilio"
@@ -57,6 +63,18 @@ func NewConversationInitiationClientDataSourceInfoSourceFromString(s string) (Co
 		return ConversationInitiationClientDataSourceInfoSourceJsSdk, nil
 	case "python_sdk":
 		return ConversationInitiationClientDataSourceInfoSourcePythonSdk, nil
+	case "dotnet_sdk":
+		return ConversationInitiationClientDataSourceInfoSourceDotnetSdk, nil
+	case "go_sdk":
+		return ConversationInitiationClientDataSourceInfoSourceGoSdk, nil
+	case "java_sdk":
+		return ConversationInitiationClientDataSourceInfoSourceJavaSdk, nil
+	case "php_sdk":
+		return ConversationInitiationClientDataSourceInfoSourcePhpSdk, nil
+	case "ruby_sdk":
+		return ConversationInitiationClientDataSourceInfoSourceRubySdk, nil
+	case "rust_sdk":
+		return ConversationInitiationClientDataSourceInfoSourceRustSdk, nil
 	case "widget":
 		return ConversationInitiationClientDataSourceInfoSourceWidget, nil
 	case "sip_trunk":

@@ -15,7 +15,9 @@ type AgentRule struct {
 	// ID of the rule.
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
 	// Unix timestamp (seconds since epoch)
-	CreatedAtUnix   *int `json:"created_at_unix,omitempty" xml:"created_at_unix,omitempty"`
+	CreatedAtUnix *int `json:"created_at_unix,omitempty" xml:"created_at_unix,omitempty"`
+	// When the rule was last edited, as a Unix timestamp in seconds; unset until its first edit.
+	UpdatedAtUnix   *int `json:"updated_at_unix,omitempty" xml:"updated_at_unix,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -54,6 +56,13 @@ func (a *AgentRule) GetCreatedAtUnix() (value *int) {
 	return a.CreatedAtUnix
 }
 
+func (a *AgentRule) GetUpdatedAtUnix() (value *int) {
+	if a == nil {
+		return
+	}
+	return a.UpdatedAtUnix
+}
+
 func (a *AgentRule) SetTitle(title StrippedStr) {
 	a.Title = title
 }
@@ -74,6 +83,10 @@ func (a *AgentRule) SetCreatedAtUnix(createdAtUnix *int) {
 	a.CreatedAtUnix = createdAtUnix
 }
 
+func (a *AgentRule) SetUpdatedAtUnix(updatedAtUnix *int) {
+	a.UpdatedAtUnix = updatedAtUnix
+}
+
 func (a *AgentRule) GetExtraProperties() map[string]interface{} {
 	if a == nil {
 		return nil
@@ -90,15 +103,9 @@ func (a AgentRule) String() string {
 }
 
 func (a *AgentRule) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, a); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, a); err != nil {
 		return err
 	}
-	type alias AgentRule
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*a = AgentRule(tmp)
 	extraProperties, err := internal.ExtractExtraProperties(data, *a)
 	if err != nil {
 		return err

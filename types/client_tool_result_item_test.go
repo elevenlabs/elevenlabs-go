@@ -11,7 +11,18 @@ func TestClientToolResultItemRoundTrip(t *testing.T) {
   "tool_call_id": "value",
   "result": "value",
   "is_error": true,
-  "error_type": "user_rejected"
+  "error_type": "user_rejected",
+  "files": [
+    {
+      "type": "file",
+      "source": {
+        "type": "base64",
+        "filename": "value",
+        "media_type": "image/png",
+        "data": "value"
+      }
+    }
+  ]
 }`
 	assertRoundTrip(t, wire, new(ClientToolResultItem))
 }

@@ -111,7 +111,45 @@ func (r *RawClient) Update(ctx context.Context, request *workspace.UpdateMemberR
 	}, nil
 }
 
-// Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+// Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+func (r *RawClient) GetUsageLimit(ctx context.Context, userId string, opts ...option.RequestOption) (*core.Response[*types.GetMemberUsageLimitResponseModel], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.elevenlabs.io",
+	)
+	endpointURL := internal.EncodeURL(baseURL+"/v1/workspace/members/%v/usage-limit", userId)
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	var response types.GetMemberUsageLimitResponseModel
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodGet,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*types.GetMemberUsageLimitResponseModel]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       &response,
+	}, nil
+}
+
+// Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 func (r *RawClient) UpdateUsageLimit(ctx context.Context, userId string, request *workspace.UpdateMemberUsageLimitRequestModel, opts ...option.RequestOption) (*core.Response[*types.UpdateMemberUsageLimitResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(

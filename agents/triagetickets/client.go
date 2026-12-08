@@ -32,8 +32,8 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
-func (c *Client) List(ctx context.Context, agentId string, request *agents.ListTriageTicketsRequest, opts ...option.RequestOption) (*types.GetAgentConversationTicketsPageResponseModel, error) {
+// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
+func (c *Client) List(ctx context.Context, agentId string, request *agents.ListTriageTicketsRequest, opts ...option.RequestOption) (*types.GetAgentIssuesPageResponseModel, error) {
 	response, err := c.WithRawResponse.List(ctx, agentId, request, opts...)
 	if err != nil {
 		return nil, err
@@ -42,7 +42,7 @@ func (c *Client) List(ctx context.Context, agentId string, request *agents.ListT
 }
 
 // Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
-func (c *Client) CreateManual(ctx context.Context, agentId string, request *agents.CreateManualTicketRequestModel, opts ...option.RequestOption) (*types.AgentConversationTicketResponseModel, error) {
+func (c *Client) CreateManual(ctx context.Context, agentId string, request *types.CreateManualIssueRequestModel, opts ...option.RequestOption) (*types.AgentIssueResponseModel, error) {
 	response, err := c.WithRawResponse.CreateManual(ctx, agentId, request, opts...)
 	if err != nil {
 		return nil, err
@@ -51,7 +51,7 @@ func (c *Client) CreateManual(ctx context.Context, agentId string, request *agen
 }
 
 // List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
-func (c *Client) ListForWorkspace(ctx context.Context, request *agents.ListForWorkspaceTriageTicketsRequest, opts ...option.RequestOption) (*types.GetAgentConversationTicketsPageResponseModel, error) {
+func (c *Client) ListForWorkspace(ctx context.Context, request *agents.ListForWorkspaceTriageTicketsRequest, opts ...option.RequestOption) (*types.GetAgentIssuesPageResponseModel, error) {
 	response, err := c.WithRawResponse.ListForWorkspace(ctx, request, opts...)
 	if err != nil {
 		return nil, err
@@ -60,7 +60,7 @@ func (c *Client) ListForWorkspace(ctx context.Context, request *agents.ListForWo
 }
 
 // Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
-func (c *Client) Create(ctx context.Context, request *agents.CreateAgentConversationTicketRequestModel, opts ...option.RequestOption) (*types.AgentConversationTicketResponseModel, error) {
+func (c *Client) Create(ctx context.Context, request *types.CreateAgentIssueRequestModel, opts ...option.RequestOption) (*types.AgentIssueResponseModel, error) {
 	response, err := c.WithRawResponse.Create(ctx, request, opts...)
 	if err != nil {
 		return nil, err
@@ -78,7 +78,7 @@ func (c *Client) ListAssignableUsers(ctx context.Context, agentId string, opts .
 }
 
 // Get an agent issue by ID.
-func (c *Client) Get(ctx context.Context, agentqaTicketId string, opts ...option.RequestOption) (*types.AgentConversationTicketResponseModel, error) {
+func (c *Client) Get(ctx context.Context, agentqaTicketId string, opts ...option.RequestOption) (*types.AgentIssueResponseModel, error) {
 	response, err := c.WithRawResponse.Get(ctx, agentqaTicketId, opts...)
 	if err != nil {
 		return nil, err
@@ -87,7 +87,7 @@ func (c *Client) Get(ctx context.Context, agentqaTicketId string, opts ...option
 }
 
 // Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
-func (c *Client) Update(ctx context.Context, agentqaTicketId string, request *agents.PatchAgentConversationTicketRequestModel, opts ...option.RequestOption) (*types.AgentConversationTicketResponseModel, error) {
+func (c *Client) Update(ctx context.Context, agentqaTicketId string, request *types.PatchAgentIssueRequestModel, opts ...option.RequestOption) (*types.AgentIssueResponseModel, error) {
 	response, err := c.WithRawResponse.Update(ctx, agentqaTicketId, request, opts...)
 	if err != nil {
 		return nil, err
@@ -102,7 +102,7 @@ func (c *Client) Delete(ctx context.Context, agentqaTicketId string, opts ...opt
 }
 
 // Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
-func (c *Client) AddComment(ctx context.Context, agentqaTicketId string, request *agents.AddTicketCommentRequestModel, opts ...option.RequestOption) (*types.AgentConversationTicketResponseModel, error) {
+func (c *Client) AddComment(ctx context.Context, agentqaTicketId string, request *types.AddIssueCommentRequestModel, opts ...option.RequestOption) (*types.AgentIssueResponseModel, error) {
 	response, err := c.WithRawResponse.AddComment(ctx, agentqaTicketId, request, opts...)
 	if err != nil {
 		return nil, err
@@ -111,7 +111,7 @@ func (c *Client) AddComment(ctx context.Context, agentqaTicketId string, request
 }
 
 // Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
-func (c *Client) Merge(ctx context.Context, agentqaTicketId string, request *agents.MergeAgentConversationTicketsRequestModel, opts ...option.RequestOption) (*types.AgentConversationTicketResponseModel, error) {
+func (c *Client) Merge(ctx context.Context, agentqaTicketId string, request *types.MergeAgentIssuesRequestModel, opts ...option.RequestOption) (*types.AgentIssueResponseModel, error) {
 	response, err := c.WithRawResponse.Merge(ctx, agentqaTicketId, request, opts...)
 	if err != nil {
 		return nil, err
@@ -120,7 +120,7 @@ func (c *Client) Merge(ctx context.Context, agentqaTicketId string, request *age
 }
 
 // Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
-func (c *Client) AddTurnComment(ctx context.Context, agentqaTicketId string, request *agents.AddTurnCommentRequestModel, opts ...option.RequestOption) (*types.AgentConversationTicketResponseModel, error) {
+func (c *Client) AddTurnComment(ctx context.Context, agentqaTicketId string, request *types.AddTurnCommentRequestModel, opts ...option.RequestOption) (*types.AgentIssueResponseModel, error) {
 	response, err := c.WithRawResponse.AddTurnComment(ctx, agentqaTicketId, request, opts...)
 	if err != nil {
 		return nil, err

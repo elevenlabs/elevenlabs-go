@@ -8,6 +8,7 @@ func TestWorkflowOverrideAgentNodeModelInputRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
   "type": "override_agent",
+  "label": "value",
   "position": {
     "x": 9.99,
     "y": 9.99
@@ -254,6 +255,31 @@ func TestWorkflowOverrideAgentNodeModelInputRoundTrip(t *testing.T) {
         "tool_ids_strict": true,
         "built_in_tools": {
           "transfer_to_agent": {
+            "type": "system",
+            "name": "value",
+            "description": "value",
+            "response_timeout_secs": 123,
+            "disable_interruptions": true,
+            "interruption_mode": "allow",
+            "force_pre_tool_speech": true,
+            "pre_tool_speech": "auto",
+            "assignments": [
+              {
+                "source": "response",
+                "dynamic_variable": "value",
+                "value_path": "value",
+                "sanitize": true,
+                "preserve_native_type": true
+              }
+            ],
+            "tool_call_sound": "typing",
+            "tool_call_sound_behavior": "auto",
+            "tool_error_handling_mode": "auto",
+            "params": {
+              "system_tool_type": "end_call"
+            }
+          },
+          "update_state": {
             "type": "system",
             "name": "value",
             "description": "value",
@@ -713,7 +739,6 @@ func TestWorkflowOverrideAgentNodeModelInputRoundTrip(t *testing.T) {
   "additional_tool_ids": [
     "value"
   ],
-  "label": "value",
   "entry_behavior": "generate_immediately",
   "allow_interruptions_on_entry": true
 }`

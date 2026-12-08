@@ -8,6 +8,7 @@ func TestPartialTranscriptRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
   "message_type": "partial_transcript",
+  "channel_index": 123,
   "text": "value",
   "turn_probability": 9.99,
   "language_code": "value",

@@ -414,11 +414,11 @@ func TestFromAgentLoadsAGetAgentResponse(t *testing.T) {
 	response := `{
 		"prevent_subagent_loops": false,
 		"nodes": {
-			"start_node": {"type": "start", "position": {"x": 0, "y": 0}, "edge_order": ["start_node__greet"]},
+			"start_node": {"type": "start", "position": {"x": 0, "y": 0}, "edge_order": ["start_node__greet"], "label": null},
 			"greet": {"type": "override_agent", "position": {"x": 300, "y": 0}, "edge_order": ["greet__end"],
 				"conversation_config": null, "additional_prompt": "Hi", "additional_knowledge_base": [],
 				"additional_tool_ids": [], "label": "greet", "entry_behavior": "auto", "allow_interruptions_on_entry": false},
-			"end": {"type": "end", "position": {"x": 600, "y": 0}, "edge_order": [], "outcome": "success"}
+			"end": {"type": "end", "position": {"x": 600, "y": 0}, "edge_order": [], "outcome": "success", "label": null}
 		},
 		"edges": {
 			"start_node__greet": {"source": "start_node", "target": "greet", "forward_condition": {"type": "unconditional", "label": null}, "backward_condition": null, "reroutes": []},

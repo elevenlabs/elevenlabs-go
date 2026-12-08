@@ -8,9 +8,9 @@ import (
 
 // Signed, time-limited download URLs for a language target's outputs.
 type DubbingLanguageOutputs struct {
-	// Signed URL for the dubbed lossless audio track, in FLAC. The link expires one hour after it is issued; re-read the language target for a fresh one.
+	// Signed URL for the dubbed lossless audio track, in FLAC. The link is valid for at least one hour after it is issued; re-read the language target for a fresh one.
 	LosslessAudio *string `json:"lossless_audio,omitempty" xml:"lossless_audio,omitempty"`
-	// Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link expires one hour after it is issued.
+	// Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link is valid for at least one hour after it is issued.
 	Subtitles       *string `json:"subtitles,omitempty" xml:"subtitles,omitempty"`
 	extraProperties map[string]interface{}
 }

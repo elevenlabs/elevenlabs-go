@@ -14,6 +14,7 @@ func TestBodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPostRoundTri
   "requested_reviewer_user_ids": [
     "value"
   ],
+  "issue_id": "value",
   "triage_ticket_id": "value"
 }`
 	assertRoundTrip(t, wire, new(BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost))

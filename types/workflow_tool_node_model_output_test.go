@@ -8,6 +8,7 @@ func TestWorkflowToolNodeModelOutputRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
   "type": "tool",
+  "label": "value",
   "position": {
     "x": 9.99,
     "y": 9.99

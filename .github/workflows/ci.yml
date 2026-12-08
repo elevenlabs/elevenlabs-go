@@ -3,12 +3,25 @@ on:
   pull_request:
   push:
     branches: ['main']
+    tags: ['v*']
 
 permissions:
   contents: read
 
 jobs:
+  compile:
+    # Tag pushes only run `tag-check`: the commit being tagged was already built and tested.
+    if: github.ref_type != 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22.x'
+      - name: Build
+        run: go build ./...
   test:
+    if: github.ref_type != 'tag'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +55,7 @@ jobs:
           # the runner's own report of what ran and passed, not a count of files or symbols.
           # Each condition is its own grep so the count does not depend on the order of the event's keys.
           ran=$(grep -F '"Action":"pass"' test-events.json | grep -F '"Test":"' | grep -vc '"Test":"[^"]*/' || true)
-          expected=4163
+          expected=4314
           # `-lt`, not `-ne`: the count guards against the EMITTER producing fewer tests than it
           # generated for. This workflow ships in the customer's repository, so tests they add
           # themselves push the total ABOVE the expected figure, and an exact match would fail a
@@ -52,3 +65,17 @@ jobs:
             exit 1
           fi
           echo "go test passed $ran of at least $expected expected test(s)."
+  tag-check:
+    # Releasing is a manual tag push, and for this SDK the tag itself is the release, so CI
+    # cannot block it. This job only makes a wrongly named tag fail visibly.
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the tag matches the SDK version
+        env:
+          EXPECTED_TAG: 'v1.2.0'
+        run: |
+          if [ "$GITHUB_REF_NAME" != "$EXPECTED_TAG" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match the SDK version, expected $EXPECTED_TAG."
+            exit 1
+          fi

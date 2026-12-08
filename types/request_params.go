@@ -251,6 +251,15 @@ func (p *StreamTextToSpeechWithTimestampsRequest) SetOutputFormat(outputFormat *
 	p.OutputFormat = outputFormat
 }
 
+// GetUserRequest holds the optional parameters for the API request.
+type GetUserRequest struct {
+	IncludePicture *bool `json:"-" url:"include_picture,omitempty"`
+}
+
+func (p *GetUserRequest) SetIncludePicture(includePicture *bool) {
+	p.IncludePicture = includePicture
+}
+
 // GetVoicesRequest holds the optional parameters for the API request.
 type GetVoicesRequest struct {
 	WithSettings *bool `json:"-" url:"with_settings,omitempty"`

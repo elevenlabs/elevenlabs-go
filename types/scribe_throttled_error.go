@@ -8,8 +8,10 @@ import (
 )
 
 type ScribeThrottledError struct {
-	messageType     string
-	Error           string `json:"error" xml:"error" required:"true"`
+	messageType string
+	Error       string `json:"error" xml:"error" required:"true"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex    *int `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -20,8 +22,19 @@ func (s *ScribeThrottledError) GetError() (value string) {
 	return s.Error
 }
 
+func (s *ScribeThrottledError) GetChannelIndex() (value *int) {
+	if s == nil {
+		return
+	}
+	return s.ChannelIndex
+}
+
 func (s *ScribeThrottledError) SetError(error string) {
 	s.Error = error
+}
+
+func (s *ScribeThrottledError) SetChannelIndex(channelIndex *int) {
+	s.ChannelIndex = channelIndex
 }
 
 func (s *ScribeThrottledError) MessageType() string {
@@ -44,15 +57,9 @@ func (s ScribeThrottledError) String() string {
 }
 
 func (s *ScribeThrottledError) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, s); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, s); err != nil {
 		return err
 	}
-	type alias ScribeThrottledError
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*s = ScribeThrottledError(tmp)
 	var literals struct {
 		MessageType *string `json:"message_type"`
 	}

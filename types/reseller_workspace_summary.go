@@ -17,6 +17,8 @@ type ResellerWorkspaceSummary struct {
 	Subscription *ResellerWorkspaceSubscription `json:"subscription,omitempty" xml:"subscription,omitempty"`
 	// The workspace pays for its own subscription, so its tier can't be assigned or changed here.
 	ChargeCustomer *bool `json:"charge_customer,omitempty" xml:"charge_customer,omitempty"`
+	// Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.
+	CanDelete *bool `json:"can_delete,omitempty" xml:"can_delete,omitempty"`
 	// A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.
 	HasPaymentIssue *bool `json:"has_payment_issue,omitempty" xml:"has_payment_issue,omitempty"`
 	// The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.
@@ -84,6 +86,13 @@ func (r *ResellerWorkspaceSummary) GetChargeCustomer() (value *bool) {
 	return r.ChargeCustomer
 }
 
+func (r *ResellerWorkspaceSummary) GetCanDelete() (value *bool) {
+	if r == nil {
+		return
+	}
+	return r.CanDelete
+}
+
 func (r *ResellerWorkspaceSummary) GetHasPaymentIssue() (value *bool) {
 	if r == nil {
 		return
@@ -142,6 +151,10 @@ func (r *ResellerWorkspaceSummary) SetSubscription(subscription *ResellerWorkspa
 
 func (r *ResellerWorkspaceSummary) SetChargeCustomer(chargeCustomer *bool) {
 	r.ChargeCustomer = chargeCustomer
+}
+
+func (r *ResellerWorkspaceSummary) SetCanDelete(canDelete *bool) {
+	r.CanDelete = canDelete
 }
 
 func (r *ResellerWorkspaceSummary) SetHasPaymentIssue(hasPaymentIssue *bool) {

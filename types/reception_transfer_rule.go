@@ -16,7 +16,9 @@ type ReceptionTransferRule struct {
 	// ID of the transfer rule.
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
 	// Unix timestamp (seconds since epoch)
-	CreatedAtUnix   *int `json:"created_at_unix,omitempty" xml:"created_at_unix,omitempty"`
+	CreatedAtUnix *int `json:"created_at_unix,omitempty" xml:"created_at_unix,omitempty"`
+	// When the transfer rule was last edited, as a Unix timestamp in seconds; unset until its first edit.
+	UpdatedAtUnix   *int `json:"updated_at_unix,omitempty" xml:"updated_at_unix,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -62,6 +64,13 @@ func (r *ReceptionTransferRule) GetCreatedAtUnix() (value *int) {
 	return r.CreatedAtUnix
 }
 
+func (r *ReceptionTransferRule) GetUpdatedAtUnix() (value *int) {
+	if r == nil {
+		return
+	}
+	return r.UpdatedAtUnix
+}
+
 func (r *ReceptionTransferRule) SetLabel(label StrippedStr) {
 	r.Label = label
 }
@@ -84,6 +93,10 @@ func (r *ReceptionTransferRule) SetId(id *string) {
 
 func (r *ReceptionTransferRule) SetCreatedAtUnix(createdAtUnix *int) {
 	r.CreatedAtUnix = createdAtUnix
+}
+
+func (r *ReceptionTransferRule) SetUpdatedAtUnix(updatedAtUnix *int) {
+	r.UpdatedAtUnix = updatedAtUnix
 }
 
 func (r *ReceptionTransferRule) GetExtraProperties() map[string]interface{} {

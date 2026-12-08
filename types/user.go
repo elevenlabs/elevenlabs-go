@@ -24,6 +24,10 @@ type User struct {
 	ShowComplianceTerms *bool `json:"show_compliance_terms,omitempty" xml:"show_compliance_terms,omitempty"`
 	// First name of the user.
 	FirstName *string `json:"first_name,omitempty" xml:"first_name,omitempty"`
+	// Email address of the user.
+	Email string `json:"email" xml:"email" required:"true"`
+	// URL of the photo from the user's sign-in provider, such as Google. Null unless requested with `include_picture`, and when there is none or it can't be read.
+	Picture *string `json:"picture,omitempty" xml:"picture,omitempty"`
 	// Whether the user's API key is hashed.
 	IsApiKeyHashed *bool `json:"is_api_key_hashed,omitempty" xml:"is_api_key_hashed,omitempty"`
 	// The preview of the user's API key.
@@ -102,6 +106,20 @@ func (u *User) GetFirstName() (value *string) {
 	return u.FirstName
 }
 
+func (u *User) GetEmail() (value string) {
+	if u == nil {
+		return
+	}
+	return u.Email
+}
+
+func (u *User) GetPicture() (value *string) {
+	if u == nil {
+		return
+	}
+	return u.Picture
+}
+
 func (u *User) GetIsApiKeyHashed() (value *bool) {
 	if u == nil {
 		return
@@ -178,6 +196,14 @@ func (u *User) SetShowComplianceTerms(showComplianceTerms *bool) {
 
 func (u *User) SetFirstName(firstName *string) {
 	u.FirstName = firstName
+}
+
+func (u *User) SetEmail(email string) {
+	u.Email = email
+}
+
+func (u *User) SetPicture(picture *string) {
+	u.Picture = picture
 }
 
 func (u *User) SetIsApiKeyHashed(isApiKeyHashed *bool) {

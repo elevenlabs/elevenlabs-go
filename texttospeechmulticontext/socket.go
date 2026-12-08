@@ -63,7 +63,21 @@ func (c *Client) Realtime(ctx context.Context, request *TextToSpeechMultiContext
 	connection, err := internal.ConnectWebSocket(ctx, internal.WebSocketConnectionParams{
 		URL: address,
 		Header: func() (http.Header, error) {
-			return c.options.HandshakeHeader(nil, options)
+			header, err := c.options.HandshakeHeader(nil, options)
+			if err != nil {
+				return nil, err
+			}
+			for _, platformHeader := range [][2]string{
+				{"X-Fern-Language", "Go"},
+				{"X-Fern-SDK-Name", "github.com/elevenlabs/elevenlabs-go"},
+				{"X-Fern-SDK-Version", "v1.2.0"},
+				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.2.0"},
+			} {
+				if header.Get(platformHeader[0]) == "" {
+					header.Set(platformHeader[0], platformHeader[1])
+				}
+			}
+			return header, nil
 		},
 		HTTPClient: internal.WebSocketHTTPClient(options, c.options),
 		Reconnect:  internal.WebSocketReconnect(c.options, options),

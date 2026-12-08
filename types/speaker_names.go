@@ -3,13 +3,16 @@ package types
 import (
 	"encoding/json"
 	"github.com/elevenlabs/elevenlabs-go/internal"
+	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
 )
 
 // With infer_speaker_names, the names inferred so far for diarized speakers, keyed
 // by speaker_id. Sent in full each time a speaker is named or a merge changes the
 // names.
 type SpeakerNames struct {
-	MessageType     *string           `json:"message_type,omitempty" xml:"message_type,omitempty"`
+	MessageType *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex    *int              `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
 	SpeakerNames    map[string]string `json:"speaker_names" required:"true"`
 	extraProperties map[string]interface{}
 }
@@ -21,6 +24,13 @@ func (s *SpeakerNames) GetMessageType() (value *string) {
 	return s.MessageType
 }
 
+func (s *SpeakerNames) GetChannelIndex() (value *int) {
+	if s == nil {
+		return
+	}
+	return s.ChannelIndex
+}
+
 func (s *SpeakerNames) GetSpeakerNames() (value map[string]string) {
 	if s == nil {
 		return
@@ -30,6 +40,10 @@ func (s *SpeakerNames) GetSpeakerNames() (value map[string]string) {
 
 func (s *SpeakerNames) SetMessageType(messageType *string) {
 	s.MessageType = messageType
+}
+
+func (s *SpeakerNames) SetChannelIndex(channelIndex *int) {
+	s.ChannelIndex = channelIndex
 }
 
 func (s *SpeakerNames) SetSpeakerNames(speakerNames map[string]string) {
@@ -52,12 +66,9 @@ func (s SpeakerNames) String() string {
 }
 
 func (s *SpeakerNames) UnmarshalJSON(data []byte) error {
-	type unmarshaler SpeakerNames
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, s); err != nil {
 		return err
 	}
-	*s = SpeakerNames(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *s)
 	if err != nil {
 		return err

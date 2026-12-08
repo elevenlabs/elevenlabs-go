@@ -50,7 +50,16 @@ func (c *Client) Update(ctx context.Context, request *workspace.UpdateMemberRequ
 	return response.Body, nil
 }
 
-// Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+// Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+func (c *Client) GetUsageLimit(ctx context.Context, userId string, opts ...option.RequestOption) (*types.GetMemberUsageLimitResponseModel, error) {
+	response, err := c.WithRawResponse.GetUsageLimit(ctx, userId, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 func (c *Client) UpdateUsageLimit(ctx context.Context, userId string, request *workspace.UpdateMemberUsageLimitRequestModel, opts ...option.RequestOption) (*types.UpdateMemberUsageLimitResponseModel, error) {
 	response, err := c.WithRawResponse.UpdateUsageLimit(ctx, userId, request, opts...)
 	if err != nil {

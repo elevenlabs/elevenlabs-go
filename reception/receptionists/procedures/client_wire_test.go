@@ -26,6 +26,7 @@ func TestListWire(t *testing.T) {
     "body": "value",
     "id": "value",
     "created_at_unix": 123,
+    "updated_at_unix": 123,
     "source_key": "value",
     "missing_tools": [
       "value"
@@ -55,6 +56,7 @@ func TestListWire(t *testing.T) {
     "body": "value",
     "id": "value",
     "created_at_unix": 123,
+    "updated_at_unix": 123,
     "source_key": "value",
     "missing_tools": [
       "value"
@@ -68,6 +70,7 @@ func TestListWire(t *testing.T) {
     "body": "value",
     "id": "value",
     "created_at_unix": 123,
+    "updated_at_unix": 123,
     "source_key": "value",
     "missing_tools": [
       "value"
@@ -133,6 +136,7 @@ func TestCreateWire(t *testing.T) {
   "body": "value",
   "id": "value",
   "created_at_unix": 123,
+  "updated_at_unix": 123,
   "source_key": "value"
 }`)
 
@@ -165,6 +169,7 @@ func TestCreateWire(t *testing.T) {
   "body": "value",
   "id": "value",
   "created_at_unix": 123,
+  "updated_at_unix": 123,
   "source_key": "value"
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
@@ -173,6 +178,7 @@ func TestCreateWire(t *testing.T) {
   "body": "value",
   "id": "value",
   "created_at_unix": 123,
+  "updated_at_unix": 123,
   "source_key": "value"
 }`)
 	}
@@ -249,6 +255,7 @@ func TestUpdateWire(t *testing.T) {
   "body": "value",
   "id": "value",
   "created_at_unix": 123,
+  "updated_at_unix": 123,
   "source_key": "value"
 }`)
 
@@ -282,6 +289,7 @@ func TestUpdateWire(t *testing.T) {
   "body": "value",
   "id": "value",
   "created_at_unix": 123,
+  "updated_at_unix": 123,
   "source_key": "value"
 }`)) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
@@ -290,6 +298,7 @@ func TestUpdateWire(t *testing.T) {
   "body": "value",
   "id": "value",
   "created_at_unix": 123,
+  "updated_at_unix": 123,
   "source_key": "value"
 }`)
 	}

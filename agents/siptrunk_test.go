@@ -119,7 +119,8 @@ func TestBodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPostRoun
         }
       ]
     }
-  }
+  },
+  "async": true
 }`
 	assertRoundTrip(t, wire, new(BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost))
 }

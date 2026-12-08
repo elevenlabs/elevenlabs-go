@@ -12,6 +12,7 @@ func TestReceptionProcedureRoundTrip(t *testing.T) {
   "body": "value",
   "id": "value",
   "created_at_unix": 123,
+  "updated_at_unix": 123,
   "source_key": "value"
 }`
 	assertRoundTrip(t, wire, new(ReceptionProcedure))
@@ -25,6 +26,7 @@ func TestReceptionProcedureRoundTrip2(t *testing.T) {
   "body": "value",
   "id": "value",
   "created_at_unix": 123,
+  "updated_at_unix": 123,
   "source_key": "value"
 }`
 	assertRoundTrip(t, wire, new(ReceptionProcedure))

@@ -21,6 +21,7 @@ type TranslationConnectRequest struct {
 	InputFormat            *types.TranslationRealtimeInputFormat
 	OutputFormat           *types.TranslationRealtimeOutputFormat
 	TtsModelId             *types.TranslationRealtimeTtsModelId
+	SttModelId             *types.TranslationRealtimeSttModelId
 	ApplyTextNormalization *types.TranslationRealtimeApplyTextNormalization
 	Eagerness              *types.TranslationRealtimeEagerness
 	ClientSessionId        *string
@@ -44,6 +45,7 @@ func (c *Client) Realtime(ctx context.Context, request *TranslationConnectReques
 	internal.AddWebSocketQuery(query, "input_format", request.InputFormat)
 	internal.AddWebSocketQuery(query, "output_format", request.OutputFormat)
 	internal.AddWebSocketQuery(query, "tts_model_id", request.TtsModelId)
+	internal.AddWebSocketQuery(query, "stt_model_id", request.SttModelId)
 	internal.AddWebSocketQuery(query, "apply_text_normalization", request.ApplyTextNormalization)
 	internal.AddWebSocketQuery(query, "eagerness", request.Eagerness)
 	internal.AddWebSocketQuery(query, "client_session_id", request.ClientSessionId)
@@ -60,7 +62,21 @@ func (c *Client) Realtime(ctx context.Context, request *TranslationConnectReques
 	connection, err := internal.ConnectWebSocket(ctx, internal.WebSocketConnectionParams{
 		URL: address,
 		Header: func() (http.Header, error) {
-			return c.options.HandshakeHeader(nil, options)
+			header, err := c.options.HandshakeHeader(nil, options)
+			if err != nil {
+				return nil, err
+			}
+			for _, platformHeader := range [][2]string{
+				{"X-Fern-Language", "Go"},
+				{"X-Fern-SDK-Name", "github.com/elevenlabs/elevenlabs-go"},
+				{"X-Fern-SDK-Version", "v1.2.0"},
+				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.2.0"},
+			} {
+				if header.Get(platformHeader[0]) == "" {
+					header.Set(platformHeader[0], platformHeader[1])
+				}
+			}
+			return header, nil
 		},
 		HTTPClient: internal.WebSocketHTTPClient(options, c.options),
 		Reconnect:  internal.WebSocketReconnect(c.options, options),

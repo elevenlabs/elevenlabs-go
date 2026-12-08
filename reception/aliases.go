@@ -5,3 +5,4 @@ package reception
 type StrippedStr = string
 type CountryCode = string
 type PhoneNumberOptional = string
+type SupportedLang = string

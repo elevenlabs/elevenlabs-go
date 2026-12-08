@@ -9,6 +9,8 @@ func TestReceptionProvisionResellerWorkspaceRequestRoundTrip(t *testing.T) {
 	const wire = `{
   "business_name": "value",
   "vertical": "salon_barbershop",
+  "business_country": "value",
+  "language": "value",
   "charge_customer": true,
   "subscription": {
     "tier_id": "value",

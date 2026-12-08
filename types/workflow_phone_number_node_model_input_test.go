@@ -30,6 +30,7 @@ func TestWorkflowPhoneNumberNodeModelInputRoundTrip(t *testing.T) {
     "value": "0"
   },
   "type": "phone_number",
+  "label": "value",
   "position": {
     "x": 9.99,
     "y": 9.99

@@ -40,6 +40,7 @@ func TestBodyCreateANewBranchV1ConvaiAgentsAgentIdBranchesPostRoundTrip(t *testi
     "nodes": {
       "key": {
         "type": "start",
+        "label": "value",
         "position": {
           "x": 9.99,
           "y": 9.99

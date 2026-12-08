@@ -11,6 +11,10 @@ type ReceptionProvisionResellerWorkspaceRequest struct {
 	BusinessName string `json:"business_name" xml:"business_name" required:"true" maxLength:"100" minLength:"1"`
 	// The business's vertical, used with `complete_onboarding`. Without it, onboarding picks the vertical as usual.
 	Vertical *types.ReceptionVertical `json:"vertical,omitempty" xml:"vertical,omitempty"`
+	// The country the business starts in, as a two-letter ISO 3166-1 code (`GB` for the United Kingdom, not `UK`). For a country Reception has a language for, the receptionist starts in its most common one unless `language` is given, and the business's own prices use the country's currency. A `phone_number` has to be from this country. The owner can change it in sign-up.
+	BusinessCountry *CountryCode `json:"business_country,omitempty" xml:"business_country,omitempty"`
+	// The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
+	Language *SupportedLang `json:"language,omitempty" xml:"language,omitempty"`
 	// Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
 	ChargeCustomer *bool `json:"charge_customer,omitempty" xml:"charge_customer,omitempty"`
 	// Paid tier to subscribe to. Omitted leaves the workspace with no subscription.
@@ -39,6 +43,20 @@ func (r *ReceptionProvisionResellerWorkspaceRequest) GetVertical() (value *types
 		return
 	}
 	return r.Vertical
+}
+
+func (r *ReceptionProvisionResellerWorkspaceRequest) GetBusinessCountry() (value *CountryCode) {
+	if r == nil {
+		return
+	}
+	return r.BusinessCountry
+}
+
+func (r *ReceptionProvisionResellerWorkspaceRequest) GetLanguage() (value *SupportedLang) {
+	if r == nil {
+		return
+	}
+	return r.Language
 }
 
 func (r *ReceptionProvisionResellerWorkspaceRequest) GetChargeCustomer() (value *bool) {
@@ -96,6 +114,14 @@ func (r *ReceptionProvisionResellerWorkspaceRequest) SetBusinessName(businessNam
 
 func (r *ReceptionProvisionResellerWorkspaceRequest) SetVertical(vertical *types.ReceptionVertical) {
 	r.Vertical = vertical
+}
+
+func (r *ReceptionProvisionResellerWorkspaceRequest) SetBusinessCountry(businessCountry *CountryCode) {
+	r.BusinessCountry = businessCountry
+}
+
+func (r *ReceptionProvisionResellerWorkspaceRequest) SetLanguage(language *SupportedLang) {
+	r.Language = language
 }
 
 func (r *ReceptionProvisionResellerWorkspaceRequest) SetChargeCustomer(chargeCustomer *bool) {

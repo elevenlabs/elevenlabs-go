@@ -51,6 +51,7 @@ func TestWorkspaceGroupPermissionVariantsRoundTrip(t *testing.T) {
 		{variant: WorkspaceGroupPermissionTermsOfServiceAccept, wire: "\"terms_of_service_accept\""},
 		{variant: WorkspaceGroupPermissionAuditLogRead, wire: "\"audit_log_read\""},
 		{variant: WorkspaceGroupPermissionConversationPrivacyManage, wire: "\"conversation_privacy_manage\""},
+		{variant: WorkspaceGroupPermissionUsageLimitsManage, wire: "\"usage_limits_manage\""},
 		{variant: WorkspaceGroupPermissionAllResourcesAccess, wire: "\"all_resources_access\""},
 		{variant: WorkspaceGroupPermissionCopyResourcesCrossWorkspace, wire: "\"copy_resources_cross_workspace\""},
 		{variant: WorkspaceGroupPermissionVoiceDesign, wire: "\"voice_design\""},

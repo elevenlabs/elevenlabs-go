@@ -8,6 +8,8 @@ import (
 
 type EditedTranscript struct {
 	MessageType *string `json:"message_type,omitempty" xml:"message_type,omitempty"`
+	// Zero-based audio channel index, present on multichannel sessions.
+	ChannelIndex *int `json:"channel_index,omitempty" xml:"channel_index,omitempty"`
 	// The committed transcript text the edit instruction was applied to.
 	Text string `json:"text" xml:"text" required:"true"`
 	// The edited transcript text. If no edits were made it will be identical to the `text` field.
@@ -20,6 +22,13 @@ func (e *EditedTranscript) GetMessageType() (value *string) {
 		return
 	}
 	return e.MessageType
+}
+
+func (e *EditedTranscript) GetChannelIndex() (value *int) {
+	if e == nil {
+		return
+	}
+	return e.ChannelIndex
 }
 
 func (e *EditedTranscript) GetText() (value string) {
@@ -38,6 +47,10 @@ func (e *EditedTranscript) GetEditedText() (value string) {
 
 func (e *EditedTranscript) SetMessageType(messageType *string) {
 	e.MessageType = messageType
+}
+
+func (e *EditedTranscript) SetChannelIndex(channelIndex *int) {
+	e.ChannelIndex = channelIndex
 }
 
 func (e *EditedTranscript) SetText(text string) {
@@ -64,15 +77,9 @@ func (e EditedTranscript) String() string {
 }
 
 func (e *EditedTranscript) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, e); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, e); err != nil {
 		return err
 	}
-	type alias EditedTranscript
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*e = EditedTranscript(tmp)
 	extraProperties, err := internal.ExtractExtraProperties(data, *e)
 	if err != nil {
 		return err

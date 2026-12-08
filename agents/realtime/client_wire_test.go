@@ -829,7 +829,8 @@ func TestCreateClientSecretWire(t *testing.T) {
         "description": "value",
         "parameters": {
           "key": {}
-        }
+        },
+        "response_timeout_secs": 123
       }
     ],
     "tool_choice": "value",
@@ -888,7 +889,8 @@ func TestCreateClientSecretWire(t *testing.T) {
         "description": "value",
         "parameters": {
           "key": {}
-        }
+        },
+        "response_timeout_secs": 123
       }
     ],
     "tool_choice": "value",
@@ -978,7 +980,8 @@ func TestCreateClientSecretWire(t *testing.T) {
         "description": "value",
         "parameters": {
           "key": {}
-        }
+        },
+        "response_timeout_secs": 123
       }
     ],
     "tool_choice": "value",
@@ -1033,7 +1036,8 @@ func TestCreateClientSecretWire(t *testing.T) {
         "description": "value",
         "parameters": {
           "key": {}
-        }
+        },
+        "response_timeout_secs": 123
       }
     ],
     "tool_choice": "value",
@@ -1125,7 +1129,8 @@ func TestCreateClientSecretWireError422(t *testing.T) {
         "description": "value",
         "parameters": {
           "key": {}
-        }
+        },
+        "response_timeout_secs": 123
       }
     ],
     "tool_choice": "value",

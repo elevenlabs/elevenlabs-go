@@ -12,7 +12,8 @@ func TestOpenAiFunctionToolRoundTrip(t *testing.T) {
   "description": "value",
   "parameters": {
     "key": {}
-  }
+  },
+  "response_timeout_secs": 123
 }`
 	assertRoundTrip(t, wire, new(OpenAiFunctionTool))
 }

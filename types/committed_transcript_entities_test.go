@@ -8,6 +8,7 @@ func TestCommittedTranscriptEntitiesRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
   "message_type": "committed_transcript_entities",
+  "channel_index": 123,
   "text": "value",
   "entities": [
     {

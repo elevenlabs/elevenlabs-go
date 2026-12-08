@@ -12,7 +12,8 @@ func TestReceptionTransferRuleRoundTrip(t *testing.T) {
   "condition": "value",
   "post_dial_digits": "0",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`
 	assertRoundTrip(t, wire, new(ReceptionTransferRule))
 }
@@ -25,7 +26,8 @@ func TestReceptionTransferRuleRoundTrip2(t *testing.T) {
   "condition": "value",
   "post_dial_digits": "0",
   "id": "value",
-  "created_at_unix": 123
+  "created_at_unix": 123,
+  "updated_at_unix": 123
 }`
 	assertRoundTrip(t, wire, new(ReceptionTransferRule))
 }

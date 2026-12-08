@@ -15,7 +15,9 @@ type ClientToolResultItem struct {
 	Result     string `json:"result" xml:"result" required:"true"`
 	IsError    bool   `json:"is_error" xml:"is_error" required:"true"`
 	// Optional category for the failure reason. When set, `is_error` is treated as true. `user_rejected` is special-cased to mark the tool as not having been called.
-	ErrorType       *ClientToolResultItemErrorType `json:"error_type,omitempty" xml:"error_type,omitempty"`
+	ErrorType *ClientToolResultItemErrorType `json:"error_type,omitempty" xml:"error_type,omitempty"`
+	// Files that the tool returned, such as images, up to 5. The agent sees them with the tool result. They do not count toward the input size limit.
+	Files           []*FileContentPart `json:"files,omitempty" xml:"files,omitempty" maxItems:"5"`
 	extraProperties map[string]interface{}
 }
 
@@ -47,6 +49,13 @@ func (c *ClientToolResultItem) GetErrorType() (value *ClientToolResultItemErrorT
 	return c.ErrorType
 }
 
+func (c *ClientToolResultItem) GetFiles() (value []*FileContentPart) {
+	if c == nil {
+		return
+	}
+	return c.Files
+}
+
 func (c *ClientToolResultItem) SetToolCallId(toolCallId string) {
 	c.ToolCallId = toolCallId
 }
@@ -61,6 +70,10 @@ func (c *ClientToolResultItem) SetIsError(isError bool) {
 
 func (c *ClientToolResultItem) SetErrorType(errorType *ClientToolResultItemErrorType) {
 	c.ErrorType = errorType
+}
+
+func (c *ClientToolResultItem) SetFiles(files []*FileContentPart) {
+	c.Files = files
 }
 
 func (c *ClientToolResultItem) Type() string {

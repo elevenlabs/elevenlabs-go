@@ -75,7 +75,8 @@ func TestCreateClientSecretRequestRoundTrip(t *testing.T) {
         "description": "value",
         "parameters": {
           "key": {}
-        }
+        },
+        "response_timeout_secs": 123
       }
     ],
     "tool_choice": "value",

@@ -7,8 +7,9 @@ import (
 	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
 )
 
-// An `array` output, delivered as `content` once completed: one output per
-// element, each an output in its own right with its own `status`. A list can
+// An `array` output, delivered as `content` once the list exists: one output
+// per element, each an output in its own right with its own `status`, and
+// the array's `status` the roll-up of theirs. A list can
 // be arbitrarily long, so `content` is its first page; when `has_more` is
 // true, `next_cursor` leads to the rest.
 type TemplateArrayOutput struct {
@@ -25,9 +26,9 @@ type TemplateArrayOutput struct {
 	ErrorMessage *string `json:"error_message,omitempty" xml:"error_message,omitempty"`
 	// The kind of output: the `type` of the port's `content_schema`.
 	type_ string
-	// The first elements of the list, in order, each following the shape of the schema's `items`. Present only when `status` is `completed`. When `has_more` is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.
+	// The first elements of the list, in order, each following the shape of the schema's `items`. Present once the list exists, possibly before `status` is `completed`; its length and element ids never change after. When `has_more` is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.
 	Content []*TemplateOutput `json:"content,omitempty" xml:"content,omitempty"`
-	// Pass as `cursor` to a later endpoint to fetch the elements after `content`. `null` when `content` holds the whole list, or before the output completes. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.
+	// Pass as `cursor` to a later endpoint to fetch the elements after `content`. `null` when `content` holds the whole list, or before the list exists. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.
 	NextCursor *string `json:"next_cursor,omitempty" xml:"next_cursor,omitempty"`
 	// Whether the list has elements beyond `content`.
 	HasMore         *bool `json:"has_more,omitempty" xml:"has_more,omitempty"`

@@ -19,6 +19,7 @@ func TestAgentWorkspaceOverridesOutputRoundTrip(t *testing.T) {
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": true,
     "send_audio": true
   }

@@ -144,7 +144,8 @@ func TestOutboundCallWire(t *testing.T) {
         }
       ]
     }
-  }
+  },
+  "async": true
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
@@ -320,7 +321,8 @@ func TestOutboundCallWireError422(t *testing.T) {
         }
       ]
     }
-  }
+  },
+  "async": true
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}

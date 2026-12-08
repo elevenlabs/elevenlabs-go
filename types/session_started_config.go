@@ -8,6 +8,7 @@ import (
 
 type SessionStartedConfig struct {
 	SampleRate               int                                        `json:"sample_rate" xml:"sample_rate" required:"true"`
+	NumChannels              *int                                       `json:"num_channels,omitempty" xml:"num_channels,omitempty"`
 	AudioFormat              SessionStartedConfigAudioFormat            `json:"audio_format" xml:"audio_format" required:"true"`
 	LanguageCode             *string                                    `json:"language_code" xml:"language_code" required:"true"`
 	SecondaryLanguages       []string                                   `json:"secondary_languages,omitempty" xml:"secondary_languages,omitempty"`
@@ -37,6 +38,13 @@ func (s *SessionStartedConfig) GetSampleRate() (value int) {
 		return
 	}
 	return s.SampleRate
+}
+
+func (s *SessionStartedConfig) GetNumChannels() (value *int) {
+	if s == nil {
+		return
+	}
+	return s.NumChannels
 }
 
 func (s *SessionStartedConfig) GetAudioFormat() (value SessionStartedConfigAudioFormat) {
@@ -188,6 +196,10 @@ func (s *SessionStartedConfig) GetKeepaliveIntervalMs() (value *int) {
 
 func (s *SessionStartedConfig) SetSampleRate(sampleRate int) {
 	s.SampleRate = sampleRate
+}
+
+func (s *SessionStartedConfig) SetNumChannels(numChannels *int) {
+	s.NumChannels = numChannels
 }
 
 func (s *SessionStartedConfig) SetAudioFormat(audioFormat SessionStartedConfigAudioFormat) {

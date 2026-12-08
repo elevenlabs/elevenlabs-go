@@ -53,3 +53,12 @@ func (c *Client) Search(ctx context.Context, request *workspace.SearchGroupsRequ
 	}
 	return response.Body, nil
 }
+
+// Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+func (c *Client) UpdateUsageLimit(ctx context.Context, groupId string, request *workspace.UpdateWorkspaceGroupUsageLimitRequestModel, opts ...option.RequestOption) (*types.UpdateWorkspaceGroupUsageLimitResponseModel, error) {
+	response, err := c.WithRawResponse.UpdateUsageLimit(ctx, groupId, request, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
