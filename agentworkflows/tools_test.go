@@ -178,3 +178,31 @@ func TestFromJSONWithTools(t *testing.T) {
 		t.Fatalf("tools = %v", got)
 	}
 }
+
+func TestFromJSONWithToolsSharingAName(t *testing.T) {
+	built := agentworkflows.New(nil)
+	built.Converse("a", "First", &agentworkflows.Options{ToolIDs: []string{"tool_a"}}).
+		Converse("b", "Second", &agentworkflows.Options{ToolIDs: []string{"tool_b"}})
+	text, err := built.ToJSONString(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wf, err := agentworkflows.FromJSONWithTools(text, map[string]agentworkflows.Tool{"tool_a": tool("lookup"), "tool_b": tool("lookup")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids := &agentworkflows.BuildOptions{ToolIDs: map[string]string{"lookup": "tool_9"}}
+	if _, err := wf.Build(ids); !reflect.DeepEqual(codesOf(t, err), []string{"duplicate_tool_name"}) {
+		t.Fatalf("Build: %v", err)
+	}
+
+	// Removing the clashing node clears the error.
+	wf.Remove("b")
+	out, err := wf.ToJSON(ids)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := nodeOf(t, out, "a")["additional_tool_ids"]; !reflect.DeepEqual(got, []any{"tool_9"}) {
+		t.Fatalf("additional_tool_ids = %v", got)
+	}
+}

@@ -198,22 +198,61 @@ func FromJSONWithTools(data any, toolsByID map[string]Tool) (*Workflow, error) {
 		return nil, err
 	}
 	g := wf.g
-	swap := func(id string) string {
+	swap := func(nodeID, id string) string {
 		tool, ok := toolsByID[id]
 		if !ok || tool == nil {
 			return id
 		}
 		key := toolPlaceholder(tool.Name())
-		if _, known := g.toolRefs[key]; !known {
+		known, isKnown := g.toolRefs[key]
+		// Placeholders are keyed by name, so two different tools sharing one would merge. The later
+		// one keeps its id, and the clash is reported for as long as both are still used.
+		if isKnown && !sameTool(known, tool) {
+			g.toolClashes = append(g.toolClashes, toolClash{nodeID: nodeID, placeholder: key, toolID: id})
+			return id
+		}
+		if !isKnown {
 			g.toolRefOrder = append(g.toolRefOrder, key)
 		}
 		g.toolRefs[key] = tool
 		return key
 	}
-	for _, id := range g.nodeOrder {
-		g.nodes[id] = mapNodeToolIDs(g.nodes[id], swap)
+	for _, nodeID := range g.nodeOrder {
+		g.nodes[nodeID] = mapNodeToolIDs(g.nodes[nodeID], func(id string) string { return swap(nodeID, id) })
 	}
 	return wf, nil
+}
+
+// toolClashIssues reports the loaded tools that share a name with a different tool, where the
+// nodes involved still use both.
+func toolClashIssues(g *graph) []Issue {
+	if len(g.toolClashes) == 0 {
+		return nil
+	}
+	used := map[string]bool{}
+	for _, nodeID := range g.nodeOrder {
+		for _, id := range nodeToolIDs(g.nodes[nodeID]) {
+			used[id] = true
+		}
+	}
+	var issues []Issue
+	for _, clash := range g.toolClashes {
+		if !used[clash.placeholder] || !g.hasNode(clash.nodeID) {
+			continue
+		}
+		for _, id := range nodeToolIDs(g.nodes[clash.nodeID]) {
+			if id == clash.toolID {
+				issues = append(issues, Issue{
+					Code:     DuplicateToolName,
+					Severity: SeverityError,
+					Message:  fmt.Sprintf("Node %q uses a different tool also named %q", clash.nodeID, displayTool(clash.placeholder)),
+					NodeID:   clash.nodeID,
+				})
+				break
+			}
+		}
+	}
+	return issues
 }
 
 // unresolvedTools reports each node that uses a Tool with no id in toolIDs.

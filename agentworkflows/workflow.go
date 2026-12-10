@@ -380,7 +380,7 @@ func toolIDsOf(opts *BuildOptions) map[string]string {
 
 func (w *Workflow) toWire(onWarning func(Issue), toolIDs map[string]string) (map[string]any, error) {
 	g := w.g
-	issues := append(validate(g), unresolvedTools(g, toolIDs)...)
+	issues := append(append(validate(g), toolClashIssues(g)...), unresolvedTools(g, toolIDs)...)
 	var errs []Issue
 	for _, issue := range issues {
 		if issue.Severity == SeverityError {
