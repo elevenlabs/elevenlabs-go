@@ -1,0 +1,236 @@
+package wif
+
+import (
+	"bytes"
+	"encoding/json"
+	"io"
+	"net/http"
+	"strings"
+)
+
+const (
+	invalidWIFToken  = "invalid_wif_token"
+	maxUnauthorized  = 64 * 1024
+	maxWatchedFrame  = 4 * 1024
+	frameOpcodeText  = 0x1
+	frameFinalBit    = 0x80
+	frameMaskedBit   = 0x80
+	frameLengthField = 0x7f
+)
+
+// transport sends the WIF token, never xi-api-key, and retries once with a fresh token on a 401 invalid_wif_token.
+type transport struct {
+	credentials *Credentials
+	base        http.RoundTripper
+	manager     *tokenManager // nil until ResolveAuth binds it to a client's base URL
+	err         error         // a configuration error every request returns
+}
+
+func (t *transport) RoundTrip(request *http.Request) (*http.Response, error) {
+	if t.err != nil {
+		closeRequestBody(request)
+		return nil, t.err
+	}
+	if t.manager == nil {
+		closeRequestBody(request)
+		return nil, configInvalid("a workload identity HTTP client works only through client.NewClient")
+	}
+	token, err := t.manager.get(request.Context())
+	if err != nil {
+		closeRequestBody(request)
+		return nil, err
+	}
+	response, err := t.base.RoundTrip(withToken(request, request.Body, token))
+	if err != nil {
+		return nil, err
+	}
+	if response.StatusCode == http.StatusSwitchingProtocols {
+		t.watchAuthError(response, token)
+		return response, nil
+	}
+	if !isInvalidWIFToken(response) {
+		return response, nil
+	}
+	response.Body.Close()
+	t.manager.invalidate(token)
+
+	body := request.Body
+	if body != nil && body != http.NoBody {
+		if request.GetBody == nil {
+			return nil, tokenRejected("the token expired and the request body cannot be replayed")
+		}
+		if body, err = request.GetBody(); err != nil {
+			return nil, tokenRejected("the token expired and the request body cannot be replayed")
+		}
+	}
+	if token, err = t.manager.get(request.Context()); err != nil {
+		if body != nil {
+			body.Close()
+		}
+		return nil, err
+	}
+	response, err = t.base.RoundTrip(withToken(request, body, token))
+	if err != nil {
+		return nil, err
+	}
+	if isInvalidWIFToken(response) {
+		response.Body.Close()
+		return nil, tokenRejected("the API rejected a fresh token")
+	}
+	return response, nil
+}
+
+// withToken is a copy of the request carrying the token; a RoundTripper must not change the caller's request.
+func withToken(request *http.Request, body io.ReadCloser, token string) *http.Request {
+	out := request.Clone(request.Context())
+	out.Body = body
+	out.Header.Del("xi-api-key")
+	out.Header.Set("Authorization", "Bearer "+token)
+	return out
+}
+
+func closeRequestBody(request *http.Request) {
+	if request.Body != nil {
+		request.Body.Close()
+	}
+}
+
+// isInvalidWIFToken reads the body of a 401 only, and leaves it readable: reading others would break streams.
+func isInvalidWIFToken(response *http.Response) bool {
+	if response.StatusCode != http.StatusUnauthorized {
+		return false
+	}
+	data, _ := io.ReadAll(io.LimitReader(response.Body, maxUnauthorized))
+	response.Body.Close()
+	response.Body = io.NopCloser(bytes.NewReader(data))
+	var body struct {
+		Detail json.RawMessage `json:"detail"`
+	}
+	var detail struct {
+		Status string `json:"status"`
+	}
+	return json.Unmarshal(data, &body) == nil && json.Unmarshal(body.Detail, &detail) == nil && detail.Status == invalidWIFToken
+}
+
+// watchAuthError drops the token a handshake used when the server answers it with an auth_error message: the
+// realtime servers accept the handshake, send auth_error and close instead of answering 401. The next connect
+// then exchanges a fresh token.
+func (t *transport) watchAuthError(response *http.Response, token string) {
+	if strings.Contains(strings.ToLower(response.Header.Get("Sec-WebSocket-Extensions")), "permessage-deflate") {
+		return // Compressed frames cannot be read here; coder/websocket does not negotiate compression by default.
+	}
+	stream, ok := response.Body.(io.ReadWriteCloser)
+	if !ok {
+		return
+	}
+	response.Body = &authErrorWatcher{ReadWriteCloser: stream, onAuthError: func() { t.manager.invalidate(token) }}
+}
+
+// authErrorWatcher reads the server's frames as they pass, and calls onAuthError once for an auth_error message.
+type authErrorWatcher struct {
+	io.ReadWriteCloser
+	onAuthError func()
+
+	done      bool
+	header    []byte
+	inPayload bool
+	remaining uint64
+	keep      bool
+	masked    bool
+	mask      [4]byte
+	payload   []byte
+}
+
+func (w *authErrorWatcher) Read(p []byte) (int, error) {
+	n, err := w.ReadWriteCloser.Read(p)
+	if n > 0 && !w.done {
+		w.feed(p[:n])
+	}
+	return n, err
+}
+
+func (w *authErrorWatcher) feed(data []byte) {
+	for len(data) > 0 && !w.done {
+		if !w.inPayload {
+			w.header = append(w.header, data[0])
+			data = data[1:]
+			w.parseHeader()
+			continue
+		}
+		n := uint64(len(data))
+		if n > w.remaining {
+			n = w.remaining
+		}
+		if w.keep {
+			w.payload = append(w.payload, data[:n]...)
+		}
+		w.remaining -= n
+		data = data[n:]
+		if w.remaining == 0 {
+			w.finishFrame()
+		}
+	}
+}
+
+// parseHeader starts the payload once the frame header is complete.
+func (w *authErrorWatcher) parseHeader() {
+	h := w.header
+	if len(h) < 2 {
+		return
+	}
+	masked := h[1]&frameMaskedBit != 0
+	size := 2
+	switch h[1] & frameLengthField {
+	case 126:
+		size += 2
+	case 127:
+		size += 8
+	}
+	if masked {
+		size += 4
+	}
+	if len(h) < size {
+		return
+	}
+	var length uint64
+	switch code := h[1] & frameLengthField; code {
+	case 126:
+		length = uint64(h[2])<<8 | uint64(h[3])
+	case 127:
+		for _, b := range h[2:10] {
+			length = length<<8 | uint64(b)
+		}
+	default:
+		length = uint64(code)
+	}
+	w.masked = masked
+	if masked {
+		copy(w.mask[:], h[size-4:size])
+	}
+	w.keep = h[0]&frameFinalBit != 0 && h[0]&0x0f == frameOpcodeText && length <= maxWatchedFrame
+	w.remaining = length
+	w.payload = w.payload[:0]
+	w.inPayload = true
+	if length == 0 {
+		w.finishFrame()
+	}
+}
+
+func (w *authErrorWatcher) finishFrame() {
+	if w.keep {
+		if w.masked {
+			for i := range w.payload {
+				w.payload[i] ^= w.mask[i%4]
+			}
+		}
+		var message struct {
+			MessageType string `json:"message_type"`
+		}
+		if json.Unmarshal(w.payload, &message) == nil && message.MessageType == "auth_error" {
+			w.done = true
+			w.onAuthError()
+		}
+	}
+	w.header = w.header[:0]
+	w.inPayload = false
+}
