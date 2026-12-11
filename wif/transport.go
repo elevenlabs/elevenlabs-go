@@ -11,13 +11,15 @@ import (
 )
 
 const (
-	invalidWIFToken  = "invalid_wif_token"
-	maxUnauthorized  = 64 * 1024
-	maxWatchedFrame  = 4 * 1024
-	frameOpcodeText  = 0x1
-	frameFinalBit    = 0x80
-	frameMaskedBit   = 0x80
-	frameLengthField = 0x7f
+	invalidWIFToken         = "invalid_wif_token"
+	maxUnauthorized         = 64 * 1024
+	maxWatchedFrame         = 4 * 1024
+	frameOpcodeContinuation = 0x0
+	frameOpcodeText         = 0x1
+	frameOpcodeBinary       = 0x2
+	frameFinalBit           = 0x80
+	frameMaskedBit          = 0x80
+	frameLengthField        = 0x7f
 )
 
 // transport sends the WIF token, never xi-api-key, and retries once with a fresh token on a 401 invalid_wif_token.
@@ -174,10 +176,17 @@ type authErrorWatcher struct {
 	header    []byte
 	inPayload bool
 	remaining uint64
-	keep      bool
 	masked    bool
 	mask      [4]byte
-	payload   []byte
+	payload   []byte // the current frame's
+
+	// The text message being read, which may arrive as a text frame and continuation frames with control
+	// frames between them; dropped once it is over maxWatchedFrame.
+	frameOpcode byte
+	frameFinal  bool
+	inText      bool
+	tooLarge    bool
+	message     []byte
 }
 
 func (w *authErrorWatcher) Read(p []byte) (int, error) {
@@ -200,7 +209,7 @@ func (w *authErrorWatcher) feed(data []byte) {
 		if n > w.remaining {
 			n = w.remaining
 		}
-		if w.keep {
+		if w.collecting() {
 			w.payload = append(w.payload, data[:n]...)
 		}
 		w.remaining -= n
@@ -246,7 +255,17 @@ func (w *authErrorWatcher) parseHeader() {
 	if masked {
 		copy(w.mask[:], h[size-4:size])
 	}
-	w.keep = h[0]&frameFinalBit != 0 && h[0]&0x0f == frameOpcodeText && length <= maxWatchedFrame
+	w.frameOpcode = h[0] & 0x0f
+	w.frameFinal = h[0]&frameFinalBit != 0
+	switch w.frameOpcode {
+	case frameOpcodeText:
+		w.inText, w.tooLarge, w.message = true, false, w.message[:0]
+	case frameOpcodeBinary:
+		w.inText = false
+	}
+	if w.collecting() && uint64(len(w.message))+length > maxWatchedFrame {
+		w.tooLarge = true
+	}
 	w.remaining = length
 	w.payload = w.payload[:0]
 	w.inPayload = true
@@ -255,20 +274,33 @@ func (w *authErrorWatcher) parseHeader() {
 	}
 }
 
+// collecting is true while the current frame belongs to a text message small enough to read.
+func (w *authErrorWatcher) collecting() bool {
+	isData := w.frameOpcode == frameOpcodeText || w.frameOpcode == frameOpcodeContinuation
+	return isData && w.inText && !w.tooLarge
+}
+
 func (w *authErrorWatcher) finishFrame() {
-	if w.keep {
+	if w.collecting() {
 		if w.masked {
 			for i := range w.payload {
 				w.payload[i] ^= w.mask[i%4]
 			}
 		}
-		var message struct {
-			MessageType string `json:"message_type"`
+		w.message = append(w.message, w.payload...)
+	}
+	isData := w.frameOpcode == frameOpcodeText || w.frameOpcode == frameOpcodeContinuation || w.frameOpcode == frameOpcodeBinary
+	if isData && w.frameFinal {
+		if w.inText && !w.tooLarge {
+			var message struct {
+				MessageType string `json:"message_type"`
+			}
+			if json.Unmarshal(w.message, &message) == nil && message.MessageType == "auth_error" {
+				w.done = true
+				w.onAuthError()
+			}
 		}
-		if json.Unmarshal(w.payload, &message) == nil && message.MessageType == "auth_error" {
-			w.done = true
-			w.onAuthError()
-		}
+		w.inText, w.tooLarge, w.message = false, false, w.message[:0]
 	}
 	w.header = w.header[:0]
 	w.inPayload = false

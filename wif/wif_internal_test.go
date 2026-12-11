@@ -626,3 +626,83 @@ func TestASlowSourceDoesNotEatIntoTheNewTokensLifetime(t *testing.T) {
 		t.Fatalf("expires at %v, want the send time plus expires_in", manager.expiresAt)
 	}
 }
+
+// --- auth_error in WebSocket frames
+
+func frame(final bool, opcode byte, payload string, mask *[4]byte) []byte {
+	first := opcode
+	if final {
+		first |= 0x80
+	}
+	out := []byte{first}
+	maskBit := byte(0)
+	if mask != nil {
+		maskBit = 0x80
+	}
+	switch n := len(payload); {
+	case n < 126:
+		out = append(out, maskBit|byte(n))
+	case n < 1<<16:
+		out = append(out, maskBit|126, byte(n>>8), byte(n))
+	default:
+		out = append(out, maskBit|127, 0, 0, 0, 0, byte(n>>24), byte(n>>16), byte(n>>8), byte(n))
+	}
+	data := []byte(payload)
+	if mask != nil {
+		out = append(out, mask[:]...)
+		for i := range data {
+			data[i] ^= mask[i%4]
+		}
+	}
+	return append(out, data...)
+}
+
+func watched(stream []byte, oneByteAtATime bool) bool {
+	fired := false
+	w := &authErrorWatcher{onAuthError: func() { fired = true }}
+	if oneByteAtATime {
+		for i := range stream {
+			w.feed(stream[i : i+1])
+		}
+	} else {
+		w.feed(stream)
+	}
+	return fired
+}
+
+func TestTheWatcherFindsAuthErrorInEveryFraming(t *testing.T) {
+	const authError = `{"message_type": "auth_error", "error": "You must be authenticated to use this endpoint."}`
+	half := len(authError) / 2
+	cases := map[string][]byte{
+		"one frame": frame(true, frameOpcodeText, authError, nil),
+		"after other messages": append(append(frame(true, frameOpcodeText, `{"message_type":"session_started"}`, nil),
+			frame(true, frameOpcodeBinary, "audio", nil)...), frame(true, frameOpcodeText, authError, nil)...),
+		"fragmented with a ping between": append(append(frame(false, frameOpcodeText, authError[:half], nil),
+			frame(true, 0x9, "ping", nil)...), frame(true, frameOpcodeContinuation, authError[half:], nil)...),
+		"in three fragments": append(append(frame(false, frameOpcodeText, authError[:10], nil),
+			frame(false, frameOpcodeContinuation, authError[10:half], nil)...), frame(true, frameOpcodeContinuation, authError[half:], nil)...),
+		"masked": frame(true, frameOpcodeText, authError, &[4]byte{1, 2, 3, 4}),
+	}
+	for name, stream := range cases {
+		for _, byByte := range []bool{false, true} {
+			if !watched(stream, byByte) {
+				t.Errorf("%s (byte by byte %v): auth_error missed", name, byByte)
+			}
+		}
+	}
+}
+
+func TestTheWatcherIgnoresWhatIsNotAnAuthError(t *testing.T) {
+	const authError = `{"message_type":"auth_error"}`
+	cases := map[string][]byte{
+		"a binary message":          append(frame(false, frameOpcodeBinary, authError[:5], nil), frame(true, frameOpcodeContinuation, authError[5:], nil)...),
+		"another message type":      frame(true, frameOpcodeText, `{"message_type":"partial_transcript","text":"auth_error"}`, nil),
+		"an oversized text message": frame(true, frameOpcodeText, `{"message_type":"auth_error","pad":"`+strings.Repeat("x", maxWatchedFrame)+`"}`, nil),
+		"an unfinished message":     frame(false, frameOpcodeText, authError, nil),
+	}
+	for name, stream := range cases {
+		if watched(stream, false) {
+			t.Errorf("%s: fired", name)
+		}
+	}
+}
