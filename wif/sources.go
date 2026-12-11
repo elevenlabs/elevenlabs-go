@@ -148,10 +148,23 @@ func isBase64URL(part string) bool {
 	return err == nil
 }
 
-// sourceHTTP never follows redirects: a source answer is the metadata server's own or nothing.
-var sourceHTTP = &http.Client{
-	Timeout:       sourceRequestTimeout,
-	CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+// Neither source client follows redirects: a source answer is the endpoint's own or nothing.
+var (
+	// internetHTTP reaches GitHub and STS, which may sit behind the HTTP_PROXY a locked-down network needs.
+	internetHTTP = sourceClient(http.ProxyFromEnvironment)
+	// metadataHTTP reaches link-local metadata and container credential endpoints, which a proxy cannot reach:
+	// one in the same cloud would answer with its own instance's identity.
+	metadataHTTP = sourceClient(nil)
+)
+
+func sourceClient(proxy func(*http.Request) (*url.URL, error)) *http.Client {
+	transport := http.DefaultTransport.(*http.Transport).Clone()
+	transport.Proxy = proxy
+	return &http.Client{
+		Transport:     transport,
+		Timeout:       sourceRequestTimeout,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}
 }
 
 // requestFailed names the kind of failure only: transport errors carry URLs, which must not reach messages.
@@ -163,18 +176,18 @@ func requestFailed(where string, err error) *Error {
 	return sourceUnavailable(where + ": request failed")
 }
 
-func sourceGet(ctx context.Context, rawURL string, header http.Header, where string) ([]byte, error) {
+func sourceGet(ctx context.Context, client *http.Client, rawURL string, header http.Header, where string) ([]byte, error) {
 	request, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
 	if err != nil {
 		return nil, sourceMisconfigured(where + ": invalid request URL")
 	}
 	request.Header = header
-	return sourceDo(request, where, where)
+	return sourceDo(client, request, where, where)
 }
 
 // sourceDo sends a source request and returns the body of a 200; what names the endpoint in errors.
-func sourceDo(request *http.Request, where, what string) ([]byte, error) {
-	response, err := sourceHTTP.Do(request)
+func sourceDo(client *http.Client, request *http.Request, where, what string) ([]byte, error) {
+	response, err := client.Do(request)
 	if err != nil {
 		return nil, requestFailed(where, err)
 	}
@@ -300,7 +313,7 @@ func (s *GitHubActionsSource) Token(ctx context.Context) (string, error) {
 	query := u.Query()
 	query.Set("audience", s.Audience)
 	u.RawQuery = query.Encode()
-	body, err := sourceGet(ctx, u.String(), http.Header{"Authorization": {"Bearer " + requestToken}}, s.describe())
+	body, err := sourceGet(ctx, internetHTTP, u.String(), http.Header{"Authorization": {"Bearer " + requestToken}}, s.describe())
 	if err != nil {
 		return "", err
 	}
@@ -332,7 +345,7 @@ func (s *GCPSource) Token(ctx context.Context) (string, error) {
 	}
 	query := url.Values{"audience": {s.Audience}, "format": {"full"}}
 	rawURL := "http://" + host + "/computeMetadata/v1/instance/service-accounts/default/identity?" + query.Encode()
-	body, err := sourceGet(ctx, rawURL, http.Header{"Metadata-Flavor": {"Google"}}, s.describe())
+	body, err := sourceGet(ctx, metadataHTTP, rawURL, http.Header{"Metadata-Flavor": {"Google"}}, s.describe())
 	if err != nil {
 		return "", err
 	}
@@ -371,7 +384,7 @@ func (s *AzureSource) Token(ctx context.Context) (string, error) {
 		query.Set("client_id", s.ClientID)
 	}
 	u.RawQuery = query.Encode()
-	body, err := sourceGet(ctx, u.String(), http.Header{"Metadata": {"true"}}, s.describe())
+	body, err := sourceGet(ctx, metadataHTTP, u.String(), http.Header{"Metadata": {"true"}}, s.describe())
 	if err != nil {
 		return "", err
 	}

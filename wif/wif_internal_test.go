@@ -513,3 +513,78 @@ func TestABuiltInSourceWithoutAnAudienceUsesThePool(t *testing.T) {
 		t.Fatalf("audience %q, caller's source changed to %q", got, source.Audience)
 	}
 }
+
+// --- proxies
+
+type recordingTransport struct {
+	paths []string
+}
+
+func (r *recordingTransport) RoundTrip(request *http.Request) (*http.Response, error) {
+	r.paths = append(r.paths, request.Method+" "+request.URL.Path)
+	return http.DefaultTransport.RoundTrip(request)
+}
+
+func TestMetadataRequestsSkipTheProxyAndInternetOnesKeepIt(t *testing.T) {
+	if metadataHTTP.Transport.(*http.Transport).Proxy != nil || internetHTTP.Transport.(*http.Transport).Proxy == nil {
+		t.Fatal("metadata requests must not use HTTP_PROXY; GitHub and STS must")
+	}
+	clearSourceEnv(t)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/latest/api/token":
+			_, _ = w.Write([]byte("imds-session"))
+		case "/latest/meta-data/placement/region":
+			_, _ = w.Write([]byte("us-east-1"))
+		case "/latest/meta-data/iam/security-credentials/":
+			_, _ = w.Write([]byte("role"))
+		case "/latest/meta-data/iam/security-credentials/role", "/ecs/credentials":
+			_, _ = w.Write([]byte(`{"AccessKeyId":"k","SecretAccessKey":"s","Token":"t"}`))
+		case "/sts":
+			_, _ = w.Write([]byte(`<GetWebIdentityTokenResponse><GetWebIdentityTokenResult><WebIdentityToken>` + sourceJWS + `</WebIdentityToken></GetWebIdentityTokenResult></GetWebIdentityTokenResponse>`))
+		case "/metadata/identity/oauth2/token":
+			_, _ = w.Write([]byte(`{"access_token":"` + sourceJWS + `"}`))
+		case "/github":
+			_, _ = w.Write([]byte(`{"value":"` + sourceJWS + `"}`))
+		default:
+			_, _ = w.Write([]byte(sourceJWS))
+		}
+	}))
+	defer server.Close()
+
+	metadata, internet := &recordingTransport{}, &recordingTransport{}
+	previousMetadata, previousInternet := metadataHTTP, internetHTTP
+	metadataHTTP, internetHTTP = &http.Client{Transport: metadata}, &http.Client{Transport: internet}
+	defer func() { metadataHTTP, internetHTTP = previousMetadata, previousInternet }()
+
+	t.Setenv("GCE_METADATA_HOST", strings.TrimPrefix(server.URL, "http://"))
+	t.Setenv("AZURE_POD_IDENTITY_AUTHORITY_HOST", server.URL)
+	t.Setenv("ACTIONS_ID_TOKEN_REQUEST_URL", server.URL+"/github")
+	t.Setenv("ACTIONS_ID_TOKEN_REQUEST_TOKEN", "request-token")
+	t.Setenv("AWS_EC2_METADATA_SERVICE_ENDPOINT", server.URL)
+	t.Setenv("AWS_ENDPOINT_URL_STS", server.URL+"/sts")
+	for _, source := range []TokenSource{&GCPSource{Audience: "a"}, &AzureSource{Audience: "a"}, &GitHubActionsSource{Audience: "a"}, &AWSSource{Audience: "a"}} {
+		if _, err := fetchSourceToken(context.Background(), source); err != nil {
+			t.Fatalf("%s: %v", describeSource(source), err)
+		}
+	}
+	t.Setenv("AWS_CONTAINER_CREDENTIALS_FULL_URI", server.URL+"/ecs/credentials")
+	t.Setenv("AWS_REGION", "us-east-1")
+	if _, err := fetchSourceToken(context.Background(), &AWSSource{Audience: "a"}); err != nil {
+		t.Fatalf("aws over ECS: %v", err)
+	}
+
+	wantMetadata := []string{
+		"GET /computeMetadata/v1/instance/service-accounts/default/identity",
+		"GET /metadata/identity/oauth2/token",
+		"PUT /latest/api/token",
+		"GET /latest/meta-data/placement/region",
+		"GET /latest/meta-data/iam/security-credentials/",
+		"GET /latest/meta-data/iam/security-credentials/role",
+		"GET /ecs/credentials",
+	}
+	wantInternet := []string{"GET /github", "POST /sts", "POST /sts"}
+	if strings.Join(metadata.paths, ",") != strings.Join(wantMetadata, ",") || strings.Join(internet.paths, ",") != strings.Join(wantInternet, ",") {
+		t.Fatalf("direct: %v\nproxied: %v", metadata.paths, internet.paths)
+	}
+}

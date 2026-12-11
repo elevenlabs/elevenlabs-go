@@ -80,7 +80,7 @@ func (s *AWSSource) Token(ctx context.Context) (string, error) {
 		return "", sourceMisconfigured("AWS_ENDPOINT_URL_STS must be https (plain http only on loopback)")
 	}
 	signSigV4(request, endpointURL, body, credentials, region, time.Now())
-	answer, err := sourceDo(request, s.describe(), "STS")
+	answer, err := sourceDo(internetHTTP, request, s.describe(), "STS")
 	if err != nil {
 		return "", err
 	}
@@ -131,7 +131,7 @@ func (m *awsIMDS) get(path string) (string, error) {
 			return "", sourceMisconfigured("AWS_EC2_METADATA_SERVICE_ENDPOINT is not a URL")
 		}
 		request.Header.Set("X-aws-ec2-metadata-token-ttl-seconds", "300")
-		body, err := sourceDo(request, "aws source", "IMDS session token request")
+		body, err := sourceDo(metadataHTTP, request, "aws source", "IMDS session token request")
 		if err != nil {
 			return "", err
 		}
@@ -142,7 +142,7 @@ func (m *awsIMDS) get(path string) (string, error) {
 		return "", sourceMisconfigured("AWS_EC2_METADATA_SERVICE_ENDPOINT is not a URL")
 	}
 	request.Header.Set("X-aws-ec2-metadata-token", m.token)
-	body, err := sourceDo(request, "aws source", "IMDS "+path)
+	body, err := sourceDo(metadataHTTP, request, "aws source", "IMDS "+path)
 	if err != nil {
 		return "", err
 	}
@@ -179,7 +179,7 @@ func awsResolveCredentials(ctx context.Context, imds *awsIMDS) (awsCredentials, 
 		if authorization != "" {
 			request.Header.Set("Authorization", authorization)
 		}
-		body, err := sourceDo(request, "aws source", "ECS credentials endpoint")
+		body, err := sourceDo(metadataHTTP, request, "aws source", "ECS credentials endpoint")
 		if err != nil {
 			return awsCredentials{}, err
 		}
