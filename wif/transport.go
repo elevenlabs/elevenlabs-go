@@ -43,6 +43,11 @@ func (t *transport) RoundTrip(request *http.Request) (*http.Response, error) {
 		// http.Client's to decide; the token was only ever on our clone of the first request.
 		return t.base.RoundTrip(request)
 	}
+	// A per-call base URL bypasses the check on the client's; the token must never go out in cleartext.
+	if err := requireHTTPSOrLoopback(request.URL.String(), "the request URL"); err != nil {
+		closeRequestBody(request)
+		return nil, err
+	}
 	token, err := t.manager.get(request.Context())
 	if err != nil {
 		closeRequestBody(request)

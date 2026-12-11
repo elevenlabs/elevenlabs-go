@@ -305,3 +305,14 @@ func TestARedirectWithinTheOriginKeepsTheToken(t *testing.T) {
 		t.Fatalf("Authorization %q", header.Get("Authorization"))
 	}
 }
+
+func TestAPerCallPlainHTTPBaseURLOffLoopbackGetsNoToken(t *testing.T) {
+	clearAuthEnv(t)
+	api := newFakeAPI(t)
+	c := client.NewClient(option.WithBaseURL(api.URL), option.WithWorkloadIdentity(credentials(t)))
+	_, err := c.User.Get(context.Background(), &types.GetUserRequest{}, option.WithBaseURL("http://api.example.invalid"))
+	var wifErr *wif.Error
+	if !errors.As(err, &wifErr) || wifErr.Category != wif.CategoryConfigInvalid || api.exchanges.Load() != 0 {
+		t.Fatalf("got %v after %d exchanges", err, api.exchanges.Load())
+	}
+}
