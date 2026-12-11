@@ -236,6 +236,14 @@ func (w *Workflow) Remove(id string) *Workflow {
 			}
 		}
 		g.nodeOrder = order
+		// A new node that reuses the id starts without the removed node's clashes.
+		clashes := g.toolClashes[:0:0]
+		for _, clash := range g.toolClashes {
+			if clash.nodeID != id {
+				clashes = append(clashes, clash)
+			}
+		}
+		g.toolClashes = clashes
 	}
 	edges := g.edges[:0:0]
 	for _, e := range g.edges {
@@ -380,7 +388,7 @@ func toolIDsOf(opts *BuildOptions) map[string]string {
 
 func (w *Workflow) toWire(onWarning func(Issue), toolIDs map[string]string) (map[string]any, error) {
 	g := w.g
-	issues := append(validate(g), unresolvedTools(g, toolIDs)...)
+	issues := append(append(validate(g), toolClashIssues(g)...), unresolvedTools(g, toolIDs)...)
 	var errs []Issue
 	for _, issue := range issues {
 		if issue.Severity == SeverityError {
@@ -444,8 +452,9 @@ func (w *Workflow) toWire(onWarning func(Issue), toolIDs map[string]string) (map
 	}
 
 	nodesWire := map[string]any{}
+	sameToolIDs := endedClashToolNames(g)
 	for _, id := range g.nodeOrder {
-		obj := cloneMap(resolveTools(g, g.nodes[id], toolIDs))
+		obj := cloneMap(resolveTools(g, g.nodes[id], toolIDs, sameToolIDs[id]))
 		obj["position"] = wirejson.Clone(positions[id])
 		uids := edgeOrder(g.loadedOrder[id], outgoing[id])
 		order := make([]any, len(uids))
