@@ -68,6 +68,10 @@ func (s *AWSSource) Token(ctx context.Context) (string, error) {
 	if err != nil {
 		return "", sourceMisconfigured("AWS_ENDPOINT_URL_STS must be https (plain http only on loopback)")
 	}
+	// signSigV4 signs an empty query, so a query here would only produce a signature STS rejects.
+	if endpointURL.RawQuery != "" || endpointURL.ForceQuery {
+		return "", sourceMisconfigured("AWS_ENDPOINT_URL_STS must not have a query")
+	}
 	body := []byte(url.Values{
 		"Action":            {"GetWebIdentityToken"},
 		"Version":           {"2011-06-15"},

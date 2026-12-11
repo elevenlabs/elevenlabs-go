@@ -266,6 +266,10 @@ func TestEnvironmentURLsAreValidatedBeforeAnyRequest(t *testing.T) {
 			"AWS_REGION": "us-east-1", "AWS_ACCESS_KEY_ID": "k", "AWS_SECRET_ACCESS_KEY": "s",
 			"AWS_ENDPOINT_URL_STS": "http://sts.example.com" + port,
 		}, &AWSSource{Audience: "a"}},
+		{"sts endpoint with a query", map[string]string{
+			"AWS_REGION": "us-east-1", "AWS_ACCESS_KEY_ID": "k", "AWS_SECRET_ACCESS_KEY": "s",
+			"AWS_ENDPOINT_URL_STS": server.URL + "/?x=1",
+		}, &AWSSource{Audience: "a"}},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
