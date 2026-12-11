@@ -130,14 +130,18 @@ func closeRequestBody(request *http.Request) {
 	}
 }
 
-// isInvalidWIFToken reads the body of a 401 only, and leaves it readable: reading others would break streams.
+// isInvalidWIFToken reads the body of a 401 only, and leaves all of it readable: reading others would break streams.
 func isInvalidWIFToken(response *http.Response) bool {
 	if response.StatusCode != http.StatusUnauthorized {
 		return false
 	}
-	data, _ := io.ReadAll(io.LimitReader(response.Body, maxUnauthorized))
-	response.Body.Close()
-	response.Body = io.NopCloser(bytes.NewReader(data))
+	// Inspect a bounded prefix only, and hand the caller that prefix followed by whatever was not read.
+	original := response.Body
+	data, _ := io.ReadAll(io.LimitReader(original, maxUnauthorized))
+	response.Body = struct {
+		io.Reader
+		io.Closer
+	}{io.MultiReader(bytes.NewReader(data), original), original}
 	var body struct {
 		Detail json.RawMessage `json:"detail"`
 	}

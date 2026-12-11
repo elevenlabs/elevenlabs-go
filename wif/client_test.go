@@ -385,3 +385,28 @@ func TestAnEnvConfigUsesTheClientsTransportForTheExchange(t *testing.T) {
 		t.Fatalf("through the client's transport: %v", transport.paths)
 	}
 }
+
+func TestALarge401ThatIsNotOursReachesTheCallerWhole(t *testing.T) {
+	clearAuthEnv(t)
+	large := `{"detail":"` + strings.Repeat("x", 100*1024) + `"}`
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/v1/oidc/token" {
+			fmt.Fprint(w, `{"access_token":"at-1","expires_in":3600,"issued_token_type":"x","token_type":"Bearer"}`)
+			return
+		}
+		w.WriteHeader(http.StatusUnauthorized)
+		_, _ = w.Write([]byte(large))
+	}))
+	defer api.Close()
+	options := resolved(option.WithBaseURL(api.URL), option.WithWorkloadIdentity(credentials(t)))
+	request, _ := http.NewRequest(http.MethodGet, api.URL+"/v1/user", nil)
+	response, err := options.HTTPClient.Do(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _ := io.ReadAll(response.Body)
+	response.Body.Close()
+	if response.StatusCode != http.StatusUnauthorized || string(body) != large {
+		t.Fatalf("status %d, %d of %d body bytes", response.StatusCode, len(body), len(large))
+	}
+}
