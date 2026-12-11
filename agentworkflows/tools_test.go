@@ -205,4 +205,56 @@ func TestFromJSONWithToolsSharingAName(t *testing.T) {
 	if got := nodeOf(t, out, "a")["additional_tool_ids"]; !reflect.DeepEqual(got, []any{"tool_9"}) {
 		t.Fatalf("additional_tool_ids = %v", got)
 	}
+
+	// Nor does it come back for a new node that reuses the id.
+	wf.Converse("b", "Second", &agentworkflows.Options{ToolIDs: []string{"tool_b"}})
+	if _, err := wf.Build(ids); err != nil {
+		t.Fatalf("Build after re-adding b: %v", err)
+	}
+}
+
+func TestFromJSONWithToolsLetsAFreedNameBeTakenByTheToolThatClashedWithIt(t *testing.T) {
+	built := agentworkflows.New(nil)
+	built.Converse("a", "First", &agentworkflows.Options{ToolIDs: []string{"tool_a"}}).
+		Converse("b", "Second", &agentworkflows.Options{ToolIDs: []string{"tool_b"}})
+	text, err := built.ToJSONString(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	customer := tool("lookup")
+	wf, err := agentworkflows.FromJSONWithTools(text, map[string]agentworkflows.Tool{"tool_a": tool("lookup"), "tool_b": customer})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids := &agentworkflows.BuildOptions{ToolIDs: map[string]string{"lookup": "tool_9"}}
+	toolIDsOf := func(id string) any {
+		t.Helper()
+		out, err := wf.ToJSON(ids)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return nodeOf(t, out, id)["additional_tool_ids"]
+	}
+
+	// Node "a" drops the first tool, so the name is free for the tool node "b" was loaded with.
+	wf.Node("a").Update(&agentworkflows.Options{ToolIDs: []string{"tool_raw"}})
+	wf.Converse("c", "Third", &agentworkflows.Options{Tools: []agentworkflows.Tool{customer}})
+	// Nodes "b" and "c" now use one tool, so both get its id.
+	for _, id := range []string{"b", "c"} {
+		if got := toolIDsOf(id); !reflect.DeepEqual(got, []any{"tool_9"}) {
+			t.Fatalf("%s additional_tool_ids = %v", id, got)
+		}
+	}
+
+	// Once no node uses the name, node "b" keeps the id it was loaded with.
+	wf.Node("c").Update(&agentworkflows.Options{ToolIDs: []string{"tool_raw"}})
+	if got := toolIDsOf("b"); !reflect.DeepEqual(got, []any{"tool_b"}) {
+		t.Fatalf("b additional_tool_ids = %v", got)
+	}
+
+	// A different tool taking the name still clashes with node "b".
+	wf.Node("c").Update(&agentworkflows.Options{Tools: []agentworkflows.Tool{tool("lookup")}})
+	if _, err := wf.Build(ids); !reflect.DeepEqual(codesOf(t, err), []string{"duplicate_tool_name"}) {
+		t.Fatalf("Build: %v", err)
+	}
 }
