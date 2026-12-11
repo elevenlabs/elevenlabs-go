@@ -218,12 +218,20 @@ func TestA200WithoutScopeIsAccepted(t *testing.T) {
 	}
 }
 
-func TestA200MissingARequiredFieldIsMalformed(t *testing.T) {
-	server := newExchangeServer(t)
-	server.body = func(int32) (int, string) { return 200, `{"access_token":"at","expires_in":60,"token_type":"Bearer"}` }
-	x, _ := testExchanger(t, server, TokenSourceFunc(func(context.Context) (string, error) { return sourceJWS, nil }))
-	_, err := x.exchange(context.Background())
-	wantCategory(t, err, CategoryExchangeUnavailable)
+func TestA200WithAMissingOrNonStringRequiredFieldIsMalformed(t *testing.T) {
+	for _, body := range []string{
+		`{"access_token":"at","expires_in":60,"token_type":"Bearer"}`,
+		`{"access_token":"at","expires_in":60,"issued_token_type":"x","token_type":null}`,
+		`{"access_token":"at","expires_in":60,"issued_token_type":{},"token_type":"Bearer"}`,
+		`{"access_token":"at","expires_in":60,"issued_token_type":"","token_type":"Bearer"}`,
+		`{"access_token":"at","expires_in":60,"issued_token_type":"x","token_type":1}`,
+	} {
+		server := newExchangeServer(t)
+		server.body = func(int32) (int, string) { return 200, body }
+		x, _ := testExchanger(t, server, TokenSourceFunc(func(context.Context) (string, error) { return sourceJWS, nil }))
+		_, err := x.exchange(context.Background())
+		wantCategory(t, err, CategoryExchangeUnavailable)
+	}
 }
 
 func TestASourceTokenTheExchangeEchoesBackIsRedacted(t *testing.T) {

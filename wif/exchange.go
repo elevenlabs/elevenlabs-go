@@ -189,7 +189,8 @@ func parseSuccess(body []byte) (exchangeResult, error) {
 		return exchangeResult{}, malformed
 	}
 	for _, required := range []string{"issued_token_type", "token_type"} {
-		if _, ok := fields[required]; !ok {
+		var value string
+		if json.Unmarshal(fields[required], &value) != nil || value == "" {
 			return exchangeResult{}, malformed
 		}
 	}
