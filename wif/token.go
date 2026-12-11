@@ -127,11 +127,6 @@ func (m *tokenManager) refresh(ctx context.Context, f *flight) {
 		m.mu.Unlock()
 		close(f.done)
 	}()
-	started, err := now()
-	if err != nil {
-		f.err = err
-		return
-	}
 	result, err := m.exchanger.exchange(ctx)
 	if err != nil {
 		f.err = err
@@ -146,7 +141,7 @@ func (m *tokenManager) refresh(ctx context.Context, f *flight) {
 	}
 	m.mu.Lock()
 	m.token = result.accessToken
-	m.expiresAt = started + result.expiresIn
+	m.expiresAt = result.sentAt + result.expiresIn
 	m.lifetime = result.expiresIn
 	m.mu.Unlock()
 	logger().Debug(fmt.Sprintf("ElevenLabs WIF exchange succeeded: scope=%s expires_in=%d", result.scope, int(result.expiresIn)))

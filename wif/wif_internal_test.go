@@ -600,3 +600,29 @@ func TestMetadataRequestsSkipTheProxyAndInternetOnesKeepIt(t *testing.T) {
 		t.Fatalf("direct: %v\nproxied: %v", metadata.paths, internet.paths)
 	}
 }
+
+func TestASlowSourceDoesNotEatIntoTheNewTokensLifetime(t *testing.T) {
+	clearSourceEnv(t)
+	clock := filepath.Join(t.TempDir(), "clock")
+	_ = os.WriteFile(clock, []byte("1000"), 0o600)
+	t.Setenv("ELEVENLABS_TEST_CLOCK_PATH", clock)
+	server := newExchangeServer(t)
+	server.body = func(n int32) (int, string) {
+		return 200, fmt.Sprintf(`{"access_token":"at-%d","expires_in":60,"issued_token_type":"x","token_type":"Bearer"}`, n)
+	}
+	var calls atomic.Int32
+	x, _ := testExchanger(t, server, TokenSourceFunc(func(context.Context) (string, error) {
+		if calls.Add(1) == 1 {
+			_ = os.WriteFile(clock, []byte("1100"), 0o600) // The fetch took longer than the token will live.
+		}
+		return sourceJWS, nil
+	}))
+	manager := newTokenManager(x)
+	token, err := manager.get(context.Background())
+	if err != nil || token != "at-1" || server.exchanges.Load() != 1 {
+		t.Fatalf("got %q after %d exchanges, %v", token, server.exchanges.Load(), err)
+	}
+	if manager.expiresAt != 1160 {
+		t.Fatalf("expires at %v, want the send time plus expires_in", manager.expiresAt)
+	}
+}

@@ -34,6 +34,9 @@ type exchangeResult struct {
 	accessToken string
 	expiresIn   float64
 	scope       string
+	// sentAt is the WIF clock when the successful request was sent, after the source fetch and earlier
+	// attempts; expires_in counts from no earlier than that.
+	sentAt float64
 }
 
 // exchanger POSTs to /v1/oidc/token with the spec's retries. Safe for concurrent use.
@@ -132,6 +135,10 @@ func (x *exchanger) attempt(ctx context.Context) (exchangeResult, error) {
 		return exchangeResult{}, configInvalid("the client base URL is not a URL")
 	}
 	request.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	sentAt, err := now()
+	if err != nil {
+		return exchangeResult{}, err
+	}
 	response, err := x.client.Do(request)
 	if err != nil {
 		return exchangeResult{}, &transientError{exchangeUnavailable(transportFailure(err))}
@@ -145,7 +152,9 @@ func (x *exchanger) attempt(ctx context.Context) (exchangeResult, error) {
 	status := response.StatusCode
 	switch {
 	case status == http.StatusOK:
-		return parseSuccess(body)
+		result, err := parseSuccess(body)
+		result.sentAt = sentAt
+		return result, err
 	case status == http.StatusBadRequest:
 		return exchangeResult{}, rejected(body, subjectToken)
 	case status == http.StatusTooManyRequests:
