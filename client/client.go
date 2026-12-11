@@ -40,9 +40,9 @@ import (
 	userclient "github.com/elevenlabs/elevenlabs-go/user/client"
 	"github.com/elevenlabs/elevenlabs-go/voices/client"
 	"github.com/elevenlabs/elevenlabs-go/webhooks"
+	"github.com/elevenlabs/elevenlabs-go/wif"
 	workspaceclient "github.com/elevenlabs/elevenlabs-go/workspace/client"
 	workspacesclient "github.com/elevenlabs/elevenlabs-go/workspaces/client"
-	"os"
 )
 
 type Client struct {
@@ -91,11 +91,7 @@ type Client struct {
 
 func NewClient(opts ...option.RequestOption) *Client {
 	options := core.NewRequestOptions(opts...)
-	if options.ApiKey == nil {
-		if value := os.Getenv("ELEVENLABS_API_KEY"); value != "" {
-			options.ApiKey = &value
-		}
-	}
+	wif.ResolveAuth(options)
 	return &Client{
 		History:                    history.NewClient(options),
 		TextToSoundEffects:         texttosoundeffects.NewClient(options),

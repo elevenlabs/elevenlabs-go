@@ -53,7 +53,8 @@ speechengine/speech_engine_client.go
 # field to *agentbuilder.AgentsClient (built with agentbuilder.NewAgentsClient, which embeds the
 # generated agents client), so client.Agents has Push and Pull. Those lines, and the import of
 # agentbuilder in place of the generated agents/client package, are the only difference from the
-# generated file. Go cannot change a field's type from another
+# generated file, plus NewClient calling wif.ResolveAuth (below) in place of its ELEVENLABS_API_KEY
+# lookup. Go cannot change a field's type from another
 # file, and Fern has no option yet to rename the generated root client so a hand-written one can
 # take its name. The trade-off: a top-level resource the generator adds later must be merged into
 # this file by hand. TestRootClientWiresEveryResource fails until it is, so the gap cannot pass
@@ -88,3 +89,12 @@ music/client/compose_detailed_parsed_test.go
 # generated file is edited.
 webhooks/verifier.go
 webhooks/verifier_test.go
+
+# Hand-written workload identity federation (spec and parity rules: ~/elevenlabs/sdks/AGENTS.md,
+# matching the Python and TypeScript SDKs): credentials and token sources, the token exchange and
+# cache, and an http.RoundTripper that sends the WIF token, retries once on 401 invalid_wif_token and
+# drops a token a WebSocket server answers with auth_error. The generator has no optional bearer
+# scheme to emit this. client/client.go (frozen above) calls wif.ResolveAuth for the credential
+# precedence, and option.WithWorkloadIdentity sits in its own file of the generated option package.
+wif/
+option/workload_identity.go
