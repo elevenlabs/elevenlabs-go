@@ -86,6 +86,10 @@ func (t *transport) RoundTrip(request *http.Request) (*http.Response, error) {
 	if err != nil {
 		return nil, err
 	}
+	if response.StatusCode == http.StatusSwitchingProtocols {
+		t.watchAuthError(response, token)
+		return response, nil
+	}
 	if isInvalidWIFToken(response) {
 		response.Body.Close()
 		return nil, tokenRejected("the API rejected a fresh token")

@@ -47,6 +47,13 @@ func newFakeAPI(t *testing.T) *fakeAPI {
 			fmt.Fprintf(w, `{"access_token":"at-%d","expires_in":3600,"issued_token_type":"x","token_type":"Bearer"}`, n)
 		case "/v1/speech-to-text/realtime":
 			f.headers <- r.Header.Clone()
+			var n int32
+			_, _ = fmt.Sscanf(r.Header.Get("Authorization"), "Bearer at-%d", &n)
+			if n <= f.rejectUntil.Load() {
+				w.WriteHeader(http.StatusUnauthorized)
+				_, _ = w.Write([]byte(`{"detail":{"status":"invalid_wif_token","message":"expired"}}`))
+				return
+			}
 			conn, err := websocket.Accept(w, r, nil)
 			if err != nil {
 				return
@@ -247,6 +254,21 @@ func TestAnAuthErrorDropsTheTokenSoTheNextConnectExchangesAnew(t *testing.T) {
 	connectRealtime(t, c)
 	if header := <-api.headers; header.Get("Authorization") != "Bearer at-2" || api.exchanges.Load() != 2 {
 		t.Fatalf("second handshake %v after %d exchanges", header.Get("Authorization"), api.exchanges.Load())
+	}
+}
+
+func TestAnAuthErrorAfterAHandshakeRetryStillDropsTheFreshToken(t *testing.T) {
+	clearAuthEnv(t)
+	api := newFakeAPI(t)
+	api.rejectUntil.Store(1) // The handshake with at-1 gets a 401, the retry with at-2 is accepted.
+	api.socketMessage.Store(`{"message_type":"auth_error","error":"You must be authenticated to use this endpoint."}`)
+	c := client.NewClient(option.WithBaseURL(api.URL), option.WithWorkloadIdentity(credentials(t)))
+	connectRealtime(t, c)
+	connectRealtime(t, c)
+	<-api.headers
+	<-api.headers
+	if header := <-api.headers; header.Get("Authorization") != "Bearer at-3" || api.exchanges.Load() != 3 {
+		t.Fatalf("third handshake %v after %d exchanges", header.Get("Authorization"), api.exchanges.Load())
 	}
 }
 
