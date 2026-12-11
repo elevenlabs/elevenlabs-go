@@ -316,3 +316,50 @@ func TestAPerCallPlainHTTPBaseURLOffLoopbackGetsNoToken(t *testing.T) {
 		t.Fatalf("got %v after %d exchanges", err, api.exchanges.Load())
 	}
 }
+
+// --- custom transports
+
+type countingTransport struct {
+	paths []string
+}
+
+func (c *countingTransport) RoundTrip(request *http.Request) (*http.Response, error) {
+	c.paths = append(c.paths, request.URL.Path)
+	return http.DefaultTransport.RoundTrip(request)
+}
+
+func TestTheExchangeUsesTheCallersTransport(t *testing.T) {
+	clearAuthEnv(t)
+	api := newFakeAPI(t)
+	transport := &countingTransport{}
+	options := resolved(option.WithBaseURL(api.URL), option.WithHTTPClient(wif.NewHTTPClient(credentials(t), &http.Client{Transport: transport})))
+	response, err := send(t, options, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	response.Body.Close()
+	if strings.Join(transport.paths, ",") != "/v1/oidc/token,/v1/user" {
+		t.Fatalf("through the caller's transport: %v", transport.paths)
+	}
+}
+
+func TestAnEnvConfigUsesTheClientsTransportForTheExchange(t *testing.T) {
+	clearAuthEnv(t)
+	api := newFakeAPI(t)
+	dir := t.TempDir()
+	_ = os.WriteFile(dir+"/token", []byte(sourceJWS), 0o600)
+	_ = os.WriteFile(dir+"/wif.json", []byte(`{"type":"elevenlabs_workload_identity_federation","version":1,`+
+		`"pool":"urn:elevenlabs-xi:workload_identity_federation:p","resource":"urn:elevenlabs-xi:api_key:k",`+
+		`"token_source":{"type":"file","path":"token"}}`), 0o600)
+	t.Setenv("ELEVENLABS_WIF_CONFIG", dir+"/wif.json")
+	transport := &countingTransport{}
+	options := resolved(option.WithBaseURL(api.URL), option.WithHTTPClient(&http.Client{Transport: transport}))
+	response, err := send(t, options, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	response.Body.Close()
+	if strings.Join(transport.paths, ",") != "/v1/oidc/token,/v1/user" {
+		t.Fatalf("through the client's transport: %v", transport.paths)
+	}
+}

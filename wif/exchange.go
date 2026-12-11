@@ -47,7 +47,9 @@ type exchanger struct {
 	sleep    func(time.Duration)
 }
 
-func newExchanger(baseURL string, credentials *Credentials) *exchanger {
+// newExchanger sends through transport, the one API requests use: reaching the API may need its TLS roots, mTLS,
+// proxy or dialer.
+func newExchanger(baseURL string, credentials *Credentials, transport http.RoundTripper) *exchanger {
 	return &exchanger{
 		url:      strings.TrimRight(baseURL, "/") + "/v1/oidc/token",
 		pool:     credentials.pool,
@@ -55,6 +57,7 @@ func newExchanger(baseURL string, credentials *Credentials) *exchanger {
 		scope:    credentials.scope,
 		source:   credentials.source,
 		client: &http.Client{
+			Transport:     transport,
 			Timeout:       exchangeTimeout,
 			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 		},

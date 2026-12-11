@@ -68,7 +68,7 @@ func testCredentials(t *testing.T, source TokenSource) *Credentials {
 }
 
 func testExchanger(t *testing.T, server *exchangeServer, source TokenSource) (*exchanger, *[]time.Duration) {
-	x := newExchanger(server.URL, testCredentials(t, source))
+	x := newExchanger(server.URL, testCredentials(t, source), http.DefaultTransport)
 	var sleeps []time.Duration
 	x.sleep = func(d time.Duration) { sleeps = append(sleeps, d) }
 	return x, &sleeps

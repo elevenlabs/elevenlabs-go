@@ -85,7 +85,7 @@ func bind(t *transport, baseURL string) *transport {
 	return &transport{
 		credentials: t.credentials,
 		base:        t.base,
-		manager:     newTokenManager(newExchanger(baseURL, t.credentials)),
+		manager:     newTokenManager(newExchanger(baseURL, t.credentials, t.base)),
 	}
 }
 
