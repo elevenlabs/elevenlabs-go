@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"strings"
 	"sync/atomic"
@@ -52,6 +53,8 @@ func newFakeAPI(t *testing.T) *fakeAPI {
 			}
 			_ = conn.Write(r.Context(), websocket.MessageText, []byte(f.socketMessage.Load().(string)))
 			_ = conn.Close(websocket.StatusPolicyViolation, "done")
+		case "/v1/moved":
+			http.Redirect(w, r, r.URL.Query().Get("to"), http.StatusFound)
 		default:
 			f.apiRequests.Add(1)
 			f.headers <- r.Header.Clone()
@@ -256,5 +259,49 @@ func TestASessionThatIsNotRejectedKeepsTheToken(t *testing.T) {
 	<-api.headers
 	if header := <-api.headers; header.Get("Authorization") != "Bearer at-1" || api.exchanges.Load() != 1 {
 		t.Fatalf("second handshake %v after %d exchanges", header.Get("Authorization"), api.exchanges.Load())
+	}
+}
+
+// --- redirects
+
+// The other host name matters: net/http itself strips Authorization only when the host name changes.
+func TestARedirectToAnotherOriginDoesNotGetTheToken(t *testing.T) {
+	var got atomic.Value
+	elsewhere := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got.Store(r.Header.Clone())
+	}))
+	defer elsewhere.Close()
+	clearAuthEnv(t)
+	api := newFakeAPI(t)
+	options := resolved(option.WithBaseURL(api.URL), option.WithWorkloadIdentity(credentials(t)))
+	request, _ := http.NewRequest(http.MethodGet, api.URL+"/v1/moved?to="+url.QueryEscape(strings.Replace(elsewhere.URL, "127.0.0.1", "localhost", 1)+"/landing"), nil)
+	request.Header = options.ToHeader()
+	response, err := options.HTTPClient.Do(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	response.Body.Close()
+	header, _ := got.Load().(http.Header)
+	if header == nil {
+		t.Fatal("the redirect was not followed")
+	}
+	if header.Get("Authorization") != "" {
+		t.Fatalf("the other origin got credentials: Authorization %q", header.Get("Authorization"))
+	}
+}
+
+func TestARedirectWithinTheOriginKeepsTheToken(t *testing.T) {
+	clearAuthEnv(t)
+	api := newFakeAPI(t)
+	options := resolved(option.WithBaseURL(api.URL), option.WithWorkloadIdentity(credentials(t)))
+	request, _ := http.NewRequest(http.MethodGet, api.URL+"/v1/moved?to="+url.QueryEscape(api.URL+"/v1/user"), nil)
+	request.Header = options.ToHeader()
+	response, err := options.HTTPClient.Do(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	response.Body.Close()
+	if header := <-api.headers; header.Get("Authorization") != "Bearer at-1" {
+		t.Fatalf("Authorization %q", header.Get("Authorization"))
 	}
 }

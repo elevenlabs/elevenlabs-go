@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"encoding/json"
 	"io"
+	"net"
 	"net/http"
+	"net/url"
 	"strings"
 )
 
@@ -34,6 +36,12 @@ func (t *transport) RoundTrip(request *http.Request) (*http.Response, error) {
 	if t.manager == nil {
 		closeRequestBody(request)
 		return nil, configInvalid("a workload identity HTTP client works only through client.NewClient")
+	}
+	if !sameOriginAsFirstHop(request) {
+		// http.Client strips Authorization on a cross-host redirect, but sends every hop through this transport:
+		// adding the token here would hand it to whatever host the redirect names. The hop's own headers are
+		// http.Client's to decide; the token was only ever on our clone of the first request.
+		return t.base.RoundTrip(request)
 	}
 	token, err := t.manager.get(request.Context())
 	if err != nil {
@@ -87,6 +95,24 @@ func withToken(request *http.Request, body io.ReadCloser, token string) *http.Re
 	out.Header.Del("xi-api-key")
 	out.Header.Set("Authorization", "Bearer "+token)
 	return out
+}
+
+// sameOriginAsFirstHop is true for a request http.Client did not create from a redirect, and for a redirect hop
+// with the scheme, host and port of the request that started the chain.
+func sameOriginAsFirstHop(request *http.Request) bool {
+	first := request
+	for first.Response != nil && first.Response.Request != nil {
+		first = first.Response.Request
+	}
+	return first == request || (request.URL.Scheme == first.URL.Scheme && canonicalHost(request.URL) == canonicalHost(first.URL))
+}
+
+func canonicalHost(u *url.URL) string {
+	host, port := strings.ToLower(u.Hostname()), u.Port()
+	if port == "" {
+		port = map[string]string{"http": "80", "https": "443"}[u.Scheme]
+	}
+	return net.JoinHostPort(host, port)
 }
 
 func closeRequestBody(request *http.Request) {
