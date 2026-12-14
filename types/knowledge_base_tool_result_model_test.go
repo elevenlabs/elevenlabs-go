@@ -10,7 +10,15 @@ func TestKnowledgeBaseToolResultModelRoundTrip(t *testing.T) {
   "result_type": "knowledge_base_success",
   "status": "success",
   "chunk_count": 123,
-  "message": "value"
+  "message": "value",
+  "entries": [
+    {
+      "type": "document",
+      "document_id": "value",
+      "content": "value",
+      "truncated": true
+    }
+  ]
 }`
 	assertRoundTrip(t, wire, new(KnowledgeBaseToolResultModel))
 }
@@ -21,7 +29,15 @@ func TestKnowledgeBaseToolResultModelRoundTrip2(t *testing.T) {
   "result_type": "knowledge_base_success",
   "status": "success",
   "chunk_count": 123,
-  "message": "value"
+  "message": "value",
+  "entries": [
+    {
+      "type": "document",
+      "document_id": "value",
+      "content": "value",
+      "truncated": true
+    }
+  ]
 }`
 	assertRoundTrip(t, wire, new(KnowledgeBaseToolResultModel))
 }

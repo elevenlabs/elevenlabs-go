@@ -25,6 +25,7 @@ func TestConversationConfigClientOverrideConfigInputRoundTrip(t *testing.T) {
     "speed": true,
     "similarity_boost": true,
     "clone_strength": true,
+    "gain_db": true,
     "pronunciation_dictionary_locators": true
   },
   "conversation": {

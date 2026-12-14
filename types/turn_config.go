@@ -23,7 +23,7 @@ type TurnConfig struct {
 	RetranscribeOnTurnTimeout *bool `json:"retranscribe_on_turn_timeout,omitempty" xml:"retranscribe_on_turn_timeout,omitempty"`
 	// Version of the turn detection model to use.
 	TurnModel *TurnModel `json:"turn_model,omitempty" xml:"turn_model,omitempty"`
-	// List of terms that should not trigger an interruption when spoken by the user (e.g. 'gotcha', 'understood'). Uses case-insensitive exact matching.
+	// Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing "okay" and "got it" matches "Okay, got it."
 	InterruptionIgnoreTerms []string `json:"interruption_ignore_terms,omitempty" xml:"interruption_ignore_terms,omitempty"`
 	// Language codes for which preset ignore-term categories have been activated. Stored explicitly so display is not inferred from term overlap.
 	InterruptionIgnoreTermLanguages []string `json:"interruption_ignore_term_languages,omitempty" xml:"interruption_ignore_term_languages,omitempty"`

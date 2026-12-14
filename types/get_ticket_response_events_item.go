@@ -17,6 +17,7 @@ type GetTicketResponseEventsItem struct {
 	SubjectChanged           *TicketSubjectChangedEventResponse
 	SubscribersChanged       *TicketSubscribersChangedEventResponse
 	TagIdsChanged            *TicketTagIdsChangedEventResponse
+	TicketArchived           *TicketArchivedEventResponse
 	TicketCreated            *TicketCreatedEventResponse
 	TicketDeleted            *TicketDeletedEventResponse
 }
@@ -109,6 +110,16 @@ func (g *GetTicketResponseEventsItem) GetTagIdsChanged() *TicketTagIdsChangedEve
 		return nil
 	}
 	return g.TagIdsChanged
+}
+
+func (g *GetTicketResponseEventsItem) GetTicketArchived() *TicketArchivedEventResponse {
+	if g == nil {
+		return nil
+	}
+	if g.TicketArchived == nil {
+		return nil
+	}
+	return g.TicketArchived
 }
 
 func (g *GetTicketResponseEventsItem) GetTicketCreated() *TicketCreatedEventResponse {
@@ -204,6 +215,12 @@ func (g *GetTicketResponseEventsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		g.TagIdsChanged = value
+	case "ticket_archived":
+		value := new(TicketArchivedEventResponse)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		g.TicketArchived = value
 	case "ticket_created":
 		value := new(TicketCreatedEventResponse)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -251,6 +268,9 @@ func (g GetTicketResponseEventsItem) MarshalJSON() ([]byte, error) {
 	if g.TagIdsChanged != nil {
 		return internal.MarshalJSONWithDiscriminant(g.TagIdsChanged, "type", "tag_ids_changed")
 	}
+	if g.TicketArchived != nil {
+		return internal.MarshalJSONWithDiscriminant(g.TicketArchived, "type", "ticket_archived")
+	}
 	if g.TicketCreated != nil {
 		return internal.MarshalJSONWithDiscriminant(g.TicketCreated, "type", "ticket_created")
 	}
@@ -270,6 +290,7 @@ type GetTicketResponseEventsItemVisitor interface {
 	VisitSubjectChanged(*TicketSubjectChangedEventResponse) error
 	VisitSubscribersChanged(*TicketSubscribersChangedEventResponse) error
 	VisitTagIdsChanged(*TicketTagIdsChangedEventResponse) error
+	VisitTicketArchived(*TicketArchivedEventResponse) error
 	VisitTicketCreated(*TicketCreatedEventResponse) error
 	VisitTicketDeleted(*TicketDeletedEventResponse) error
 }
@@ -301,6 +322,9 @@ func (g *GetTicketResponseEventsItem) Accept(visitor GetTicketResponseEventsItem
 	}
 	if g.TagIdsChanged != nil {
 		return visitor.VisitTagIdsChanged(g.TagIdsChanged)
+	}
+	if g.TicketArchived != nil {
+		return visitor.VisitTicketArchived(g.TicketArchived)
 	}
 	if g.TicketCreated != nil {
 		return visitor.VisitTicketCreated(g.TicketCreated)
@@ -342,6 +366,9 @@ func (g *GetTicketResponseEventsItem) validate() error {
 	}
 	if g.TagIdsChanged != nil {
 		fields = append(fields, "tag_ids_changed")
+	}
+	if g.TicketArchived != nil {
+		fields = append(fields, "ticket_archived")
 	}
 	if g.TicketCreated != nil {
 		fields = append(fields, "ticket_created")

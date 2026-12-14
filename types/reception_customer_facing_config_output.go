@@ -43,7 +43,7 @@ type ReceptionCustomerFacingConfigOutput struct {
 	TransferRules []*ReceptionTransferRule `json:"transfer_rules,omitempty" xml:"transfer_rules,omitempty" maxItems:"100"`
 	// Show the business's own number, rather than the caller's, as the caller ID on transferred calls.
 	HideCallerNumberOnTransfers *bool `json:"hide_caller_number_on_transfers,omitempty" xml:"hide_caller_number_on_transfers,omitempty"`
-	// Keep recording after a call is transferred and add that audio to the call recording.
+	// Legacy per-receptionist switch for recording after a transfer, superseded by the workspace's agent-info record_after_transfers. Only read to seed that setting for agent info saved before it existed; changing it here has no effect.
 	RecordAfterTransfers *bool `json:"record_after_transfers,omitempty" xml:"record_after_transfers,omitempty"`
 	// Standard operating procedures (SOPs) this agent can run on calls.
 	Procedures []*ReceptionProcedure `json:"procedures,omitempty" xml:"procedures,omitempty" maxItems:"20"`

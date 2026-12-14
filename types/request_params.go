@@ -694,6 +694,15 @@ func (p *ListEnvironmentVariablesRequest) SetType(type_ *ListEnvironmentVariable
 	p.Type = type_
 }
 
+// DeleteV1SupportTicketsByTicketIdRequest holds the optional parameters for the API request.
+type DeleteV1SupportTicketsByTicketIdRequest struct {
+	TicketId string `json:"-" url:"-"`
+}
+
+func (p *DeleteV1SupportTicketsByTicketIdRequest) SetTicketId(ticketId string) {
+	p.TicketId = ticketId
+}
+
 // ListAssetsRequest holds the optional parameters for the API request.
 type ListAssetsRequest struct {
 	PageSize *int    `json:"-" url:"page_size,omitempty"`

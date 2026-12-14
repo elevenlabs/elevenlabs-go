@@ -18,6 +18,7 @@ type SpeechToTextConnectRequest struct {
 	Token                    *string
 	AudioFormat              *string
 	NumChannels              *int
+	UseMultiChannel          *bool
 	LanguageCode             *string
 	SecondaryLanguages       []string
 	CommitStrategy           *types.SpeechToTextRealtimeCommitStrategy
@@ -55,6 +56,7 @@ func (c *Client) Realtime(ctx context.Context, request *SpeechToTextConnectReque
 	internal.AddWebSocketQuery(query, "token", request.Token)
 	internal.AddWebSocketQuery(query, "audio_format", request.AudioFormat)
 	internal.AddWebSocketQuery(query, "num_channels", request.NumChannels)
+	internal.AddWebSocketQuery(query, "use_multi_channel", request.UseMultiChannel)
 	internal.AddWebSocketQuery(query, "language_code", request.LanguageCode)
 	internal.AddWebSocketQuery(query, "secondary_languages", request.SecondaryLanguages)
 	internal.AddWebSocketQuery(query, "commit_strategy", request.CommitStrategy)
@@ -95,8 +97,8 @@ func (c *Client) Realtime(ctx context.Context, request *SpeechToTextConnectReque
 			for _, platformHeader := range [][2]string{
 				{"X-Fern-Language", "Go"},
 				{"X-Fern-SDK-Name", "github.com/elevenlabs/elevenlabs-go"},
-				{"X-Fern-SDK-Version", "v1.2.0"},
-				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.2.0"},
+				{"X-Fern-SDK-Version", "v1.3.0"},
+				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.3.0"},
 			} {
 				if header.Get(platformHeader[0]) == "" {
 					header.Set(platformHeader[0], platformHeader[1])

@@ -17,6 +17,7 @@ type SupportedVoice struct {
 	Speed                    *float64        `json:"speed,omitempty" xml:"speed,omitempty" min:"0.7" max:"1.2"`
 	SimilarityBoost          *float64        `json:"similarity_boost,omitempty" xml:"similarity_boost,omitempty" min:"0" max:"1"`
 	CloneStrength            *float64        `json:"clone_strength,omitempty" xml:"clone_strength,omitempty" min:"0" max:"1"`
+	GainDb                   *float64        `json:"gain_db,omitempty" xml:"gain_db,omitempty" min:"-12" max:"12"`
 	extraProperties          map[string]interface{}
 }
 
@@ -90,6 +91,13 @@ func (s *SupportedVoice) GetCloneStrength() (value *float64) {
 	return s.CloneStrength
 }
 
+func (s *SupportedVoice) GetGainDb() (value *float64) {
+	if s == nil {
+		return
+	}
+	return s.GainDb
+}
+
 func (s *SupportedVoice) SetLabel(label string) {
 	s.Label = label
 }
@@ -128,6 +136,10 @@ func (s *SupportedVoice) SetSimilarityBoost(similarityBoost *float64) {
 
 func (s *SupportedVoice) SetCloneStrength(cloneStrength *float64) {
 	s.CloneStrength = cloneStrength
+}
+
+func (s *SupportedVoice) SetGainDb(gainDb *float64) {
+	s.GainDb = gainDb
 }
 
 func (s *SupportedVoice) GetExtraProperties() map[string]interface{} {

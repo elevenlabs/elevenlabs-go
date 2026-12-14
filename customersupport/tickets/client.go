@@ -76,9 +76,3 @@ func (c *Client) Update(ctx context.Context, ticketId string, request *customers
 	}
 	return response.Body, nil
 }
-
-// Delete ticket
-func (c *Client) Delete(ctx context.Context, ticketId string, opts ...option.RequestOption) error {
-	_, err := c.WithRawResponse.Delete(ctx, ticketId, opts...)
-	return err
-}

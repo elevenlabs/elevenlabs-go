@@ -23,6 +23,8 @@ type BodyComposeMusicWithADetailedResponseV1MusicDetailedPost struct {
 	ForceInstrumental *bool `json:"force_instrumental,omitempty" xml:"force_instrumental,omitempty"`
 	// The ID of the finetune to use for the generation
 	FinetuneId *string `json:"finetune_id,omitempty" xml:"finetune_id,omitempty" maxLength:"100"`
+	// How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+	FinetuneStrength *float64 `json:"finetune_strength,omitempty" xml:"finetune_strength,omitempty" max:"1"`
 	// Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
 	RespectSectionsDurations *bool `json:"respect_sections_durations,omitempty" xml:"respect_sections_durations,omitempty"`
 	// Whether to store the generated song for inpainting.
@@ -98,6 +100,13 @@ func (b *BodyComposeMusicWithADetailedResponseV1MusicDetailedPost) GetFinetuneId
 	return b.FinetuneId
 }
 
+func (b *BodyComposeMusicWithADetailedResponseV1MusicDetailedPost) GetFinetuneStrength() (value *float64) {
+	if b == nil {
+		return
+	}
+	return b.FinetuneStrength
+}
+
 func (b *BodyComposeMusicWithADetailedResponseV1MusicDetailedPost) GetRespectSectionsDurations() (value *bool) {
 	if b == nil {
 		return
@@ -167,6 +176,10 @@ func (b *BodyComposeMusicWithADetailedResponseV1MusicDetailedPost) SetForceInstr
 
 func (b *BodyComposeMusicWithADetailedResponseV1MusicDetailedPost) SetFinetuneId(finetuneId *string) {
 	b.FinetuneId = finetuneId
+}
+
+func (b *BodyComposeMusicWithADetailedResponseV1MusicDetailedPost) SetFinetuneStrength(finetuneStrength *float64) {
+	b.FinetuneStrength = finetuneStrength
 }
 
 func (b *BodyComposeMusicWithADetailedResponseV1MusicDetailedPost) SetRespectSectionsDurations(respectSectionsDurations *bool) {

@@ -20,6 +20,8 @@ type TtsConversationalConfigOverrideConfig struct {
 	SimilarityBoost *bool `json:"similarity_boost,omitempty" xml:"similarity_boost,omitempty"`
 	// Whether to allow overriding the clone_strength field.
 	CloneStrength *bool `json:"clone_strength,omitempty" xml:"clone_strength,omitempty"`
+	// Whether to allow overriding the gain_db field.
+	GainDb *bool `json:"gain_db,omitempty" xml:"gain_db,omitempty"`
 	// Whether to allow overriding the pronunciation_dictionary_locators field.
 	PronunciationDictionaryLocators *bool `json:"pronunciation_dictionary_locators,omitempty" xml:"pronunciation_dictionary_locators,omitempty"`
 	extraProperties                 map[string]interface{}
@@ -74,6 +76,13 @@ func (t *TtsConversationalConfigOverrideConfig) GetCloneStrength() (value *bool)
 	return t.CloneStrength
 }
 
+func (t *TtsConversationalConfigOverrideConfig) GetGainDb() (value *bool) {
+	if t == nil {
+		return
+	}
+	return t.GainDb
+}
+
 func (t *TtsConversationalConfigOverrideConfig) GetPronunciationDictionaryLocators() (value *bool) {
 	if t == nil {
 		return
@@ -107,6 +116,10 @@ func (t *TtsConversationalConfigOverrideConfig) SetSimilarityBoost(similarityBoo
 
 func (t *TtsConversationalConfigOverrideConfig) SetCloneStrength(cloneStrength *bool) {
 	t.CloneStrength = cloneStrength
+}
+
+func (t *TtsConversationalConfigOverrideConfig) SetGainDb(gainDb *bool) {
+	t.GainDb = gainDb
 }
 
 func (t *TtsConversationalConfigOverrideConfig) SetPronunciationDictionaryLocators(pronunciationDictionaryLocators *bool) {

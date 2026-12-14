@@ -20,6 +20,8 @@ type SpeechEngineResponse struct {
 	Privacy      *PrivacyConfigOutput           `json:"privacy" xml:"privacy" required:"true"`
 	CallLimits   *AgentCallLimits               `json:"call_limits" xml:"call_limits" required:"true"`
 	Auth         *SpeechEngineAuthConfig        `json:"auth" xml:"auth" required:"true"`
+	// Public verification metadata for authenticating inbound Speech Engine connections from ElevenLabs.
+	UpstreamAuth *SpeechEngineUpstreamAuthConfig `json:"upstream_auth,omitempty" xml:"upstream_auth,omitempty"`
 	// ISO language code used by the speech engine (e.g. 'en')
 	Language string `json:"language" xml:"language" required:"true"`
 	// Time in seconds to wait for the upstream speech engine endpoint to respond before the attempt is abandoned and retried. Must be between 2 and 15 seconds.
@@ -110,6 +112,13 @@ func (s *SpeechEngineResponse) GetAuth() (value *SpeechEngineAuthConfig) {
 	return s.Auth
 }
 
+func (s *SpeechEngineResponse) GetUpstreamAuth() (value *SpeechEngineUpstreamAuthConfig) {
+	if s == nil {
+		return
+	}
+	return s.UpstreamAuth
+}
+
 func (s *SpeechEngineResponse) GetLanguage() (value string) {
 	if s == nil {
 		return
@@ -194,6 +203,10 @@ func (s *SpeechEngineResponse) SetCallLimits(callLimits *AgentCallLimits) {
 
 func (s *SpeechEngineResponse) SetAuth(auth *SpeechEngineAuthConfig) {
 	s.Auth = auth
+}
+
+func (s *SpeechEngineResponse) SetUpstreamAuth(upstreamAuth *SpeechEngineUpstreamAuthConfig) {
+	s.UpstreamAuth = upstreamAuth
 }
 
 func (s *SpeechEngineResponse) SetLanguage(language string) {

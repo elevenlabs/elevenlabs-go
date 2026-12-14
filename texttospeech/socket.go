@@ -70,8 +70,8 @@ func (c *Client) Realtime(ctx context.Context, request *TextToSpeechConnectReque
 			for _, platformHeader := range [][2]string{
 				{"X-Fern-Language", "Go"},
 				{"X-Fern-SDK-Name", "github.com/elevenlabs/elevenlabs-go"},
-				{"X-Fern-SDK-Version", "v1.2.0"},
-				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.2.0"},
+				{"X-Fern-SDK-Version", "v1.3.0"},
+				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.3.0"},
 			} {
 				if header.Get(platformHeader[0]) == "" {
 					header.Set(platformHeader[0], platformHeader[1])

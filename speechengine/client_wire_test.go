@@ -207,7 +207,8 @@ func TestCreateWire(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -223,6 +224,7 @@ func TestCreateWire(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {
@@ -324,6 +326,18 @@ func TestCreateWire(t *testing.T) {
   "auth": {
     "enable_auth": true
   },
+  "upstream_auth": {
+    "issuer": "value",
+    "keys": [
+      {
+        "kid": "value",
+        "kty": "AKP",
+        "alg": "ML-DSA-44",
+        "use": "sig",
+        "pub": "value"
+      }
+    ]
+  },
   "language": "value",
   "cascade_timeout_seconds": 9.99,
   "tags": [
@@ -383,7 +397,8 @@ func TestCreateWire(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -399,6 +414,7 @@ func TestCreateWire(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {
@@ -550,7 +566,8 @@ func TestCreateWire(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -566,6 +583,7 @@ func TestCreateWire(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {
@@ -666,6 +684,18 @@ func TestCreateWire(t *testing.T) {
   },
   "auth": {
     "enable_auth": true
+  },
+  "upstream_auth": {
+    "issuer": "value",
+    "keys": [
+      {
+        "kid": "value",
+        "kty": "AKP",
+        "alg": "ML-DSA-44",
+        "use": "sig",
+        "pub": "value"
+      }
+    ]
   },
   "language": "value",
   "cascade_timeout_seconds": 9.99,
@@ -721,7 +751,8 @@ func TestCreateWire(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -737,6 +768,7 @@ func TestCreateWire(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {
@@ -837,6 +869,18 @@ func TestCreateWire(t *testing.T) {
   },
   "auth": {
     "enable_auth": true
+  },
+  "upstream_auth": {
+    "issuer": "value",
+    "keys": [
+      {
+        "kid": "value",
+        "kty": "AKP",
+        "alg": "ML-DSA-44",
+        "use": "sig",
+        "pub": "value"
+      }
+    ]
   },
   "language": "value",
   "cascade_timeout_seconds": 9.99,
@@ -930,7 +974,8 @@ func TestCreateWireError422(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -946,6 +991,7 @@ func TestCreateWireError422(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {
@@ -1105,7 +1151,8 @@ func TestGetWire(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -1121,6 +1168,7 @@ func TestGetWire(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {
@@ -1221,6 +1269,18 @@ func TestGetWire(t *testing.T) {
   },
   "auth": {
     "enable_auth": true
+  },
+  "upstream_auth": {
+    "issuer": "value",
+    "keys": [
+      {
+        "kid": "value",
+        "kty": "AKP",
+        "alg": "ML-DSA-44",
+        "use": "sig",
+        "pub": "value"
+      }
+    ]
   },
   "language": "value",
   "cascade_timeout_seconds": 9.99,
@@ -1289,7 +1349,8 @@ func TestGetWire(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -1305,6 +1366,7 @@ func TestGetWire(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {
@@ -1405,6 +1467,18 @@ func TestGetWire(t *testing.T) {
   },
   "auth": {
     "enable_auth": true
+  },
+  "upstream_auth": {
+    "issuer": "value",
+    "keys": [
+      {
+        "kid": "value",
+        "kty": "AKP",
+        "alg": "ML-DSA-44",
+        "use": "sig",
+        "pub": "value"
+      }
+    ]
   },
   "language": "value",
   "cascade_timeout_seconds": 9.99,
@@ -1460,7 +1534,8 @@ func TestGetWire(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -1476,6 +1551,7 @@ func TestGetWire(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {
@@ -1576,6 +1652,18 @@ func TestGetWire(t *testing.T) {
   },
   "auth": {
     "enable_auth": true
+  },
+  "upstream_auth": {
+    "issuer": "value",
+    "keys": [
+      {
+        "kid": "value",
+        "kty": "AKP",
+        "alg": "ML-DSA-44",
+        "use": "sig",
+        "pub": "value"
+      }
+    ]
   },
   "language": "value",
   "cascade_timeout_seconds": 9.99,
@@ -1678,7 +1766,8 @@ func TestUpdateWire(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -1694,6 +1783,7 @@ func TestUpdateWire(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {
@@ -1795,6 +1885,18 @@ func TestUpdateWire(t *testing.T) {
   "auth": {
     "enable_auth": true
   },
+  "upstream_auth": {
+    "issuer": "value",
+    "keys": [
+      {
+        "kid": "value",
+        "kty": "AKP",
+        "alg": "ML-DSA-44",
+        "use": "sig",
+        "pub": "value"
+      }
+    ]
+  },
   "language": "value",
   "cascade_timeout_seconds": 9.99,
   "tags": [
@@ -1855,7 +1957,8 @@ func TestUpdateWire(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -1871,6 +1974,7 @@ func TestUpdateWire(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {
@@ -2022,7 +2126,8 @@ func TestUpdateWire(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -2038,6 +2143,7 @@ func TestUpdateWire(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {
@@ -2138,6 +2244,18 @@ func TestUpdateWire(t *testing.T) {
   },
   "auth": {
     "enable_auth": true
+  },
+  "upstream_auth": {
+    "issuer": "value",
+    "keys": [
+      {
+        "kid": "value",
+        "kty": "AKP",
+        "alg": "ML-DSA-44",
+        "use": "sig",
+        "pub": "value"
+      }
+    ]
   },
   "language": "value",
   "cascade_timeout_seconds": 9.99,
@@ -2193,7 +2311,8 @@ func TestUpdateWire(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -2209,6 +2328,7 @@ func TestUpdateWire(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {
@@ -2309,6 +2429,18 @@ func TestUpdateWire(t *testing.T) {
   },
   "auth": {
     "enable_auth": true
+  },
+  "upstream_auth": {
+    "issuer": "value",
+    "keys": [
+      {
+        "kid": "value",
+        "kty": "AKP",
+        "alg": "ML-DSA-44",
+        "use": "sig",
+        "pub": "value"
+      }
+    ]
   },
   "language": "value",
   "cascade_timeout_seconds": 9.99,
@@ -2403,7 +2535,8 @@ func TestUpdateWireError422(t *testing.T) {
         "stability": 0.5,
         "speed": 1.2,
         "similarity_boost": 0.5,
-        "clone_strength": 0.5
+        "clone_strength": 0.5,
+        "gain_db": 9.99
       }
     ],
     "expressive_mode": true,
@@ -2419,6 +2552,7 @@ func TestUpdateWireError422(t *testing.T) {
     "speed": 1.2,
     "similarity_boost": 0.5,
     "clone_strength": 0.5,
+    "gain_db": 9.99,
     "text_normalisation_type": "system_prompt",
     "pronunciation_dictionary_locators": [
       {

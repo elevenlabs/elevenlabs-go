@@ -49,6 +49,7 @@ func TestBodyStreamComposedMusicV1MusicStreamPostRoundTrip(t *testing.T) {
   "seed": 123,
   "force_instrumental": true,
   "finetune_id": "value",
+  "finetune_strength": 0.5,
   "store_for_inpainting": true
 }`
 	assertRoundTrip(t, wire, new(BodyStreamComposedMusicV1MusicStreamPost))

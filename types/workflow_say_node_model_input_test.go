@@ -71,7 +71,8 @@ func TestWorkflowSayNodeModelInputRoundTrip(t *testing.T) {
           "stability": 0.5,
           "speed": 1.2,
           "similarity_boost": 0.5,
-          "clone_strength": 0.5
+          "clone_strength": 0.5,
+          "gain_db": 9.99
         }
       ],
       "expressive_mode": true,
@@ -87,6 +88,7 @@ func TestWorkflowSayNodeModelInputRoundTrip(t *testing.T) {
       "speed": 9.99,
       "similarity_boost": 9.99,
       "clone_strength": 9.99,
+      "gain_db": 9.99,
       "text_normalisation_type": "system_prompt",
       "pronunciation_dictionary_locators": [
         {
@@ -163,13 +165,15 @@ func TestWorkflowSayNodeModelInputRoundTrip(t *testing.T) {
                 "stability": 0.5,
                 "speed": 1.2,
                 "similarity_boost": 0.5,
-                "clone_strength": 0.5
+                "clone_strength": 0.5,
+                "gain_db": 9.99
               }
             ],
             "stability": 9.99,
             "speed": 9.99,
             "similarity_boost": 9.99,
             "clone_strength": 9.99,
+            "gain_db": 9.99,
             "pronunciation_dictionary_locators": [
               {
                 "pronunciation_dictionary_id": "value",
@@ -501,7 +505,8 @@ func TestWorkflowSayNodeModelInputRoundTrip(t *testing.T) {
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -552,7 +557,8 @@ func TestWorkflowSayNodeModelInputRoundTrip(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -570,7 +576,8 @@ func TestWorkflowSayNodeModelInputRoundTrip(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -603,7 +610,8 @@ func TestWorkflowSayNodeModelInputRoundTrip(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -635,7 +643,8 @@ func TestWorkflowSayNodeModelInputRoundTrip(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -664,7 +673,8 @@ func TestWorkflowSayNodeModelInputRoundTrip(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -696,7 +706,8 @@ func TestWorkflowSayNodeModelInputRoundTrip(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",

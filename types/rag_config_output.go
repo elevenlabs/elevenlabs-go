@@ -21,7 +21,9 @@ type RagConfigOutput struct {
 	QueryRewritePromptOverride *string `json:"query_rewrite_prompt_override,omitempty" xml:"query_rewrite_prompt_override,omitempty" maxLength:"1000" minLength:"1"`
 	// When set, the agent uses the knowledge_base tool instead of the legacy knowledge_base_rag tool. None means the agent is not opted in.
 	KnowledgeBaseToolInfo *KnowledgeBaseToolInfo `json:"knowledge_base_tool_info,omitempty" xml:"knowledge_base_tool_info,omitempty"`
-	extraProperties       map[string]interface{}
+	// When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.
+	IncludeSourceUrls *bool `json:"include_source_urls,omitempty" xml:"include_source_urls,omitempty"`
+	extraProperties   map[string]interface{}
 }
 
 func (r *RagConfigOutput) GetEnabled() (value *bool) {
@@ -80,6 +82,13 @@ func (r *RagConfigOutput) GetKnowledgeBaseToolInfo() (value *KnowledgeBaseToolIn
 	return r.KnowledgeBaseToolInfo
 }
 
+func (r *RagConfigOutput) GetIncludeSourceUrls() (value *bool) {
+	if r == nil {
+		return
+	}
+	return r.IncludeSourceUrls
+}
+
 func (r *RagConfigOutput) SetEnabled(enabled *bool) {
 	r.Enabled = enabled
 }
@@ -110,6 +119,10 @@ func (r *RagConfigOutput) SetQueryRewritePromptOverride(queryRewritePromptOverri
 
 func (r *RagConfigOutput) SetKnowledgeBaseToolInfo(knowledgeBaseToolInfo *KnowledgeBaseToolInfo) {
 	r.KnowledgeBaseToolInfo = knowledgeBaseToolInfo
+}
+
+func (r *RagConfigOutput) SetIncludeSourceUrls(includeSourceUrls *bool) {
+	r.IncludeSourceUrls = includeSourceUrls
 }
 
 func (r *RagConfigOutput) GetExtraProperties() map[string]interface{} {

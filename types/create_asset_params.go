@@ -6,7 +6,7 @@ import (
 )
 
 type CreateAssetParams struct {
-	// Whether to offer an available_hours timezone, set from the workspace's enable_per_resource_timezones.
+	// Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones.
 	PerResourceTimezones *bool `json:"per_resource_timezones,omitempty" xml:"per_resource_timezones,omitempty"`
 	extraProperties      map[string]interface{}
 }

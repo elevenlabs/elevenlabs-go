@@ -40,7 +40,7 @@ type ReceptionCustomerFacingConfigPatch struct {
 	EnablePlayKeypadTouchToneTool *bool `json:"enable_play_keypad_touch_tone_tool,omitempty" xml:"enable_play_keypad_touch_tone_tool,omitempty"`
 	// Show the business's own number, rather than the caller's, as the caller ID on transferred calls.
 	HideCallerNumberOnTransfers *bool `json:"hide_caller_number_on_transfers,omitempty" xml:"hide_caller_number_on_transfers,omitempty"`
-	// Keep recording after a call is transferred and add that audio to the call recording.
+	// Legacy per-receptionist switch for recording after a transfer, superseded by the workspace's agent-info record_after_transfers. Only read to seed that setting for agent info saved before it existed; changing it here has no effect.
 	RecordAfterTransfers *bool `json:"record_after_transfers,omitempty" xml:"record_after_transfers,omitempty"`
 	// When enabled, the receptionist may only look up or modify appointments and client records tied to the caller's verified phone number.
 	EnableSecureMode *bool `json:"enable_secure_mode,omitempty" xml:"enable_secure_mode,omitempty"`

@@ -65,7 +65,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
           "stability": 0.5,
           "speed": 1.2,
           "similarity_boost": 0.5,
-          "clone_strength": 0.5
+          "clone_strength": 0.5,
+          "gain_db": 9.99
         }
       ],
       "expressive_mode": true,
@@ -81,6 +82,7 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
       "speed": 1.2,
       "similarity_boost": 0.5,
       "clone_strength": 0.5,
+      "gain_db": 9.99,
       "text_normalisation_type": "system_prompt",
       "pronunciation_dictionary_locators": [
         {
@@ -158,13 +160,15 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
                 "stability": 0.5,
                 "speed": 1.2,
                 "similarity_boost": 0.5,
-                "clone_strength": 0.5
+                "clone_strength": 0.5,
+                "gain_db": 9.99
               }
             ],
             "stability": 9.99,
             "speed": 9.99,
             "similarity_boost": 9.99,
             "clone_strength": 9.99,
+            "gain_db": 9.99,
             "pronunciation_dictionary_locators": [
               {
                 "pronunciation_dictionary_id": "value",
@@ -261,7 +265,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -293,7 +298,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -306,7 +312,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
           "execution_mode": "immediate",
           "timeout_secs": 123,
           "description": "value"
-        }
+        },
+        "pre_tool_speech": "force"
       },
       "prompt": {
         "prompt": "value",
@@ -569,7 +576,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -620,7 +628,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -638,7 +647,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -671,7 +681,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -703,7 +714,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -732,7 +744,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -764,7 +777,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -1092,7 +1106,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
         "is_system_provided": true,
         "dynamic_variable": "value",
         "allowed_values": {
-          "dynamic_variable": "value"
+          "dynamic_variable": "value",
+          "skip_if_missing": true
         },
         "allowed_values_dynamic_variable": "value",
         "constant_value": "value",
@@ -1146,6 +1161,7 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
           "speed": true,
           "similarity_boost": true,
           "clone_strength": true,
+          "gain_db": true,
           "pronunciation_dictionary_locators": true
         },
         "conversation": {
@@ -1187,6 +1203,8 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
         "transcript_format": "json",
         "include_envelope": true,
         "exclude_transcript": true,
+        "lite_payload": true,
+        "audio_as_url": true,
         "send_audio": true
       }
     },
@@ -1205,6 +1223,12 @@ func TestGetAgentResponseModelRoundTrip(t *testing.T) {
         "is_enabled": true
       },
       "prompt_injection": {
+        "is_enabled": true
+      },
+      "synthetic_voice": {
+        "is_enabled": true
+      },
+      "human_voice": {
         "is_enabled": true
       },
       "content": {

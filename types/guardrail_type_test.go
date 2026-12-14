@@ -29,6 +29,8 @@ func TestGuardrailTypeVariantsRoundTrip(t *testing.T) {
 		{variant: GuardrailTypeProfanity, wire: "\"profanity\""},
 		{variant: GuardrailTypeReligionOrPolitics, wire: "\"religion_or_politics\""},
 		{variant: GuardrailTypeMedicalAndLegal, wire: "\"medical_and_legal\""},
+		{variant: GuardrailTypeSyntheticVoice, wire: "\"synthetic_voice\""},
+		{variant: GuardrailTypeHumanVoice, wire: "\"human_voice\""},
 		{variant: GuardrailTypeGuardrail, wire: "\"guardrail\""},
 	}
 	for _, tc := range cases {

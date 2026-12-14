@@ -21,6 +21,8 @@ func TestGetConvAiSettingsResponseModelRoundTrip(t *testing.T) {
     "transcript_format": "json",
     "include_envelope": true,
     "exclude_transcript": true,
+    "lite_payload": true,
+    "audio_as_url": true,
     "send_audio": true
   },
   "can_use_mcp_servers": true,

@@ -18,7 +18,8 @@ func TestRagConfigOutputRoundTrip(t *testing.T) {
     "enabled_strategies": [
       "cat"
     ]
-  }
+  },
+  "include_source_urls": true
 }`
 	assertRoundTrip(t, wire, new(RagConfigOutput))
 }

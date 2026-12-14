@@ -1031,6 +1031,7 @@ func TestUpdateWire(t *testing.T) {
 	var request customersupport.UpdateTicketRequest
 	if err := json.Unmarshal([]byte(`{
   "ticket_id": "value",
+  "archived": true,
   "subject": "value",
   "status": "open",
   "priority": "low",
@@ -1226,6 +1227,7 @@ func TestUpdateWireError422(t *testing.T) {
 	var request customersupport.UpdateTicketRequest
 	if err := json.Unmarshal([]byte(`{
   "ticket_id": "value",
+  "archived": true,
   "subject": "value",
   "status": "open",
   "priority": "low",
@@ -1251,62 +1253,6 @@ func TestUpdateWireError422(t *testing.T) {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
 	_, err := client.Update(context.Background(), string("value"), &request)
-	if err == nil {
-		t.Fatal("expected an error for a 422 response")
-	}
-	var apiErr *core.APIError
-	if !errors.As(err, &apiErr) {
-		t.Fatalf("expected a *core.APIError, got %T: %v", err, err)
-	}
-	if apiErr.StatusCode != 422 {
-		t.Fatalf("status: got %d want %d", apiErr.StatusCode, 422)
-	}
-}
-
-func TestDeleteWire(t *testing.T) {
-	t.Parallel()
-
-	server, recorded := serveWireCustomersupportTickets(t, 204, "")
-
-	client := NewClient(core.NewRequestOptions(
-		option.WithBaseURL(server.URL),
-	))
-
-	err := client.Delete(context.Background(), string("value"))
-	if err != nil {
-		t.Fatalf("call: %v", err)
-	}
-
-	req := receiveWireCustomersupportTickets(t, recorded)
-	if req.Method != "DELETE" {
-		t.Fatalf("method: got %q want %q", req.Method, "DELETE")
-	}
-	if req.Path != "/v1/support/tickets/value" {
-		t.Fatalf("path: got %q want %q", req.Path, "/v1/support/tickets/value")
-	}
-}
-
-func TestDeleteWireError422(t *testing.T) {
-	t.Parallel()
-
-	server, _ := serveWireCustomersupportTickets(t, 422, `{
-  "detail": [
-    {
-      "loc": [
-        "value"
-      ],
-      "msg": "value",
-      "type": "value"
-    }
-  ]
-}`)
-
-	client := NewClient(core.NewRequestOptions(
-		option.WithBaseURL(server.URL),
-		option.WithMaxAttempts(1),
-	))
-
-	err := client.Delete(context.Background(), string("value"))
 	if err == nil {
 		t.Fatal("expected an error for a 422 response")
 	}

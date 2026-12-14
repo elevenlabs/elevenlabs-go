@@ -12,7 +12,9 @@ type ConversationTurnMetrics struct {
 	ConvaiTtsModel    *string                  `json:"convai_tts_model,omitempty" xml:"convai_tts_model,omitempty"`
 	ConvaiTtsCascade  *string                  `json:"convai_tts_cascade,omitempty" xml:"convai_tts_cascade,omitempty"`
 	VoiceId           *string                  `json:"voice_id,omitempty" xml:"voice_id,omitempty"`
-	extraProperties   map[string]interface{}
+	// Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in.
+	Language        *string `json:"language,omitempty" xml:"language,omitempty"`
+	extraProperties map[string]interface{}
 }
 
 func (c *ConversationTurnMetrics) GetMetrics() (value map[string]*MetricRecord) {
@@ -50,6 +52,13 @@ func (c *ConversationTurnMetrics) GetVoiceId() (value *string) {
 	return c.VoiceId
 }
 
+func (c *ConversationTurnMetrics) GetLanguage() (value *string) {
+	if c == nil {
+		return
+	}
+	return c.Language
+}
+
 func (c *ConversationTurnMetrics) SetMetrics(metrics map[string]*MetricRecord) {
 	c.Metrics = metrics
 }
@@ -68,6 +77,10 @@ func (c *ConversationTurnMetrics) SetConvaiTtsCascade(convaiTtsCascade *string) 
 
 func (c *ConversationTurnMetrics) SetVoiceId(voiceId *string) {
 	c.VoiceId = voiceId
+}
+
+func (c *ConversationTurnMetrics) SetLanguage(language *string) {
+	c.Language = language
 }
 
 func (c *ConversationTurnMetrics) GetExtraProperties() map[string]interface{} {

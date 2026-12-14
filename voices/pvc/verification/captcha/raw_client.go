@@ -7,6 +7,7 @@ import (
 	option "github.com/elevenlabs/elevenlabs-go/option"
 	types "github.com/elevenlabs/elevenlabs-go/types"
 	verification "github.com/elevenlabs/elevenlabs-go/voices/pvc/verification"
+	"io"
 	http "net/http"
 )
 
@@ -31,7 +32,7 @@ func NewRawClient(options *core.RequestOptions) *RawClient {
 }
 
 // Get captcha for PVC voice verification.
-func (r *RawClient) Get(ctx context.Context, voiceId string, opts ...option.RequestOption) (*core.Response[any], error) {
+func (r *RawClient) Get(ctx context.Context, voiceId string, opts ...option.RequestOption) (*core.Response[io.Reader], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -43,6 +44,7 @@ func (r *RawClient) Get(ctx context.Context, voiceId string, opts ...option.Requ
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
+	var response io.Reader
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -54,15 +56,16 @@ func (r *RawClient) Get(ctx context.Context, voiceId string, opts ...option.Requ
 			BodyProperties:  options.BodyProperties,
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
+			Response:        &response,
 		},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[any]{
+	return &core.Response[io.Reader]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
-		Body:       nil,
+		Body:       response,
 	}, nil
 }
 

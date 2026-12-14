@@ -7,8 +7,10 @@ import (
 )
 
 type AllowedValues struct {
-	// Name of a dynamic variable that must resolve to a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a list.
+	// Name of a dynamic variable that must resolve to a single permitted value, e.g. "ws_alpha", or a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a value or a list.
 	DynamicVariable string `json:"dynamic_variable" xml:"dynamic_variable" required:"true" minLength:"1"`
+	// If true, the guard applies only when the dynamic variable is set; when it is missing, the LLM-provided value is accepted. If false, a missing variable rejects the call.
+	SkipIfMissing   *bool `json:"skip_if_missing,omitempty" xml:"skip_if_missing,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -19,8 +21,19 @@ func (a *AllowedValues) GetDynamicVariable() (value string) {
 	return a.DynamicVariable
 }
 
+func (a *AllowedValues) GetSkipIfMissing() (value *bool) {
+	if a == nil {
+		return
+	}
+	return a.SkipIfMissing
+}
+
 func (a *AllowedValues) SetDynamicVariable(dynamicVariable string) {
 	a.DynamicVariable = dynamicVariable
+}
+
+func (a *AllowedValues) SetSkipIfMissing(skipIfMissing *bool) {
+	a.SkipIfMissing = skipIfMissing
 }
 
 func (a *AllowedValues) GetExtraProperties() map[string]interface{} {

@@ -339,6 +339,16 @@ func TestGetConversationResponseModelRoundTrip(t *testing.T) {
         "reward_usd_cents": 9.99
       }
     ],
+    "post_call_webhooks": {
+      "key": {
+        "status": "delivered",
+        "reason": "not_configured",
+        "http_status_code": 123,
+        "webhook_id": "value",
+        "attempts": 123,
+        "updated_at_unix_secs": 123
+      }
+    },
     "cost_fiat": 9.99
   },
   "analysis": {
@@ -366,7 +376,8 @@ func TestGetConversationResponseModelRoundTrip(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -399,7 +410,8 @@ func TestGetConversationResponseModelRoundTrip(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -441,7 +453,8 @@ func TestGetConversationResponseModelRoundTrip(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -493,13 +506,15 @@ func TestGetConversationResponseModelRoundTrip(t *testing.T) {
             "stability": 0.5,
             "speed": 1.2,
             "similarity_boost": 0.5,
-            "clone_strength": 0.5
+            "clone_strength": 0.5,
+            "gain_db": 9.99
           }
         ],
         "stability": 9.99,
         "speed": 9.99,
         "similarity_boost": 9.99,
         "clone_strength": 9.99,
+        "gain_db": 9.99,
         "pronunciation_dictionary_locators": [
           {
             "pronunciation_dictionary_id": "value",
@@ -649,7 +664,8 @@ func TestGetConversationResponseModelRoundTrip(t *testing.T) {
         "convai_asr_provider": "value",
         "convai_tts_model": "value",
         "convai_tts_cascade": "value",
-        "voice_id": "value"
+        "voice_id": "value",
+        "language": "value"
       },
       "rag_retrieval_info": {
         "chunks": [
@@ -1087,6 +1103,16 @@ func TestGetConversationResponseModelRoundTrip2(t *testing.T) {
         "reward_usd_cents": 9.99
       }
     ],
+    "post_call_webhooks": {
+      "key": {
+        "status": "delivered",
+        "reason": "not_configured",
+        "http_status_code": 123,
+        "webhook_id": "value",
+        "attempts": 123,
+        "updated_at_unix_secs": 123
+      }
+    },
     "cost_fiat": 9.99
   },
   "analysis": {
@@ -1114,7 +1140,8 @@ func TestGetConversationResponseModelRoundTrip2(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1147,7 +1174,8 @@ func TestGetConversationResponseModelRoundTrip2(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1189,7 +1217,8 @@ func TestGetConversationResponseModelRoundTrip2(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -1241,13 +1270,15 @@ func TestGetConversationResponseModelRoundTrip2(t *testing.T) {
             "stability": 0.5,
             "speed": 1.2,
             "similarity_boost": 0.5,
-            "clone_strength": 0.5
+            "clone_strength": 0.5,
+            "gain_db": 9.99
           }
         ],
         "stability": 9.99,
         "speed": 9.99,
         "similarity_boost": 9.99,
         "clone_strength": 9.99,
+        "gain_db": 9.99,
         "pronunciation_dictionary_locators": [
           {
             "pronunciation_dictionary_id": "value",
@@ -1397,7 +1428,8 @@ func TestGetConversationResponseModelRoundTrip2(t *testing.T) {
         "convai_asr_provider": "value",
         "convai_tts_model": "value",
         "convai_tts_cascade": "value",
-        "voice_id": "value"
+        "voice_id": "value",
+        "language": "value"
       },
       "rag_retrieval_info": {
         "chunks": [
