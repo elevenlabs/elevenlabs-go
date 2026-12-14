@@ -7,6 +7,7 @@ import (
 	option "github.com/elevenlabs/elevenlabs-go/option"
 	types "github.com/elevenlabs/elevenlabs-go/types"
 	verification "github.com/elevenlabs/elevenlabs-go/voices/pvc/verification"
+	"io"
 )
 
 type Client struct {
@@ -33,9 +34,12 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Get captcha for PVC voice verification.
-func (c *Client) Get(ctx context.Context, voiceId string, opts ...option.RequestOption) error {
-	_, err := c.WithRawResponse.Get(ctx, voiceId, opts...)
-	return err
+func (c *Client) Get(ctx context.Context, voiceId string, opts ...option.RequestOption) (io.Reader, error) {
+	response, err := c.WithRawResponse.Get(ctx, voiceId, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
 }
 
 // Submit captcha verification for PVC voice.

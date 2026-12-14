@@ -12,9 +12,11 @@ type ResellerTierEconomics struct {
 	MonthlyPriceUsd float64 `json:"monthly_price_usd" xml:"monthly_price_usd" required:"true"`
 	// What a year up front is sold for. Null for the trial.
 	AnnualPriceUsd *float64 `json:"annual_price_usd" xml:"annual_price_usd" required:"true"`
-	// Phone minutes included each month. A web minute draws half a minute, a chat message a tenth.
+	// Phone minutes included each month. A web minute draws half a minute, a chat message a tenth. 0 when channel_pools is set.
 	IncludedMinutesPerMonth float64 `json:"included_minutes_per_month" xml:"included_minutes_per_month" required:"true"`
-	// Charged per minute past the included ones. Null for the trial.
+	// Monthly allowances per channel, in place of the included minutes, counted in minutes or messages, each with its overage price or none for a hard cap. Empty when the tier has included minutes.
+	ChannelPools []*ChannelPool `json:"channel_pools,omitempty" xml:"channel_pools,omitempty"`
+	// Charged per minute past the included ones. Null for the trial and when channel_pools is set.
 	OveragePricePerMinuteUsd *float64 `json:"overage_price_per_minute_usd" xml:"overage_price_per_minute_usd" required:"true"`
 	// Phone numbers a workspace on this tier can hold at once.
 	MaxPhoneNumbers int `json:"max_phone_numbers" xml:"max_phone_numbers" required:"true"`
@@ -50,6 +52,13 @@ func (r *ResellerTierEconomics) GetIncludedMinutesPerMonth() (value float64) {
 		return
 	}
 	return r.IncludedMinutesPerMonth
+}
+
+func (r *ResellerTierEconomics) GetChannelPools() (value []*ChannelPool) {
+	if r == nil {
+		return
+	}
+	return r.ChannelPools
 }
 
 func (r *ResellerTierEconomics) GetOveragePricePerMinuteUsd() (value *float64) {
@@ -111,6 +120,10 @@ func (r *ResellerTierEconomics) SetAnnualPriceUsd(annualPriceUsd *float64) {
 
 func (r *ResellerTierEconomics) SetIncludedMinutesPerMonth(includedMinutesPerMonth float64) {
 	r.IncludedMinutesPerMonth = includedMinutesPerMonth
+}
+
+func (r *ResellerTierEconomics) SetChannelPools(channelPools []*ChannelPool) {
+	r.ChannelPools = channelPools
 }
 
 func (r *ResellerTierEconomics) SetOveragePricePerMinuteUsd(overagePricePerMinuteUsd *float64) {

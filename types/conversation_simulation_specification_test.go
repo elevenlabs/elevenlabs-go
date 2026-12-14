@@ -51,7 +51,8 @@ func TestConversationSimulationSpecificationRoundTrip(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -83,7 +84,8 @@ func TestConversationSimulationSpecificationRoundTrip(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -96,7 +98,8 @@ func TestConversationSimulationSpecificationRoundTrip(t *testing.T) {
         "execution_mode": "immediate",
         "timeout_secs": 123,
         "description": "value"
-      }
+      },
+      "pre_tool_speech": "force"
     },
     "prompt": {
       "prompt": "value",
@@ -359,7 +362,8 @@ func TestConversationSimulationSpecificationRoundTrip(t *testing.T) {
           "enabled_strategies": [
             "cat"
           ]
-        }
+        },
+        "include_source_urls": true
       },
       "timezone": "value",
       "backup_llm_config": {
@@ -410,7 +414,8 @@ func TestConversationSimulationSpecificationRoundTrip(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -428,7 +433,8 @@ func TestConversationSimulationSpecificationRoundTrip(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -461,7 +467,8 @@ func TestConversationSimulationSpecificationRoundTrip(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -493,7 +500,8 @@ func TestConversationSimulationSpecificationRoundTrip(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -522,7 +530,8 @@ func TestConversationSimulationSpecificationRoundTrip(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -554,7 +563,8 @@ func TestConversationSimulationSpecificationRoundTrip(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -675,7 +685,8 @@ func TestConversationSimulationSpecificationRoundTrip(t *testing.T) {
         "convai_asr_provider": "value",
         "convai_tts_model": "value",
         "convai_tts_cascade": "value",
-        "voice_id": "value"
+        "voice_id": "value",
+        "language": "value"
       },
       "rag_retrieval_info": {
         "chunks": [

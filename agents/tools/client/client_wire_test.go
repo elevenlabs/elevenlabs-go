@@ -67,7 +67,8 @@ func TestListWire(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -85,7 +86,8 @@ func TestListWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -117,7 +119,8 @@ func TestListWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -149,7 +152,8 @@ func TestListWire(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -177,7 +181,8 @@ func TestListWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -209,7 +214,8 @@ func TestListWire(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -342,7 +348,8 @@ func TestListWire(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -360,7 +367,8 @@ func TestListWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -392,7 +400,8 @@ func TestListWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -424,7 +433,8 @@ func TestListWire(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -452,7 +462,8 @@ func TestListWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -484,7 +495,8 @@ func TestListWire(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -590,7 +602,8 @@ func TestListWire(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -608,7 +621,8 @@ func TestListWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -640,7 +654,8 @@ func TestListWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -672,7 +687,8 @@ func TestListWire(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -700,7 +716,8 @@ func TestListWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -732,7 +749,8 @@ func TestListWire(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -915,7 +933,8 @@ func TestCreateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -933,7 +952,8 @@ func TestCreateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -965,7 +985,8 @@ func TestCreateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -997,7 +1018,8 @@ func TestCreateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1025,7 +1047,8 @@ func TestCreateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -1057,7 +1080,8 @@ func TestCreateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1162,7 +1186,8 @@ func TestCreateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1180,7 +1205,8 @@ func TestCreateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -1213,7 +1239,8 @@ func TestCreateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -1245,7 +1272,8 @@ func TestCreateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1274,7 +1302,8 @@ func TestCreateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -1306,7 +1335,8 @@ func TestCreateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1404,7 +1434,8 @@ func TestCreateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1422,7 +1453,8 @@ func TestCreateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -1454,7 +1486,8 @@ func TestCreateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -1486,7 +1519,8 @@ func TestCreateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1514,7 +1548,8 @@ func TestCreateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -1546,7 +1581,8 @@ func TestCreateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1646,7 +1682,8 @@ func TestCreateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1664,7 +1701,8 @@ func TestCreateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -1696,7 +1734,8 @@ func TestCreateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -1728,7 +1767,8 @@ func TestCreateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1756,7 +1796,8 @@ func TestCreateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -1788,7 +1829,8 @@ func TestCreateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1926,7 +1968,8 @@ func TestCreateWireError422(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -1944,7 +1987,8 @@ func TestCreateWireError422(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -1977,7 +2021,8 @@ func TestCreateWireError422(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -2009,7 +2054,8 @@ func TestCreateWireError422(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -2038,7 +2084,8 @@ func TestCreateWireError422(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -2070,7 +2117,8 @@ func TestCreateWireError422(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -2176,7 +2224,8 @@ func TestGetWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -2194,7 +2243,8 @@ func TestGetWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -2226,7 +2276,8 @@ func TestGetWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -2258,7 +2309,8 @@ func TestGetWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -2286,7 +2338,8 @@ func TestGetWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -2318,7 +2371,8 @@ func TestGetWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -2435,7 +2489,8 @@ func TestGetWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -2453,7 +2508,8 @@ func TestGetWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -2485,7 +2541,8 @@ func TestGetWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -2517,7 +2574,8 @@ func TestGetWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -2545,7 +2603,8 @@ func TestGetWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -2577,7 +2636,8 @@ func TestGetWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -2677,7 +2737,8 @@ func TestGetWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -2695,7 +2756,8 @@ func TestGetWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -2727,7 +2789,8 @@ func TestGetWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -2759,7 +2822,8 @@ func TestGetWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -2787,7 +2851,8 @@ func TestGetWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -2819,7 +2884,8 @@ func TestGetWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -2973,7 +3039,8 @@ func TestUpdateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -2991,7 +3058,8 @@ func TestUpdateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -3023,7 +3091,8 @@ func TestUpdateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -3055,7 +3124,8 @@ func TestUpdateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -3083,7 +3153,8 @@ func TestUpdateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -3115,7 +3186,8 @@ func TestUpdateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -3220,7 +3292,8 @@ func TestUpdateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -3238,7 +3311,8 @@ func TestUpdateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -3271,7 +3345,8 @@ func TestUpdateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -3303,7 +3378,8 @@ func TestUpdateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -3332,7 +3408,8 @@ func TestUpdateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -3364,7 +3441,8 @@ func TestUpdateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -3462,7 +3540,8 @@ func TestUpdateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -3480,7 +3559,8 @@ func TestUpdateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -3512,7 +3592,8 @@ func TestUpdateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -3544,7 +3625,8 @@ func TestUpdateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -3572,7 +3654,8 @@ func TestUpdateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -3604,7 +3687,8 @@ func TestUpdateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -3704,7 +3788,8 @@ func TestUpdateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -3722,7 +3807,8 @@ func TestUpdateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -3754,7 +3840,8 @@ func TestUpdateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -3786,7 +3873,8 @@ func TestUpdateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -3814,7 +3902,8 @@ func TestUpdateWire(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -3846,7 +3935,8 @@ func TestUpdateWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -3984,7 +4074,8 @@ func TestUpdateWireError422(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -4002,7 +4093,8 @@ func TestUpdateWireError422(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -4035,7 +4127,8 @@ func TestUpdateWireError422(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -4067,7 +4160,8 @@ func TestUpdateWireError422(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -4096,7 +4190,8 @@ func TestUpdateWireError422(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -4128,7 +4223,8 @@ func TestUpdateWireError422(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",

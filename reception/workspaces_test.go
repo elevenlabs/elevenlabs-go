@@ -11,6 +11,7 @@ func TestReceptionProvisionResellerWorkspaceRequestRoundTrip(t *testing.T) {
   "vertical": "salon_barbershop",
   "business_country": "value",
   "language": "value",
+  "template_id": "value",
   "charge_customer": true,
   "subscription": {
     "tier_id": "value",

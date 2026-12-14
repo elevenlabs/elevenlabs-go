@@ -7,10 +7,10 @@ import (
 func TestSendUpstreamMessageRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
-  "type": "agent_response",
-  "event_id": 123,
-  "content": "value",
-  "is_final": true
+  "type": "init_ack",
+  "auth_scheme": "ml-dsa-44",
+  "sdk_name": "value",
+  "sdk_version": "value"
 }`
 	assertRoundTrip(t, wire, new(SendUpstreamMessage))
 }

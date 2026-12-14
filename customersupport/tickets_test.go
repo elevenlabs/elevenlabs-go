@@ -98,6 +98,7 @@ func TestCreateTicketMessageRequestAuthorRoundTrip(t *testing.T) {
 func TestUpdateTicketRequestRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
+  "archived": true,
   "subject": "value",
   "status": "open",
   "priority": "low",

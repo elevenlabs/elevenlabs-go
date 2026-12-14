@@ -9,7 +9,11 @@ type GuardrailsV1Input struct {
 	Version         *string                   `json:"version,omitempty" xml:"version,omitempty"`
 	Focus           *FocusGuardrail           `json:"focus,omitempty" xml:"focus,omitempty"`
 	PromptInjection *PromptInjectionGuardrail `json:"prompt_injection,omitempty" xml:"prompt_injection,omitempty"`
-	Content         *ContentGuardrailInput    `json:"content,omitempty" xml:"content,omitempty"`
+	// Flags caller audio as synthetic. There is no configurable trigger action.
+	SyntheticVoice *SyntheticVoiceGuardrail `json:"synthetic_voice,omitempty" xml:"synthetic_voice,omitempty"`
+	// Flags caller audio as human. There is no configurable trigger action.
+	HumanVoice *HumanVoiceGuardrail   `json:"human_voice,omitempty" xml:"human_voice,omitempty"`
+	Content    *ContentGuardrailInput `json:"content,omitempty" xml:"content,omitempty"`
 	// Container for custom guardrails, matching ModerationGuardrail pattern
 	Custom          *CustomGuardrailInput `json:"custom,omitempty" xml:"custom,omitempty"`
 	extraProperties map[string]interface{}
@@ -36,6 +40,20 @@ func (g *GuardrailsV1Input) GetPromptInjection() (value *PromptInjectionGuardrai
 	return g.PromptInjection
 }
 
+func (g *GuardrailsV1Input) GetSyntheticVoice() (value *SyntheticVoiceGuardrail) {
+	if g == nil {
+		return
+	}
+	return g.SyntheticVoice
+}
+
+func (g *GuardrailsV1Input) GetHumanVoice() (value *HumanVoiceGuardrail) {
+	if g == nil {
+		return
+	}
+	return g.HumanVoice
+}
+
 func (g *GuardrailsV1Input) GetContent() (value *ContentGuardrailInput) {
 	if g == nil {
 		return
@@ -60,6 +78,14 @@ func (g *GuardrailsV1Input) SetFocus(focus *FocusGuardrail) {
 
 func (g *GuardrailsV1Input) SetPromptInjection(promptInjection *PromptInjectionGuardrail) {
 	g.PromptInjection = promptInjection
+}
+
+func (g *GuardrailsV1Input) SetSyntheticVoice(syntheticVoice *SyntheticVoiceGuardrail) {
+	g.SyntheticVoice = syntheticVoice
+}
+
+func (g *GuardrailsV1Input) SetHumanVoice(humanVoice *HumanVoiceGuardrail) {
+	g.HumanVoice = humanVoice
 }
 
 func (g *GuardrailsV1Input) SetContent(content *ContentGuardrailInput) {

@@ -19,7 +19,8 @@ func TestBodyCreateDubbingProjectV1DubbingProjectPostRoundTrip(t *testing.T) {
   "webhook_ids": [
     "value"
   ],
-  "target_language": "value"
+  "target_language": "value",
+  "priority": 9
 }`
 	assertRoundTrip(t, wire, new(BodyCreateDubbingProjectV1DubbingProjectPost))
 }

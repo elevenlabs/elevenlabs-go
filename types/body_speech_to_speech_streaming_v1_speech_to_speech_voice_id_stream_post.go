@@ -35,6 +35,18 @@ type BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost struct {
 	RemoveBackgroundNoise *bool `json:"remove_background_noise,omitempty" xml:"remove_background_noise,omitempty"`
 	// The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.
 	FileFormat *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostFileFormat `json:"file_format,omitempty" xml:"file_format,omitempty"`
+	// Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+	VoiceChangerMode *BodySpeechToSpeechV1SpeechToSpeechVoiceIdPostVoiceChangerMode `json:"voice_changer_mode,omitempty" xml:"voice_changer_mode,omitempty"`
+	// Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+	PitchShiftSemitones *float64 `json:"pitch_shift_semitones,omitempty" xml:"pitch_shift_semitones,omitempty" min:"-24" max:"24"`
+	// Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+	AccentStrength *float64 `json:"accent_strength,omitempty" xml:"accent_strength,omitempty" min:"0" max:"1"`
+	// Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+	MelodyStrength *float64 `json:"melody_strength,omitempty" xml:"melody_strength,omitempty" min:"0" max:"1"`
+	// Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+	CadenceStrength *float64 `json:"cadence_strength,omitempty" xml:"cadence_strength,omitempty" min:"0" max:"1"`
+	// Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+	TargetAccent *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent `json:"target_accent,omitempty" xml:"target_accent,omitempty"`
 }
 
 func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) GetVoiceId() (value string) {
@@ -107,6 +119,48 @@ func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) GetFileFo
 	return b.FileFormat
 }
 
+func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) GetVoiceChangerMode() (value *BodySpeechToSpeechV1SpeechToSpeechVoiceIdPostVoiceChangerMode) {
+	if b == nil {
+		return
+	}
+	return b.VoiceChangerMode
+}
+
+func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) GetPitchShiftSemitones() (value *float64) {
+	if b == nil {
+		return
+	}
+	return b.PitchShiftSemitones
+}
+
+func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) GetAccentStrength() (value *float64) {
+	if b == nil {
+		return
+	}
+	return b.AccentStrength
+}
+
+func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) GetMelodyStrength() (value *float64) {
+	if b == nil {
+		return
+	}
+	return b.MelodyStrength
+}
+
+func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) GetCadenceStrength() (value *float64) {
+	if b == nil {
+		return
+	}
+	return b.CadenceStrength
+}
+
+func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) GetTargetAccent() (value *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent) {
+	if b == nil {
+		return
+	}
+	return b.TargetAccent
+}
+
 func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) SetVoiceId(voiceId string) {
 	b.VoiceId = voiceId
 }
@@ -145,6 +199,30 @@ func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) SetRemove
 
 func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) SetFileFormat(fileFormat *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostFileFormat) {
 	b.FileFormat = fileFormat
+}
+
+func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) SetVoiceChangerMode(voiceChangerMode *BodySpeechToSpeechV1SpeechToSpeechVoiceIdPostVoiceChangerMode) {
+	b.VoiceChangerMode = voiceChangerMode
+}
+
+func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) SetPitchShiftSemitones(pitchShiftSemitones *float64) {
+	b.PitchShiftSemitones = pitchShiftSemitones
+}
+
+func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) SetAccentStrength(accentStrength *float64) {
+	b.AccentStrength = accentStrength
+}
+
+func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) SetMelodyStrength(melodyStrength *float64) {
+	b.MelodyStrength = melodyStrength
+}
+
+func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) SetCadenceStrength(cadenceStrength *float64) {
+	b.CadenceStrength = cadenceStrength
+}
+
+func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) SetTargetAccent(targetAccent *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent) {
+	b.TargetAccent = targetAccent
 }
 
 func (b *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPost) GetExtraProperties() map[string]interface{} {

@@ -49,6 +49,7 @@ func TestBodyComposeMusicWithADetailedResponseV1MusicDetailedPostRoundTrip(t *te
   "seed": 123,
   "force_instrumental": true,
   "finetune_id": "value",
+  "finetune_strength": 0.5,
   "respect_sections_durations": true,
   "store_for_inpainting": true,
   "with_timestamps": true,

@@ -23,21 +23,25 @@ type ConversationSummaryResponseModel struct {
 	// Number of user transcript turns with text; tool-only turns are not counted. `null` for older conversations before this field whose transcript was deleted.
 	UserMessageCount *int `json:"user_message_count,omitempty" xml:"user_message_count,omitempty"`
 	// Number of agent transcript turns with text; tool-only turns are not counted. `null` for older conversations before this field whose transcript was deleted.
-	AgentMessageCount            *int                                        `json:"agent_message_count,omitempty" xml:"agent_message_count,omitempty"`
-	Status                       ConversationSummaryResponseModelStatus      `json:"status" xml:"status" required:"true"`
-	TerminationReason            *string                                     `json:"termination_reason,omitempty" xml:"termination_reason,omitempty"`
-	CallSuccessful               EvaluationSuccessResult                     `json:"call_successful" xml:"call_successful" required:"true"`
-	CallSuccessScore             *float64                                    `json:"call_success_score,omitempty" xml:"call_success_score,omitempty"`
-	TranscriptSummary            *string                                     `json:"transcript_summary,omitempty" xml:"transcript_summary,omitempty"`
-	CallSummaryTitle             *string                                     `json:"call_summary_title,omitempty" xml:"call_summary_title,omitempty"`
-	MainLanguage                 *string                                     `json:"main_language,omitempty" xml:"main_language,omitempty"`
-	ConversationInitiationSource *ConversationInitiationSource               `json:"conversation_initiation_source,omitempty" xml:"conversation_initiation_source,omitempty"`
-	ToolNames                    []string                                    `json:"tool_names,omitempty" xml:"tool_names,omitempty"`
-	Direction                    *TelephonyDirection                         `json:"direction,omitempty" xml:"direction,omitempty"`
-	Rating                       *float64                                    `json:"rating,omitempty" xml:"rating,omitempty"`
-	SentimentAnalysis            *ConversationSentimentAnalysis              `json:"sentiment_analysis,omitempty" xml:"sentiment_analysis,omitempty"`
-	DataCollectionResults        map[string]any                              `json:"data_collection_results,omitempty"`
-	EvaluationCriteriaResults    map[string]*EvaluationCriteriaSummaryResult `json:"evaluation_criteria_results,omitempty"`
+	AgentMessageCount            *int                                   `json:"agent_message_count,omitempty" xml:"agent_message_count,omitempty"`
+	Status                       ConversationSummaryResponseModelStatus `json:"status" xml:"status" required:"true"`
+	TerminationReason            *string                                `json:"termination_reason,omitempty" xml:"termination_reason,omitempty"`
+	CallSuccessful               EvaluationSuccessResult                `json:"call_successful" xml:"call_successful" required:"true"`
+	CallSuccessScore             *float64                               `json:"call_success_score,omitempty" xml:"call_success_score,omitempty"`
+	TranscriptSummary            *string                                `json:"transcript_summary,omitempty" xml:"transcript_summary,omitempty"`
+	CallSummaryTitle             *string                                `json:"call_summary_title,omitempty" xml:"call_summary_title,omitempty"`
+	MainLanguage                 *string                                `json:"main_language,omitempty" xml:"main_language,omitempty"`
+	ConversationInitiationSource *ConversationInitiationSource          `json:"conversation_initiation_source,omitempty" xml:"conversation_initiation_source,omitempty"`
+	ToolNames                    []string                               `json:"tool_names,omitempty" xml:"tool_names,omitempty"`
+	Direction                    *TelephonyDirection                    `json:"direction,omitempty" xml:"direction,omitempty"`
+	// The user's phone number for a call, SMS, or WhatsApp conversation, when available. For calls, this is the inbound caller or outbound destination.
+	UserPhoneNumber *string `json:"user_phone_number,omitempty" xml:"user_phone_number,omitempty"`
+	// The agent's phone number for a call, SMS, or WhatsApp conversation, when available.
+	AgentPhoneNumber          *string                                     `json:"agent_phone_number,omitempty" xml:"agent_phone_number,omitempty"`
+	Rating                    *float64                                    `json:"rating,omitempty" xml:"rating,omitempty"`
+	SentimentAnalysis         *ConversationSentimentAnalysis              `json:"sentiment_analysis,omitempty" xml:"sentiment_analysis,omitempty"`
+	DataCollectionResults     map[string]any                              `json:"data_collection_results,omitempty"`
+	EvaluationCriteriaResults map[string]*EvaluationCriteriaSummaryResult `json:"evaluation_criteria_results,omitempty"`
 	// Conversation tag ids assigned to this conversation.
 	TagIds          []string `json:"tag_ids,omitempty" xml:"tag_ids,omitempty"`
 	extraProperties map[string]interface{}
@@ -197,6 +201,20 @@ func (c *ConversationSummaryResponseModel) GetDirection() (value *TelephonyDirec
 	return c.Direction
 }
 
+func (c *ConversationSummaryResponseModel) GetUserPhoneNumber() (value *string) {
+	if c == nil {
+		return
+	}
+	return c.UserPhoneNumber
+}
+
+func (c *ConversationSummaryResponseModel) GetAgentPhoneNumber() (value *string) {
+	if c == nil {
+		return
+	}
+	return c.AgentPhoneNumber
+}
+
 func (c *ConversationSummaryResponseModel) GetRating() (value *float64) {
 	if c == nil {
 		return
@@ -318,6 +336,14 @@ func (c *ConversationSummaryResponseModel) SetToolNames(toolNames []string) {
 
 func (c *ConversationSummaryResponseModel) SetDirection(direction *TelephonyDirection) {
 	c.Direction = direction
+}
+
+func (c *ConversationSummaryResponseModel) SetUserPhoneNumber(userPhoneNumber *string) {
+	c.UserPhoneNumber = userPhoneNumber
+}
+
+func (c *ConversationSummaryResponseModel) SetAgentPhoneNumber(agentPhoneNumber *string) {
+	c.AgentPhoneNumber = agentPhoneNumber
 }
 
 func (c *ConversationSummaryResponseModel) SetRating(rating *float64) {

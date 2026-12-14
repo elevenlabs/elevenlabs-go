@@ -14,6 +14,12 @@ func TestGuardrailsV1InputRoundTrip(t *testing.T) {
   "prompt_injection": {
     "is_enabled": true
   },
+  "synthetic_voice": {
+    "is_enabled": true
+  },
+  "human_voice": {
+    "is_enabled": true
+  },
   "content": {
     "execution_mode": "streaming",
     "config": {

@@ -6,14 +6,18 @@ import (
 	internal "github.com/elevenlabs/elevenlabs-go/internal"
 	option "github.com/elevenlabs/elevenlabs-go/option"
 	reception "github.com/elevenlabs/elevenlabs-go/reception"
+	billingperiods "github.com/elevenlabs/elevenlabs-go/reception/workspaces/billingperiods"
 	team "github.com/elevenlabs/elevenlabs-go/reception/workspaces/team"
+	usage "github.com/elevenlabs/elevenlabs-go/reception/workspaces/usage"
 	types "github.com/elevenlabs/elevenlabs-go/types"
 )
 
 type Client struct {
 	WithRawResponse *RawClient
 
-	Team *team.Client
+	Usage          *usage.Client
+	BillingPeriods *billingperiods.Client
+	Team           *team.Client
 
 	options *core.RequestOptions
 	baseURL string
@@ -23,6 +27,8 @@ type Client struct {
 func NewClient(options *core.RequestOptions) *Client {
 	return &Client{
 		WithRawResponse: NewRawClient(options),
+		Usage:           usage.NewClient(options),
+		BillingPeriods:  billingperiods.NewClient(options),
 		Team:            team.NewClient(options),
 		options:         options,
 		baseURL:         options.BaseURL,
@@ -57,6 +63,15 @@ func (c *Client) Create(ctx context.Context, request *reception.ReceptionProvisi
 // Update a customer workspace. Only the fields sent are changed.
 func (c *Client) Update(ctx context.Context, workspaceId string, request *reception.UpdateResellerWorkspaceRequest, opts ...option.RequestOption) (*types.ResellerWorkspaceSummary, error) {
 	response, err := c.WithRawResponse.Update(ctx, workspaceId, request, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+func (c *Client) Delete(ctx context.Context, workspaceId string, opts ...option.RequestOption) (*types.ResellerWorkspaceSoftDeleteResponse, error) {
+	response, err := c.WithRawResponse.Delete(ctx, workspaceId, opts...)
 	if err != nil {
 		return nil, err
 	}

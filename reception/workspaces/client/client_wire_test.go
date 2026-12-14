@@ -243,6 +243,7 @@ func TestCreateWire(t *testing.T) {
   "vertical": "salon_barbershop",
   "business_country": "value",
   "language": "value",
+  "template_id": "value",
   "charge_customer": true,
   "subscription": {
     "tier_id": "value",
@@ -379,6 +380,7 @@ func TestCreateWireError422(t *testing.T) {
   "vertical": "salon_barbershop",
   "business_country": "value",
   "language": "value",
+  "template_id": "value",
   "charge_customer": true,
   "subscription": {
     "tier_id": "value",
@@ -560,6 +562,78 @@ func TestUpdateWireError422(t *testing.T) {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
 	_, err := client.Update(context.Background(), string("value"), &request)
+	if err == nil {
+		t.Fatal("expected an error for a 422 response")
+	}
+	var apiErr *core.APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("expected a *core.APIError, got %T: %v", err, err)
+	}
+	if apiErr.StatusCode != 422 {
+		t.Fatalf("status: got %d want %d", apiErr.StatusCode, 422)
+	}
+}
+
+func TestDeleteWire(t *testing.T) {
+	t.Parallel()
+
+	server, recorded := serveWireReceptionWorkspacesClient(t, 200, `{
+  "workspace_id": "value",
+  "is_deleted": true
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+	))
+
+	result, err := client.Delete(context.Background(), string("value"))
+	if err != nil {
+		t.Fatalf("call: %v", err)
+	}
+	gotResponse, err := json.Marshal(result)
+	if err != nil {
+		t.Fatalf("marshal result: %v", err)
+	}
+	if !wireJSONBytesEqualReceptionWorkspacesClient(gotResponse, []byte(`{
+  "workspace_id": "value",
+  "is_deleted": true
+}`)) {
+		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "workspace_id": "value",
+  "is_deleted": true
+}`)
+	}
+
+	req := receiveWireReceptionWorkspacesClient(t, recorded)
+	if req.Method != "DELETE" {
+		t.Fatalf("method: got %q want %q", req.Method, "DELETE")
+	}
+	if req.Path != "/v1/reception/reseller/workspaces/value" {
+		t.Fatalf("path: got %q want %q", req.Path, "/v1/reception/reseller/workspaces/value")
+	}
+}
+
+func TestDeleteWireError422(t *testing.T) {
+	t.Parallel()
+
+	server, _ := serveWireReceptionWorkspacesClient(t, 422, `{
+  "detail": [
+    {
+      "loc": [
+        "value"
+      ],
+      "msg": "value",
+      "type": "value"
+    }
+  ]
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+		option.WithMaxAttempts(1),
+	))
+
+	_, err := client.Delete(context.Background(), string("value"))
 	if err == nil {
 		t.Fatal("expected an error for a 422 response")
 	}

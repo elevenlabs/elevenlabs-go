@@ -1,0 +1,45 @@
+package types
+
+import (
+	"fmt"
+)
+
+type BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent string
+
+const (
+	BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentAmerican     BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent = "american"
+	BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentBritish      BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent = "british"
+	BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentAustralian   BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent = "australian"
+	BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentCanadian     BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent = "canadian"
+	BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentIndian       BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent = "indian"
+	BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentNigerian     BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent = "nigerian"
+	BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentScottish     BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent = "scottish"
+	BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentSouthAfrican BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent = "south_african"
+)
+
+func NewBodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentFromString(s string) (BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent, error) {
+	switch s {
+	case "american":
+		return BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentAmerican, nil
+	case "british":
+		return BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentBritish, nil
+	case "australian":
+		return BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentAustralian, nil
+	case "canadian":
+		return BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentCanadian, nil
+	case "indian":
+		return BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentIndian, nil
+	case "nigerian":
+		return BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentNigerian, nil
+	case "scottish":
+		return BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentScottish, nil
+	case "south_african":
+		return BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccentSouthAfrican, nil
+	}
+	var t BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent) Ptr() *BodySpeechToSpeechStreamingV1SpeechToSpeechVoiceIdStreamPostTargetAccent {
+	return &e
+}

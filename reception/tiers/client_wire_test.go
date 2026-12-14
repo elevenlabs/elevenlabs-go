@@ -27,6 +27,15 @@ func TestListWire(t *testing.T) {
       "monthly_price_usd": 9.99,
       "annual_price_usd": 9.99,
       "included_minutes_per_month": 9.99,
+      "channel_pools": [
+        {
+          "channels": [
+            "phone"
+          ],
+          "included_units": 9.99,
+          "overage_price_per_unit_usd": 9.99
+        }
+      ],
       "overage_price_per_minute_usd": 9.99,
       "max_phone_numbers": 123,
       "concurrent_calls": 123,
@@ -59,6 +68,15 @@ func TestListWire(t *testing.T) {
       "monthly_price_usd": 9.99,
       "annual_price_usd": 9.99,
       "included_minutes_per_month": 9.99,
+      "channel_pools": [
+        {
+          "channels": [
+            "phone"
+          ],
+          "included_units": 9.99,
+          "overage_price_per_unit_usd": 9.99
+        }
+      ],
       "overage_price_per_minute_usd": 9.99,
       "max_phone_numbers": 123,
       "concurrent_calls": 123,
@@ -78,6 +96,15 @@ func TestListWire(t *testing.T) {
       "monthly_price_usd": 9.99,
       "annual_price_usd": 9.99,
       "included_minutes_per_month": 9.99,
+      "channel_pools": [
+        {
+          "channels": [
+            "phone"
+          ],
+          "included_units": 9.99,
+          "overage_price_per_unit_usd": 9.99
+        }
+      ],
       "overage_price_per_minute_usd": 9.99,
       "max_phone_numbers": 123,
       "concurrent_calls": 123,

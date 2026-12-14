@@ -4830,16 +4830,6 @@ Update Ticket
 
 - `ticketId` (required)
 
-### `Delete`
-
-`DELETE /v1/support/tickets/{ticket_id}`
-
-Delete Ticket
-
-**Parameters:**
-
-- `ticketId` (required)
-
 ## Realtime
 
 ### `ListConversationGroups`
@@ -5496,6 +5486,31 @@ Get Workspace Usage
 
 Get Workspace Cost Usage
 
+### `List`
+
+`GET /v1/reception/reseller/workspaces/usage`
+
+List Reseller Workspaces Usage
+
+**Parameters:**
+
+- `startUnix` (required)
+- `endUnix` (required)
+- `cursor`
+- `pageSize`
+
+### `Get`
+
+`GET /v1/reception/reseller/workspaces/{workspace_id}/usage`
+
+Get Reseller Workspace Usage
+
+**Parameters:**
+
+- `workspaceId` (required)
+- `startUnix` (required)
+- `endUnix` (required)
+
 ## Requests
 
 ### `Get`
@@ -5907,6 +5922,33 @@ Delete Knowledge Source
 
 Add Url Source
 
+## BillingPeriods
+
+### `List`
+
+`GET /v1/reception/reseller/workspaces/billing-periods`
+
+List Reseller Workspaces Billing Periods
+
+**Parameters:**
+
+- `periods`
+- `endedAfterUnix`
+- `cursor`
+- `pageSize`
+
+### `Get`
+
+`GET /v1/reception/reseller/workspaces/{workspace_id}/billing-periods`
+
+Get Reseller Workspace Billing Periods
+
+**Parameters:**
+
+- `workspaceId` (required)
+- `periods`
+- `endedAfterUnix`
+
 ## Workspaces
 
 ### `List`
@@ -5933,6 +5975,16 @@ Create Reseller Workspace
 `PATCH /v1/reception/reseller/workspaces/{workspace_id}`
 
 Update Reseller Workspace
+
+**Parameters:**
+
+- `workspaceId` (required)
+
+### `Delete`
+
+`DELETE /v1/reception/reseller/workspaces/{workspace_id}`
+
+Soft Delete Reseller Workspace
 
 **Parameters:**
 

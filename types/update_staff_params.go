@@ -7,7 +7,7 @@ import (
 
 // Update an existing staff member's information.
 type UpdateStaffParams struct {
-	// Whether to offer a working_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.
+	// Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.
 	PerResourceTimezones *bool `json:"per_resource_timezones,omitempty" xml:"per_resource_timezones,omitempty"`
 	extraProperties      map[string]interface{}
 }

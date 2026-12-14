@@ -2,20 +2,15 @@ package types
 
 import (
 	"encoding/json"
+	"fmt"
 	"github.com/elevenlabs/elevenlabs-go/internal"
+	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
 )
 
 type UpdateKeyterms struct {
-	MessageType     *string  `json:"message_type,omitempty" xml:"message_type,omitempty"`
+	messageType     string
 	Keyterms        []string `json:"keyterms" xml:"keyterms" required:"true"`
 	extraProperties map[string]interface{}
-}
-
-func (u *UpdateKeyterms) GetMessageType() (value *string) {
-	if u == nil {
-		return
-	}
-	return u.MessageType
 }
 
 func (u *UpdateKeyterms) GetKeyterms() (value []string) {
@@ -25,12 +20,12 @@ func (u *UpdateKeyterms) GetKeyterms() (value []string) {
 	return u.Keyterms
 }
 
-func (u *UpdateKeyterms) SetMessageType(messageType *string) {
-	u.MessageType = messageType
-}
-
 func (u *UpdateKeyterms) SetKeyterms(keyterms []string) {
 	u.Keyterms = keyterms
+}
+
+func (u *UpdateKeyterms) MessageType() string {
+	return u.messageType
 }
 
 func (u *UpdateKeyterms) GetExtraProperties() map[string]interface{} {
@@ -49,13 +44,26 @@ func (u UpdateKeyterms) String() string {
 }
 
 func (u *UpdateKeyterms) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateKeyterms
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
+	if err := unmarshal.ValidateRequiredJSONKeys(data, u); err != nil {
 		return err
 	}
-	*u = UpdateKeyterms(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	type alias UpdateKeyterms
+	var tmp alias
+	if err := json.Unmarshal(data, &tmp); err != nil {
+		return err
+	}
+	*u = UpdateKeyterms(tmp)
+	var literals struct {
+		MessageType *string `json:"message_type"`
+	}
+	if err := json.Unmarshal(data, &literals); err != nil {
+		return err
+	}
+	if literals.MessageType != nil && *literals.MessageType != "update_keyterms" {
+		return fmt.Errorf("unexpected value for literal on type %T; expected %v got %v", u, "update_keyterms", *literals.MessageType)
+	}
+	u.messageType = "update_keyterms"
+	extraProperties, err := internal.ExtractExtraProperties(data, *u, "message_type")
 	if err != nil {
 		return err
 	}
@@ -67,8 +75,10 @@ func (u *UpdateKeyterms) MarshalJSON() ([]byte, error) {
 	type embed UpdateKeyterms
 	var marshaler = struct {
 		embed
+		MessageType string `json:"message_type"`
 	}{
-		embed: embed(*u),
+		embed:       embed(*u),
+		MessageType: "update_keyterms",
 	}
 	return json.Marshal(marshaler)
 }

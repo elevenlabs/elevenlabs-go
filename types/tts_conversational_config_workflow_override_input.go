@@ -29,6 +29,8 @@ type TtsConversationalConfigWorkflowOverrideInput struct {
 	SimilarityBoost *float64 `json:"similarity_boost,omitempty" xml:"similarity_boost,omitempty"`
 	// The clone strength for generated speech
 	CloneStrength *float64 `json:"clone_strength,omitempty" xml:"clone_strength,omitempty"`
+	// The gain in dB for generated speech
+	GainDb *float64 `json:"gain_db,omitempty" xml:"gain_db,omitempty"`
 	// Method for converting numbers to words before converting text to speech. If set to SYSTEM_PROMPT, the system prompt will be updated to include normalization instructions. If set to ELEVENLABS, the text will be normalized after generation, incurring slight additional latency.
 	TextNormalisationType *TextNormalisationType `json:"text_normalisation_type,omitempty" xml:"text_normalisation_type,omitempty"`
 	// The pronunciation dictionary locators
@@ -117,6 +119,13 @@ func (t *TtsConversationalConfigWorkflowOverrideInput) GetCloneStrength() (value
 	return t.CloneStrength
 }
 
+func (t *TtsConversationalConfigWorkflowOverrideInput) GetGainDb() (value *float64) {
+	if t == nil {
+		return
+	}
+	return t.GainDb
+}
+
 func (t *TtsConversationalConfigWorkflowOverrideInput) GetTextNormalisationType() (value *TextNormalisationType) {
 	if t == nil {
 		return
@@ -187,6 +196,10 @@ func (t *TtsConversationalConfigWorkflowOverrideInput) SetSimilarityBoost(simila
 
 func (t *TtsConversationalConfigWorkflowOverrideInput) SetCloneStrength(cloneStrength *float64) {
 	t.CloneStrength = cloneStrength
+}
+
+func (t *TtsConversationalConfigWorkflowOverrideInput) SetGainDb(gainDb *float64) {
+	t.GainDb = gainDb
 }
 
 func (t *TtsConversationalConfigWorkflowOverrideInput) SetTextNormalisationType(textNormalisationType *TextNormalisationType) {

@@ -238,39 +238,3 @@ func (r *RawClient) Update(ctx context.Context, ticketId string, request *custom
 		Body:       &response,
 	}, nil
 }
-
-// Delete ticket
-func (r *RawClient) Delete(ctx context.Context, ticketId string, opts ...option.RequestOption) (*core.Response[any], error) {
-	options := core.NewRequestOptions(opts...)
-	baseURL := internal.ResolveBaseURL(
-		options.BaseURL,
-		r.baseURL,
-		"https://api.elevenlabs.io",
-	)
-	endpointURL := internal.EncodeURL(baseURL+"/v1/support/tickets/%v", ticketId)
-	headers := internal.MergeHeaders(
-		r.options.ToHeader(),
-		options.ToHeader(),
-	)
-	raw, err := r.caller.Call(
-		ctx,
-		&internal.CallParams{
-			URL:             endpointURL,
-			Method:          http.MethodDelete,
-			Headers:         headers,
-			MaxAttempts:     options.MaxAttempts,
-			DisableRetries:  options.DisableRetries,
-			BodyProperties:  options.BodyProperties,
-			QueryParameters: options.QueryParameters,
-			Client:          options.HTTPClient,
-		},
-	)
-	if err != nil {
-		return nil, err
-	}
-	return &core.Response[any]{
-		StatusCode: raw.StatusCode,
-		Header:     raw.Header,
-		Body:       nil,
-	}, nil
-}

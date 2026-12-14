@@ -7,7 +7,7 @@ import (
 func TestUpdateKeytermsRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
-  "message_type": "value",
+  "message_type": "update_keyterms",
   "keyterms": [
     "value"
   ]

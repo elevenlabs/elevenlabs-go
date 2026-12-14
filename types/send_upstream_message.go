@@ -9,6 +9,7 @@ import (
 type SendUpstreamMessage struct {
 	Type          string
 	AgentResponse *AgentResponse
+	InitAck       *InitAck
 	Pong          *Pong
 }
 
@@ -20,6 +21,16 @@ func (s *SendUpstreamMessage) GetAgentResponse() *AgentResponse {
 		return nil
 	}
 	return s.AgentResponse
+}
+
+func (s *SendUpstreamMessage) GetInitAck() *InitAck {
+	if s == nil {
+		return nil
+	}
+	if s.InitAck == nil {
+		return nil
+	}
+	return s.InitAck
 }
 
 func (s *SendUpstreamMessage) GetPong() *Pong {
@@ -57,6 +68,12 @@ func (s *SendUpstreamMessage) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		s.AgentResponse = value
+	case "init_ack":
+		value := new(InitAck)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.InitAck = value
 	case "pong":
 		value := new(Pong)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -74,6 +91,9 @@ func (s SendUpstreamMessage) MarshalJSON() ([]byte, error) {
 	if s.AgentResponse != nil {
 		return internal.MarshalJSONWithDiscriminant(s.AgentResponse, "type", "agent_response")
 	}
+	if s.InitAck != nil {
+		return internal.MarshalJSONWithDiscriminant(s.InitAck, "type", "init_ack")
+	}
 	if s.Pong != nil {
 		return internal.MarshalJSONWithDiscriminant(s.Pong, "type", "pong")
 	}
@@ -82,12 +102,16 @@ func (s SendUpstreamMessage) MarshalJSON() ([]byte, error) {
 
 type SendUpstreamMessageVisitor interface {
 	VisitAgentResponse(*AgentResponse) error
+	VisitInitAck(*InitAck) error
 	VisitPong(*Pong) error
 }
 
 func (s *SendUpstreamMessage) Accept(visitor SendUpstreamMessageVisitor) error {
 	if s.AgentResponse != nil {
 		return visitor.VisitAgentResponse(s.AgentResponse)
+	}
+	if s.InitAck != nil {
+		return visitor.VisitInitAck(s.InitAck)
 	}
 	if s.Pong != nil {
 		return visitor.VisitPong(s.Pong)
@@ -102,6 +126,9 @@ func (s *SendUpstreamMessage) validate() error {
 	var fields []string
 	if s.AgentResponse != nil {
 		fields = append(fields, "agent_response")
+	}
+	if s.InitAck != nil {
+		fields = append(fields, "init_ack")
 	}
 	if s.Pong != nil {
 		fields = append(fields, "pong")

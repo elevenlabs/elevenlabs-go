@@ -24,6 +24,8 @@ type BodyCreateDubbingProjectV1DubbingProjectPost struct {
 	WebhookIds []string `json:"webhook_ids,omitempty" xml:"webhook_ids,omitempty"`
 	// Optional shortcut: also create a language target in this BCP-47 language, queued to start once the project is ready — equivalent to creating the project and then creating one language target. Must be one of the [languages the dubbing model supports](https://elevenlabs.io/docs/help-center/product/dubbing/which-languages-are-supported-in-dubbing), and a region-qualified tag must be one of the supported dialects. This is the first language target, so it consumes the project's minimum charge rather than adding to it. Its ID is returned in `language_ids`.
 	TargetLanguage *string `json:"target_language,omitempty" xml:"target_language,omitempty"`
+	// Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.
+	Priority *int `json:"priority,omitempty" xml:"priority,omitempty" min:"0" max:"9"`
 	// Enterprise only. Optional JSON transcript to use instead of transcribing the source: a `{"segments": [...]}` document, at most 20,000 segments and 4 MiB. See [Bring your own transcript](https://elevenlabs.io/docs/eleven-api/guides/how-to/dubbing/bring-your-own-transcript) for the segment fields and their constraints. `source_language` is required whenever a transcript is provided. If any segment carries a `translation`, `target_language` is required and every segment must carry one; those translations seed the target created via `target_language`, which then skips machine translation.
 	Transcript *string `json:"transcript,omitempty" xml:"transcript,omitempty"`
 }
@@ -84,6 +86,13 @@ func (b *BodyCreateDubbingProjectV1DubbingProjectPost) GetTargetLanguage() (valu
 	return b.TargetLanguage
 }
 
+func (b *BodyCreateDubbingProjectV1DubbingProjectPost) GetPriority() (value *int) {
+	if b == nil {
+		return
+	}
+	return b.Priority
+}
+
 func (b *BodyCreateDubbingProjectV1DubbingProjectPost) GetTranscript() (value *string) {
 	if b == nil {
 		return
@@ -121,6 +130,10 @@ func (b *BodyCreateDubbingProjectV1DubbingProjectPost) SetWebhookIds(webhookIds 
 
 func (b *BodyCreateDubbingProjectV1DubbingProjectPost) SetTargetLanguage(targetLanguage *string) {
 	b.TargetLanguage = targetLanguage
+}
+
+func (b *BodyCreateDubbingProjectV1DubbingProjectPost) SetPriority(priority *int) {
+	b.Priority = priority
 }
 
 func (b *BodyCreateDubbingProjectV1DubbingProjectPost) SetTranscript(transcript *string) {

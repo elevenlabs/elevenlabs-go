@@ -32,6 +32,29 @@ func (s *SendAudioChunk) GetUpdateKeyterms() *UpdateKeyterms {
 }
 
 func (s *SendAudioChunk) UnmarshalJSON(data []byte) error {
+	var unionKeys map[string]json.RawMessage
+	_ = json.Unmarshal(data, &unionKeys)
+	hasLiteral := func(key string, want interface{}) bool {
+		raw, ok := unionKeys[key]
+		if !ok {
+			return false
+		}
+		var got interface{}
+		return json.Unmarshal(raw, &got) == nil && got == want
+	}
+	matchedLiteral := false
+	if hasLiteral("message_type", "update_keyterms") {
+		matchedLiteral = true
+		var valueUpdateKeytermsLiteral *UpdateKeyterms
+		if err := json.Unmarshal(data, &valueUpdateKeytermsLiteral); err == nil {
+			s.typ = "UpdateKeyterms"
+			s.UpdateKeyterms = valueUpdateKeytermsLiteral
+			return nil
+		}
+	}
+	if matchedLiteral {
+		return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+	}
 	var valueInputAudioChunk *InputAudioChunk
 	if err := json.Unmarshal(data, &valueInputAudioChunk); err == nil {
 		s.typ = "InputAudioChunk"

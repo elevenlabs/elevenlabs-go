@@ -38,6 +38,8 @@ type ConversationHistoryMetadataCommonModel struct {
 	AgentCreatedFrom                    *AgentDefinitionSource          `json:"agent_created_from,omitempty" xml:"agent_created_from,omitempty"`
 	AgentLastUpdatedFrom                *AgentDefinitionSource          `json:"agent_last_updated_from,omitempty" xml:"agent_last_updated_from,omitempty"`
 	VoiceRewards                        []*ConversationVoiceRewardModel `json:"voice_rewards,omitempty" xml:"voice_rewards,omitempty"`
+	// Delivery status of each post-call webhook event the conversation's webhook settings send. Unset until the conversation's post-call webhooks run, and for conversations from before this field was added.
+	PostCallWebhooks map[string]*PostCallWebhookDelivery `json:"post_call_webhooks,omitempty"`
 	// Total fiat cost of the conversation in USD, i.e. the sum of the LLM price and the non-LLM platform price (the fiat analogue of ``cost``). ``None`` when neither is set (e.g. conversations that predate fiat cost tracking).
 	CostFiat        *float64 `json:"cost_fiat,omitempty" xml:"cost_fiat,omitempty"`
 	extraProperties map[string]interface{}
@@ -246,6 +248,13 @@ func (c *ConversationHistoryMetadataCommonModel) GetVoiceRewards() (value []*Con
 	return c.VoiceRewards
 }
 
+func (c *ConversationHistoryMetadataCommonModel) GetPostCallWebhooks() (value map[string]*PostCallWebhookDelivery) {
+	if c == nil {
+		return
+	}
+	return c.PostCallWebhooks
+}
+
 func (c *ConversationHistoryMetadataCommonModel) GetCostFiat() (value *float64) {
 	if c == nil {
 		return
@@ -367,6 +376,10 @@ func (c *ConversationHistoryMetadataCommonModel) SetAgentLastUpdatedFrom(agentLa
 
 func (c *ConversationHistoryMetadataCommonModel) SetVoiceRewards(voiceRewards []*ConversationVoiceRewardModel) {
 	c.VoiceRewards = voiceRewards
+}
+
+func (c *ConversationHistoryMetadataCommonModel) SetPostCallWebhooks(postCallWebhooks map[string]*PostCallWebhookDelivery) {
+	c.PostCallWebhooks = postCallWebhooks
 }
 
 func (c *ConversationHistoryMetadataCommonModel) SetCostFiat(costFiat *float64) {

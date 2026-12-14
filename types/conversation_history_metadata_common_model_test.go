@@ -331,6 +331,16 @@ func TestConversationHistoryMetadataCommonModelRoundTrip(t *testing.T) {
       "reward_usd_cents": 9.99
     }
   ],
+  "post_call_webhooks": {
+    "key": {
+      "status": "delivered",
+      "reason": "not_configured",
+      "http_status_code": 123,
+      "webhook_id": "value",
+      "attempts": 123,
+      "updated_at_unix_secs": 123
+    }
+  },
   "cost_fiat": 9.99
 }`
 	assertRoundTrip(t, wire, new(ConversationHistoryMetadataCommonModel))
