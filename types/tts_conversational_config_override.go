@@ -21,6 +21,8 @@ type TtsConversationalConfigOverride struct {
 	SimilarityBoost *float64 `json:"similarity_boost,omitempty" xml:"similarity_boost,omitempty"`
 	// The clone strength for generated speech
 	CloneStrength *float64 `json:"clone_strength,omitempty" xml:"clone_strength,omitempty"`
+	// The gain in dB for generated speech
+	GainDb *float64 `json:"gain_db,omitempty" xml:"gain_db,omitempty"`
 	// The pronunciation dictionary locators
 	PronunciationDictionaryLocators []*PydanticPronunciationDictionaryVersionLocator `json:"pronunciation_dictionary_locators,omitempty" xml:"pronunciation_dictionary_locators,omitempty"`
 	extraProperties                 map[string]interface{}
@@ -75,6 +77,13 @@ func (t *TtsConversationalConfigOverride) GetCloneStrength() (value *float64) {
 	return t.CloneStrength
 }
 
+func (t *TtsConversationalConfigOverride) GetGainDb() (value *float64) {
+	if t == nil {
+		return
+	}
+	return t.GainDb
+}
+
 func (t *TtsConversationalConfigOverride) GetPronunciationDictionaryLocators() (value []*PydanticPronunciationDictionaryVersionLocator) {
 	if t == nil {
 		return
@@ -108,6 +117,10 @@ func (t *TtsConversationalConfigOverride) SetSimilarityBoost(similarityBoost *fl
 
 func (t *TtsConversationalConfigOverride) SetCloneStrength(cloneStrength *float64) {
 	t.CloneStrength = cloneStrength
+}
+
+func (t *TtsConversationalConfigOverride) SetGainDb(gainDb *float64) {
+	t.GainDb = gainDb
 }
 
 func (t *TtsConversationalConfigOverride) SetPronunciationDictionaryLocators(pronunciationDictionaryLocators []*PydanticPronunciationDictionaryVersionLocator) {

@@ -105,7 +105,8 @@ func TestGetResponseUnitTestResponseModelRoundTrip(t *testing.T) {
           "convai_asr_provider": "value",
           "convai_tts_model": "value",
           "convai_tts_cascade": "value",
-          "voice_id": "value"
+          "voice_id": "value",
+          "language": "value"
         },
         "rag_retrieval_info": {
           "chunks": [
@@ -268,7 +269,8 @@ func TestGetResponseUnitTestResponseModelRoundTrip(t *testing.T) {
         "convai_asr_provider": "value",
         "convai_tts_model": "value",
         "convai_tts_cascade": "value",
-        "voice_id": "value"
+        "voice_id": "value",
+        "language": "value"
       },
       "rag_retrieval_info": {
         "chunks": [

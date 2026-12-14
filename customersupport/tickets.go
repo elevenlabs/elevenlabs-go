@@ -891,6 +891,7 @@ func (c *CreateTicketMessageRequestAuthor) validate() error {
 
 type UpdateTicketRequest struct {
 	TicketId           string                                `json:"-" url:"-"`
+	Archived           *bool                                 `json:"archived,omitempty" xml:"archived,omitempty"`
 	Subject            *string                               `json:"subject,omitempty" xml:"subject,omitempty"`
 	Status             *types.TicketStatus                   `json:"status,omitempty" xml:"status,omitempty"`
 	Priority           *types.TicketPriority                 `json:"priority,omitempty" xml:"priority,omitempty"`
@@ -906,6 +907,13 @@ func (u *UpdateTicketRequest) GetTicketId() (value string) {
 		return
 	}
 	return u.TicketId
+}
+
+func (u *UpdateTicketRequest) GetArchived() (value *bool) {
+	if u == nil {
+		return
+	}
+	return u.Archived
 }
 
 func (u *UpdateTicketRequest) GetSubject() (value *string) {
@@ -966,6 +974,10 @@ func (u *UpdateTicketRequest) GetSubscribers() (value []*types.TicketSubscriberR
 
 func (u *UpdateTicketRequest) SetTicketId(ticketId string) {
 	u.TicketId = ticketId
+}
+
+func (u *UpdateTicketRequest) SetArchived(archived *bool) {
+	u.Archived = archived
 }
 
 func (u *UpdateTicketRequest) SetSubject(subject *string) {

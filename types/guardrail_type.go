@@ -23,6 +23,8 @@ const (
 	GuardrailTypeProfanity             GuardrailType = "profanity"
 	GuardrailTypeReligionOrPolitics    GuardrailType = "religion_or_politics"
 	GuardrailTypeMedicalAndLegal       GuardrailType = "medical_and_legal"
+	GuardrailTypeSyntheticVoice        GuardrailType = "synthetic_voice"
+	GuardrailTypeHumanVoice            GuardrailType = "human_voice"
 	GuardrailTypeGuardrail             GuardrailType = "guardrail"
 )
 
@@ -60,6 +62,10 @@ func NewGuardrailTypeFromString(s string) (GuardrailType, error) {
 		return GuardrailTypeReligionOrPolitics, nil
 	case "medical_and_legal":
 		return GuardrailTypeMedicalAndLegal, nil
+	case "synthetic_voice":
+		return GuardrailTypeSyntheticVoice, nil
+	case "human_voice":
+		return GuardrailTypeHumanVoice, nil
 	case "guardrail":
 		return GuardrailTypeGuardrail, nil
 	}

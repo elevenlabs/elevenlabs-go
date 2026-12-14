@@ -14,18 +14,19 @@ import (
 
 // TranslationConnectRequest holds the handshake parameters of the translation channel.
 type TranslationConnectRequest struct {
-	Authorization          *string
-	TargetLanguage         string
-	SourceLanguage         *string
-	VoiceId                string
-	InputFormat            *types.TranslationRealtimeInputFormat
-	OutputFormat           *types.TranslationRealtimeOutputFormat
-	TtsModelId             *types.TranslationRealtimeTtsModelId
-	SttModelId             *types.TranslationRealtimeSttModelId
-	ApplyTextNormalization *types.TranslationRealtimeApplyTextNormalization
-	Eagerness              *types.TranslationRealtimeEagerness
-	ClientSessionId        *string
-	EnableLogging          *bool
+	Authorization                   *string
+	TargetLanguage                  string
+	SourceLanguage                  *string
+	VoiceId                         string
+	InputFormat                     *types.TranslationRealtimeInputFormat
+	OutputFormat                    *types.TranslationRealtimeOutputFormat
+	TtsModelId                      *types.TranslationRealtimeTtsModelId
+	SttModelId                      *types.TranslationRealtimeSttModelId
+	ApplyTextNormalization          *types.TranslationRealtimeApplyTextNormalization
+	PronunciationDictionaryLocators []string
+	Eagerness                       *types.TranslationRealtimeEagerness
+	ClientSessionId                 *string
+	EnableLogging                   *bool
 }
 
 // Realtime opens a connection to the translation channel. The client's
@@ -47,6 +48,7 @@ func (c *Client) Realtime(ctx context.Context, request *TranslationConnectReques
 	internal.AddWebSocketQuery(query, "tts_model_id", request.TtsModelId)
 	internal.AddWebSocketQuery(query, "stt_model_id", request.SttModelId)
 	internal.AddWebSocketQuery(query, "apply_text_normalization", request.ApplyTextNormalization)
+	internal.AddWebSocketQuery(query, "pronunciation_dictionary_locators", request.PronunciationDictionaryLocators)
 	internal.AddWebSocketQuery(query, "eagerness", request.Eagerness)
 	internal.AddWebSocketQuery(query, "client_session_id", request.ClientSessionId)
 	internal.AddWebSocketQuery(query, "enable_logging", request.EnableLogging)
@@ -69,8 +71,8 @@ func (c *Client) Realtime(ctx context.Context, request *TranslationConnectReques
 			for _, platformHeader := range [][2]string{
 				{"X-Fern-Language", "Go"},
 				{"X-Fern-SDK-Name", "github.com/elevenlabs/elevenlabs-go"},
-				{"X-Fern-SDK-Version", "v1.2.0"},
-				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.2.0"},
+				{"X-Fern-SDK-Version", "v1.3.1"},
+				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.3.1"},
 			} {
 				if header.Get(platformHeader[0]) == "" {
 					header.Set(platformHeader[0], platformHeader[1])

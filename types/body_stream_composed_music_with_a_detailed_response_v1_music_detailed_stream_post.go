@@ -23,6 +23,8 @@ type BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost struc
 	ForceInstrumental *bool `json:"force_instrumental,omitempty" xml:"force_instrumental,omitempty"`
 	// The ID of the finetune to use for the generation
 	FinetuneId *string `json:"finetune_id,omitempty" xml:"finetune_id,omitempty" maxLength:"100"`
+	// How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+	FinetuneStrength *float64 `json:"finetune_strength,omitempty" xml:"finetune_strength,omitempty" max:"1"`
 	// Whether to store the generated song for inpainting.
 	StoreForInpainting *bool `json:"store_for_inpainting,omitempty" xml:"store_for_inpainting,omitempty"`
 	// Whether to return the timestamps of the words in the generated song.
@@ -94,6 +96,13 @@ func (b *BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost) 
 	return b.FinetuneId
 }
 
+func (b *BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost) GetFinetuneStrength() (value *float64) {
+	if b == nil {
+		return
+	}
+	return b.FinetuneStrength
+}
+
 func (b *BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost) GetStoreForInpainting() (value *bool) {
 	if b == nil {
 		return
@@ -149,6 +158,10 @@ func (b *BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost) 
 
 func (b *BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost) SetFinetuneId(finetuneId *string) {
 	b.FinetuneId = finetuneId
+}
+
+func (b *BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost) SetFinetuneStrength(finetuneStrength *float64) {
+	b.FinetuneStrength = finetuneStrength
 }
 
 func (b *BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost) SetStoreForInpainting(storeForInpainting *bool) {

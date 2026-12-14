@@ -31,6 +31,8 @@ func TestConversationSummaryResponseModelRoundTrip(t *testing.T) {
     "value"
   ],
   "direction": "inbound",
+  "user_phone_number": "value",
+  "agent_phone_number": "value",
   "rating": 9.99,
   "sentiment_analysis": {
     "overall_label": "positive",

@@ -26,6 +26,8 @@ type TtsConversationalConfigOutput struct {
 	SimilarityBoost *float64 `json:"similarity_boost,omitempty" xml:"similarity_boost,omitempty" min:"0" max:"1"`
 	// The clone strength for generated speech
 	CloneStrength *float64 `json:"clone_strength,omitempty" xml:"clone_strength,omitempty" min:"0" max:"1"`
+	// The gain in dB for generated speech
+	GainDb *float64 `json:"gain_db,omitempty" xml:"gain_db,omitempty" min:"-12" max:"12"`
 	// Method for converting numbers to words before sending to TTS
 	TextNormalisationType *TextNormalisationType `json:"text_normalisation_type,omitempty" xml:"text_normalisation_type,omitempty"`
 	// The pronunciation dictionary locators
@@ -114,6 +116,13 @@ func (t *TtsConversationalConfigOutput) GetCloneStrength() (value *float64) {
 	return t.CloneStrength
 }
 
+func (t *TtsConversationalConfigOutput) GetGainDb() (value *float64) {
+	if t == nil {
+		return
+	}
+	return t.GainDb
+}
+
 func (t *TtsConversationalConfigOutput) GetTextNormalisationType() (value *TextNormalisationType) {
 	if t == nil {
 		return
@@ -184,6 +193,10 @@ func (t *TtsConversationalConfigOutput) SetSimilarityBoost(similarityBoost *floa
 
 func (t *TtsConversationalConfigOutput) SetCloneStrength(cloneStrength *float64) {
 	t.CloneStrength = cloneStrength
+}
+
+func (t *TtsConversationalConfigOutput) SetGainDb(gainDb *float64) {
+	t.GainDb = gainDb
 }
 
 func (t *TtsConversationalConfigOutput) SetTextNormalisationType(textNormalisationType *TextNormalisationType) {

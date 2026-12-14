@@ -39,8 +39,8 @@ func (h *TerminatingHandler[T, E]) Handle(request httptransport.Request) (*httpt
 	for _, platformHeader := range [][2]string{
 		{"X-Fern-Language", "Go"},
 		{"X-Fern-SDK-Name", "github.com/elevenlabs/elevenlabs-go"},
-		{"X-Fern-SDK-Version", "v1.2.0"},
-		{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.2.0"},
+		{"X-Fern-SDK-Version", "v1.3.1"},
+		{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.3.1"},
 	} {
 		if req.Header.Get(platformHeader[0]) == "" {
 			req.Header.Set(platformHeader[0], platformHeader[1])
@@ -95,8 +95,8 @@ func (h *TerminatingHandler[T, E]) HandleStream(request httptransport.Request) (
 	for _, platformHeader := range [][2]string{
 		{"X-Fern-Language", "Go"},
 		{"X-Fern-SDK-Name", "github.com/elevenlabs/elevenlabs-go"},
-		{"X-Fern-SDK-Version", "v1.2.0"},
-		{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.2.0"},
+		{"X-Fern-SDK-Version", "v1.3.1"},
+		{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.3.1"},
 	} {
 		if req.Header.Get(platformHeader[0]) == "" {
 			req.Header.Set(platformHeader[0], platformHeader[1])

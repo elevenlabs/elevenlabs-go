@@ -151,6 +151,7 @@ type ConfigManager struct {
 	locations                  apiconfig.Config
 	businessProfile            apiconfig.Config
 	knowledgeSources           apiconfig.Config
+	billingPeriods             apiconfig.Config
 	workspaces                 apiconfig.Config
 	team                       apiconfig.Config
 	subscriptions              apiconfig.Config
@@ -312,6 +313,7 @@ func NewConfigManager(config apiconfig.Config) *ConfigManager {
 		locations:                  config,
 		businessProfile:            config,
 		knowledgeSources:           config,
+		billingPeriods:             config,
 		workspaces:                 config,
 		team:                       config,
 		subscriptions:              config,
@@ -473,6 +475,7 @@ func (c *ConfigManager) SetBaseURL(baseURL string) {
 	c.locations.SetBaseURL(baseURL)
 	c.businessProfile.SetBaseURL(baseURL)
 	c.knowledgeSources.SetBaseURL(baseURL)
+	c.billingPeriods.SetBaseURL(baseURL)
 	c.workspaces.SetBaseURL(baseURL)
 	c.team.SetBaseURL(baseURL)
 	c.subscriptions.SetBaseURL(baseURL)
@@ -633,6 +636,7 @@ func (c *ConfigManager) SetTimeout(timeout time.Duration) {
 	c.locations.SetTimeout(timeout)
 	c.businessProfile.SetTimeout(timeout)
 	c.knowledgeSources.SetTimeout(timeout)
+	c.billingPeriods.SetTimeout(timeout)
 	c.workspaces.SetTimeout(timeout)
 	c.team.SetTimeout(timeout)
 	c.subscriptions.SetTimeout(timeout)
@@ -793,6 +797,7 @@ func (c *ConfigManager) SetRetryConfig(retry apiconfig.RetryConfig) {
 	c.locations.SetRetryConfig(retry)
 	c.businessProfile.SetRetryConfig(retry)
 	c.knowledgeSources.SetRetryConfig(retry)
+	c.billingPeriods.SetRetryConfig(retry)
 	c.workspaces.SetRetryConfig(retry)
 	c.team.SetRetryConfig(retry)
 	c.subscriptions.SetRetryConfig(retry)
@@ -1663,6 +1668,12 @@ func (c *ConfigManager) GetBusinessProfile() *apiconfig.Config {
 // Returns a pointer to the service-specific config for use in API calls.
 func (c *ConfigManager) GetKnowledgeSources() *apiconfig.Config {
 	return &c.knowledgeSources
+}
+
+// GetBillingPeriods returns the configuration for the BillingPeriods service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetBillingPeriods() *apiconfig.Config {
+	return &c.billingPeriods
 }
 
 // GetWorkspaces returns the configuration for the Workspaces service.

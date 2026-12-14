@@ -42,6 +42,12 @@ const (
 	AuditActivityNameDomainVerificationManagement                   AuditActivityName = "Domain Verification Management"
 	AuditActivityNameDomainVerificationRemoval                      AuditActivityName = "Domain Verification Removal"
 	AuditActivityNameDomainVerificationStatusUpdate                 AuditActivityName = "Domain Verification Status Update"
+	AuditActivityNameElevenAiAccountCreated                         AuditActivityName = "ElevenAI Account Created"
+	AuditActivityNameElevenAiMeetingAccessUpdated                   AuditActivityName = "ElevenAI Meeting Access Updated"
+	AuditActivityNameElevenAiMeetingAutoShared                      AuditActivityName = "ElevenAI Meeting Auto Shared"
+	AuditActivityNameElevenAiMeetingPublished                       AuditActivityName = "ElevenAI Meeting Published"
+	AuditActivityNameElevenAiMeetingShareLinkRotated                AuditActivityName = "ElevenAI Meeting Share Link Rotated"
+	AuditActivityNameElevenAiMeetingUnpublished                     AuditActivityName = "ElevenAI Meeting Unpublished"
 	AuditActivityNameEncryptionKeyDeleted                           AuditActivityName = "Encryption Key Deleted"
 	AuditActivityNameEncryptionKeyPaused                            AuditActivityName = "Encryption Key Paused"
 	AuditActivityNameEncryptionKeyRegistered                        AuditActivityName = "Encryption Key Registered"
@@ -223,6 +229,18 @@ func NewAuditActivityNameFromString(s string) (AuditActivityName, error) {
 		return AuditActivityNameDomainVerificationRemoval, nil
 	case "Domain Verification Status Update":
 		return AuditActivityNameDomainVerificationStatusUpdate, nil
+	case "ElevenAI Account Created":
+		return AuditActivityNameElevenAiAccountCreated, nil
+	case "ElevenAI Meeting Access Updated":
+		return AuditActivityNameElevenAiMeetingAccessUpdated, nil
+	case "ElevenAI Meeting Auto Shared":
+		return AuditActivityNameElevenAiMeetingAutoShared, nil
+	case "ElevenAI Meeting Published":
+		return AuditActivityNameElevenAiMeetingPublished, nil
+	case "ElevenAI Meeting Share Link Rotated":
+		return AuditActivityNameElevenAiMeetingShareLinkRotated, nil
+	case "ElevenAI Meeting Unpublished":
+		return AuditActivityNameElevenAiMeetingUnpublished, nil
 	case "Encryption Key Deleted":
 		return AuditActivityNameEncryptionKeyDeleted, nil
 	case "Encryption Key Paused":

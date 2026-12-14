@@ -8,8 +8,10 @@ import (
 )
 
 type SubtitlingFinalTranscript struct {
-	messageType     string
-	Text            string `json:"text" xml:"text" required:"true"`
+	messageType string
+	Text        string `json:"text" xml:"text" required:"true"`
+	// The detected language of the segment's speech, as an ISO 639 code (for example `en`, `zh` or `yue`), detected the same way as the realtime speech-to-text `language_code`. Null when the language could not be determined.
+	LanguageCode    *string `json:"language_code,omitempty" xml:"language_code,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -20,8 +22,19 @@ func (s *SubtitlingFinalTranscript) GetText() (value string) {
 	return s.Text
 }
 
+func (s *SubtitlingFinalTranscript) GetLanguageCode() (value *string) {
+	if s == nil {
+		return
+	}
+	return s.LanguageCode
+}
+
 func (s *SubtitlingFinalTranscript) SetText(text string) {
 	s.Text = text
+}
+
+func (s *SubtitlingFinalTranscript) SetLanguageCode(languageCode *string) {
+	s.LanguageCode = languageCode
 }
 
 func (s *SubtitlingFinalTranscript) MessageType() string {

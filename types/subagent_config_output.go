@@ -10,7 +10,9 @@ type SubagentConfigOutput struct {
 	// Agents this agent can hand a single turn to.
 	Agents []*SubAgentOutput `json:"agents,omitempty" xml:"agents,omitempty" maxItems:"10"`
 	// Lets this agent hand a single turn to a fresh copy of itself.
-	SelfSubagent    *SelfSubagent `json:"self_subagent,omitempty" xml:"self_subagent,omitempty"`
+	SelfSubagent *SelfSubagent `json:"self_subagent,omitempty" xml:"self_subagent,omitempty"`
+	// Whether the agent says a short line before it runs a sub-agent. 'force' always asks it to, 'off' never does.
+	PreToolSpeech   *SubagentConfigOutputPreToolSpeech `json:"pre_tool_speech,omitempty" xml:"pre_tool_speech,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -28,12 +30,23 @@ func (s *SubagentConfigOutput) GetSelfSubagent() (value *SelfSubagent) {
 	return s.SelfSubagent
 }
 
+func (s *SubagentConfigOutput) GetPreToolSpeech() (value *SubagentConfigOutputPreToolSpeech) {
+	if s == nil {
+		return
+	}
+	return s.PreToolSpeech
+}
+
 func (s *SubagentConfigOutput) SetAgents(agents []*SubAgentOutput) {
 	s.Agents = agents
 }
 
 func (s *SubagentConfigOutput) SetSelfSubagent(selfSubagent *SelfSubagent) {
 	s.SelfSubagent = selfSubagent
+}
+
+func (s *SubagentConfigOutput) SetPreToolSpeech(preToolSpeech *SubagentConfigOutputPreToolSpeech) {
+	s.PreToolSpeech = preToolSpeech
 }
 
 func (s *SubagentConfigOutput) GetExtraProperties() map[string]interface{} {

@@ -161,6 +161,44 @@ func (r *RawClient) Update(ctx context.Context, workspaceId string, request *rec
 	}, nil
 }
 
+// Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+func (r *RawClient) Delete(ctx context.Context, workspaceId string, opts ...option.RequestOption) (*core.Response[*types.ResellerWorkspaceSoftDeleteResponse], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.elevenlabs.io",
+	)
+	endpointURL := internal.EncodeURL(baseURL+"/v1/reception/reseller/workspaces/%v", workspaceId)
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	var response types.ResellerWorkspaceSoftDeleteResponse
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodDelete,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*types.ResellerWorkspaceSoftDeleteResponse]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       &response,
+	}, nil
+}
+
 // Finish setting up the workspace: create its receptionist and assistant from the business profile, reusing a receptionist from a setup already started, and connect your phone number, if you supply one. Safe to retry.
 func (r *RawClient) CompleteOnboarding(ctx context.Context, workspaceId string, opts ...option.RequestOption) (*core.Response[*types.ResellerWorkspaceOnboardingResponse], error) {
 	options := core.NewRequestOptions(opts...)

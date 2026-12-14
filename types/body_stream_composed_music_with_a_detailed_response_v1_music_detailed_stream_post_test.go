@@ -49,6 +49,7 @@ func TestBodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPostRo
   "seed": 123,
   "force_instrumental": true,
   "finetune_id": "value",
+  "finetune_strength": 0.5,
   "store_for_inpainting": true,
   "with_timestamps": true,
   "with_waveform_visual": true

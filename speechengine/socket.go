@@ -14,7 +14,8 @@ import (
 
 // SpeechEngineConnectRequest holds the handshake parameters of the speech_engine channel.
 type SpeechEngineConnectRequest struct {
-	XElevenLabsSpeechEngineAuthorization string
+	XElevenLabsSpeechEngineSignature     *string
+	XElevenLabsSpeechEngineAuthorization *string
 }
 
 // Upstream opens a connection to the speech_engine channel. The client's
@@ -40,6 +41,7 @@ func (c *Client) Upstream(ctx context.Context, request *SpeechEngineConnectReque
 		URL: address,
 		Header: func() (http.Header, error) {
 			declared := http.Header{}
+			internal.SetWebSocketHeader(declared, "X-ElevenLabs-Speech-Engine-Signature", request.XElevenLabsSpeechEngineSignature)
 			internal.SetWebSocketHeader(declared, "X-ElevenLabs-Speech-Engine-Authorization", request.XElevenLabsSpeechEngineAuthorization)
 			header, err := c.options.HandshakeHeader(declared, options)
 			if err != nil {
@@ -48,8 +50,8 @@ func (c *Client) Upstream(ctx context.Context, request *SpeechEngineConnectReque
 			for _, platformHeader := range [][2]string{
 				{"X-Fern-Language", "Go"},
 				{"X-Fern-SDK-Name", "github.com/elevenlabs/elevenlabs-go"},
-				{"X-Fern-SDK-Version", "v1.2.0"},
-				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.2.0"},
+				{"X-Fern-SDK-Version", "v1.3.1"},
+				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.3.1"},
 			} {
 				if header.Get(platformHeader[0]) == "" {
 					header.Set(platformHeader[0], platformHeader[1])
@@ -99,15 +101,28 @@ func (c *Client) Upstream(ctx context.Context, request *SpeechEngineConnectReque
 //
 // ## Authentication
 //
-// Every connection from ElevenLabs includes an `X-Elevenlabs-Speech-Engine-Authorization`
-// header containing a short-lived JWT. Verify this token before accepting the WebSocket
-// upgrade to ensure the connection originates from ElevenLabs.
+// On SaaS deployments, every connection from ElevenLabs includes an
+// `X-ElevenLabs-Speech-Engine-Signature` header (`Bearer <jwt>`) containing a
+// short-lived **ML-DSA-44** JWT (NIST FIPS 204 / RFC 9964) signed with your
+// workspace's dedicated ML-DSA-44 signing key (omitted on on-prem deployments).
+// Verify this token before accepting the WebSocket upgrade using the matching
+// public AKP JWK (by JWT header `kid`) returned in `upstream_auth.keys` from
+// `GET /v1/speech-engine/{speech_engine_id}`.
 //
-// The JWT is signed with **HS256** using the SHA-256 hash of your ElevenLabs API key as
-// the HMAC secret, and has:
-// - **Issuer** (`iss`): `https://api.elevenlabs.io/convai/speech-engine`
-// - **Subject** (`sub`): `convai_speech_engine_upstream`
+// The JWT has:
+// - **Issuer** (`iss`): environment-specific workspace issuer returned in `upstream_auth.issuer` (e.g. `https://api.elevenlabs.io/v1/oidc/workspaces/{workspace_id}`, or the regional residency API host on isolated stacks)
+// - **Subject** (`sub`): your Speech Engine ID (`seng_...`)
+// - **Audience** (`aud`): your Speech Engine relay `ws_url`
+// - **JWT ID** (`jti`): unique token identifier (UUID) for logging and replay detection
+// - **Speech Engine ID** (`speech_engine_id`): your `seng_...` resource ID
+// - **Workspace ID** (`workspace_id`): your workspace ID
 // - **Expiry** (`exp`): short-lived; a 60-second clock-skew leeway is applied
+//
+// For backward compatibility during migration, ElevenLabs also continues to send the
+// deprecated `X-ElevenLabs-Speech-Engine-Authorization` header (HS256 signed with the
+// SHA-256 hash of the API key) when a conversation is initiated with an API key. New
+// integrations and updated SDKs should verify `X-ElevenLabs-Speech-Engine-Signature`
+// instead.
 //
 // ## Interruption handling
 //

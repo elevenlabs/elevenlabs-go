@@ -12,6 +12,7 @@ func TestReceiveTranscriptionRoundTrip(t *testing.T) {
   "config": {
     "sample_rate": 123,
     "num_channels": 123,
+    "use_multi_channel": true,
     "audio_format": "pcm_8000",
     "language_code": "value",
     "secondary_languages": [

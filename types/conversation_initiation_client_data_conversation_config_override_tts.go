@@ -21,6 +21,8 @@ type ConversationInitiationClientDataConversationConfigOverrideTts struct {
 	SimilarityBoost *float64 `json:"similarity_boost,omitempty" xml:"similarity_boost,omitempty"`
 	// The clone strength for generated speech
 	CloneStrength *float64 `json:"clone_strength,omitempty" xml:"clone_strength,omitempty"`
+	// The gain in dB for generated speech
+	GainDb *float64 `json:"gain_db,omitempty" xml:"gain_db,omitempty"`
 	// The pronunciation dictionary locators
 	PronunciationDictionaryLocators []*ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem `json:"pronunciation_dictionary_locators,omitempty" xml:"pronunciation_dictionary_locators,omitempty"`
 	extraProperties                 map[string]interface{}
@@ -75,6 +77,13 @@ func (c *ConversationInitiationClientDataConversationConfigOverrideTts) GetClone
 	return c.CloneStrength
 }
 
+func (c *ConversationInitiationClientDataConversationConfigOverrideTts) GetGainDb() (value *float64) {
+	if c == nil {
+		return
+	}
+	return c.GainDb
+}
+
 func (c *ConversationInitiationClientDataConversationConfigOverrideTts) GetPronunciationDictionaryLocators() (value []*ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem) {
 	if c == nil {
 		return
@@ -108,6 +117,10 @@ func (c *ConversationInitiationClientDataConversationConfigOverrideTts) SetSimil
 
 func (c *ConversationInitiationClientDataConversationConfigOverrideTts) SetCloneStrength(cloneStrength *float64) {
 	c.CloneStrength = cloneStrength
+}
+
+func (c *ConversationInitiationClientDataConversationConfigOverrideTts) SetGainDb(gainDb *float64) {
+	c.GainDb = gainDb
 }
 
 func (c *ConversationInitiationClientDataConversationConfigOverrideTts) SetPronunciationDictionaryLocators(pronunciationDictionaryLocators []*ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem) {

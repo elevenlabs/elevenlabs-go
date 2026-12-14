@@ -86,7 +86,8 @@ func TestCreateWire(t *testing.T) {
           "stability": 0.5,
           "speed": 1.2,
           "similarity_boost": 0.5,
-          "clone_strength": 0.5
+          "clone_strength": 0.5,
+          "gain_db": 9.99
         }
       ],
       "expressive_mode": true,
@@ -102,6 +103,7 @@ func TestCreateWire(t *testing.T) {
       "speed": 1.2,
       "similarity_boost": 0.5,
       "clone_strength": 0.5,
+      "gain_db": 9.99,
       "text_normalisation_type": "system_prompt",
       "pronunciation_dictionary_locators": [
         {
@@ -179,13 +181,15 @@ func TestCreateWire(t *testing.T) {
                 "stability": 0.5,
                 "speed": 1.2,
                 "similarity_boost": 0.5,
-                "clone_strength": 0.5
+                "clone_strength": 0.5,
+                "gain_db": 9.99
               }
             ],
             "stability": 9.99,
             "speed": 9.99,
             "similarity_boost": 9.99,
             "clone_strength": 9.99,
+            "gain_db": 9.99,
             "pronunciation_dictionary_locators": [
               {
                 "pronunciation_dictionary_id": "value",
@@ -282,7 +286,8 @@ func TestCreateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -314,7 +319,8 @@ func TestCreateWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -327,7 +333,8 @@ func TestCreateWire(t *testing.T) {
           "execution_mode": "immediate",
           "timeout_secs": 123,
           "description": "value"
-        }
+        },
+        "pre_tool_speech": "force"
       },
       "prompt": {
         "prompt": "value",
@@ -590,7 +597,8 @@ func TestCreateWire(t *testing.T) {
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -641,7 +649,8 @@ func TestCreateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -659,7 +668,8 @@ func TestCreateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -692,7 +702,8 @@ func TestCreateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -724,7 +735,8 @@ func TestCreateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -753,7 +765,8 @@ func TestCreateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -785,7 +798,8 @@ func TestCreateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -1109,7 +1123,8 @@ func TestCreateWire(t *testing.T) {
         "is_system_provided": true,
         "dynamic_variable": "value",
         "allowed_values": {
-          "dynamic_variable": "value"
+          "dynamic_variable": "value",
+          "skip_if_missing": true
         },
         "allowed_values_dynamic_variable": "value",
         "constant_value": "value",
@@ -1163,6 +1178,7 @@ func TestCreateWire(t *testing.T) {
           "speed": true,
           "similarity_boost": true,
           "clone_strength": true,
+          "gain_db": true,
           "pronunciation_dictionary_locators": true
         },
         "conversation": {
@@ -1204,6 +1220,8 @@ func TestCreateWire(t *testing.T) {
         "transcript_format": "json",
         "include_envelope": true,
         "exclude_transcript": true,
+        "lite_payload": true,
+        "audio_as_url": true,
         "send_audio": true
       }
     },
@@ -1222,6 +1240,12 @@ func TestCreateWire(t *testing.T) {
         "is_enabled": true
       },
       "prompt_injection": {
+        "is_enabled": true
+      },
+      "synthetic_voice": {
+        "is_enabled": true
+      },
+      "human_voice": {
         "is_enabled": true
       },
       "content": {
@@ -1525,7 +1549,8 @@ func TestCreateWireError422(t *testing.T) {
           "stability": 0.5,
           "speed": 1.2,
           "similarity_boost": 0.5,
-          "clone_strength": 0.5
+          "clone_strength": 0.5,
+          "gain_db": 9.99
         }
       ],
       "expressive_mode": true,
@@ -1541,6 +1566,7 @@ func TestCreateWireError422(t *testing.T) {
       "speed": 1.2,
       "similarity_boost": 0.5,
       "clone_strength": 0.5,
+      "gain_db": 9.99,
       "text_normalisation_type": "system_prompt",
       "pronunciation_dictionary_locators": [
         {
@@ -1618,13 +1644,15 @@ func TestCreateWireError422(t *testing.T) {
                 "stability": 0.5,
                 "speed": 1.2,
                 "similarity_boost": 0.5,
-                "clone_strength": 0.5
+                "clone_strength": 0.5,
+                "gain_db": 9.99
               }
             ],
             "stability": 9.99,
             "speed": 9.99,
             "similarity_boost": 9.99,
             "clone_strength": 9.99,
+            "gain_db": 9.99,
             "pronunciation_dictionary_locators": [
               {
                 "pronunciation_dictionary_id": "value",
@@ -1721,7 +1749,8 @@ func TestCreateWireError422(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -1753,7 +1782,8 @@ func TestCreateWireError422(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -1766,7 +1796,8 @@ func TestCreateWireError422(t *testing.T) {
           "execution_mode": "immediate",
           "timeout_secs": 123,
           "description": "value"
-        }
+        },
+        "pre_tool_speech": "force"
       },
       "prompt": {
         "prompt": "value",
@@ -2029,7 +2060,8 @@ func TestCreateWireError422(t *testing.T) {
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -2080,7 +2112,8 @@ func TestCreateWireError422(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -2098,7 +2131,8 @@ func TestCreateWireError422(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -2131,7 +2165,8 @@ func TestCreateWireError422(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -2163,7 +2198,8 @@ func TestCreateWireError422(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -2192,7 +2228,8 @@ func TestCreateWireError422(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -2224,7 +2261,8 @@ func TestCreateWireError422(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -2548,7 +2586,8 @@ func TestCreateWireError422(t *testing.T) {
         "is_system_provided": true,
         "dynamic_variable": "value",
         "allowed_values": {
-          "dynamic_variable": "value"
+          "dynamic_variable": "value",
+          "skip_if_missing": true
         },
         "allowed_values_dynamic_variable": "value",
         "constant_value": "value",
@@ -2602,6 +2641,7 @@ func TestCreateWireError422(t *testing.T) {
           "speed": true,
           "similarity_boost": true,
           "clone_strength": true,
+          "gain_db": true,
           "pronunciation_dictionary_locators": true
         },
         "conversation": {
@@ -2643,6 +2683,8 @@ func TestCreateWireError422(t *testing.T) {
         "transcript_format": "json",
         "include_envelope": true,
         "exclude_transcript": true,
+        "lite_payload": true,
+        "audio_as_url": true,
         "send_audio": true
       }
     },
@@ -2661,6 +2703,12 @@ func TestCreateWireError422(t *testing.T) {
         "is_enabled": true
       },
       "prompt_injection": {
+        "is_enabled": true
+      },
+      "synthetic_voice": {
+        "is_enabled": true
+      },
+      "human_voice": {
         "is_enabled": true
       },
       "content": {
@@ -2925,7 +2973,8 @@ func TestGetWire(t *testing.T) {
           "stability": 0.5,
           "speed": 1.2,
           "similarity_boost": 0.5,
-          "clone_strength": 0.5
+          "clone_strength": 0.5,
+          "gain_db": 9.99
         }
       ],
       "expressive_mode": true,
@@ -2941,6 +2990,7 @@ func TestGetWire(t *testing.T) {
       "speed": 1.2,
       "similarity_boost": 0.5,
       "clone_strength": 0.5,
+      "gain_db": 9.99,
       "text_normalisation_type": "system_prompt",
       "pronunciation_dictionary_locators": [
         {
@@ -3018,13 +3068,15 @@ func TestGetWire(t *testing.T) {
                 "stability": 0.5,
                 "speed": 1.2,
                 "similarity_boost": 0.5,
-                "clone_strength": 0.5
+                "clone_strength": 0.5,
+                "gain_db": 9.99
               }
             ],
             "stability": 9.99,
             "speed": 9.99,
             "similarity_boost": 9.99,
             "clone_strength": 9.99,
+            "gain_db": 9.99,
             "pronunciation_dictionary_locators": [
               {
                 "pronunciation_dictionary_id": "value",
@@ -3121,7 +3173,8 @@ func TestGetWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -3153,7 +3206,8 @@ func TestGetWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -3166,7 +3220,8 @@ func TestGetWire(t *testing.T) {
           "execution_mode": "immediate",
           "timeout_secs": 123,
           "description": "value"
-        }
+        },
+        "pre_tool_speech": "force"
       },
       "prompt": {
         "prompt": "value",
@@ -3429,7 +3484,8 @@ func TestGetWire(t *testing.T) {
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -3480,7 +3536,8 @@ func TestGetWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -3498,7 +3555,8 @@ func TestGetWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -3531,7 +3589,8 @@ func TestGetWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -3563,7 +3622,8 @@ func TestGetWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -3592,7 +3652,8 @@ func TestGetWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -3624,7 +3685,8 @@ func TestGetWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -3952,7 +4014,8 @@ func TestGetWire(t *testing.T) {
         "is_system_provided": true,
         "dynamic_variable": "value",
         "allowed_values": {
-          "dynamic_variable": "value"
+          "dynamic_variable": "value",
+          "skip_if_missing": true
         },
         "allowed_values_dynamic_variable": "value",
         "constant_value": "value",
@@ -4006,6 +4069,7 @@ func TestGetWire(t *testing.T) {
           "speed": true,
           "similarity_boost": true,
           "clone_strength": true,
+          "gain_db": true,
           "pronunciation_dictionary_locators": true
         },
         "conversation": {
@@ -4047,6 +4111,8 @@ func TestGetWire(t *testing.T) {
         "transcript_format": "json",
         "include_envelope": true,
         "exclude_transcript": true,
+        "lite_payload": true,
+        "audio_as_url": true,
         "send_audio": true
       }
     },
@@ -4065,6 +4131,12 @@ func TestGetWire(t *testing.T) {
         "is_enabled": true
       },
       "prompt_injection": {
+        "is_enabled": true
+      },
+      "synthetic_voice": {
+        "is_enabled": true
+      },
+      "human_voice": {
         "is_enabled": true
       },
       "content": {
@@ -4409,7 +4481,8 @@ func TestGetWire(t *testing.T) {
           "stability": 0.5,
           "speed": 1.2,
           "similarity_boost": 0.5,
-          "clone_strength": 0.5
+          "clone_strength": 0.5,
+          "gain_db": 9.99
         }
       ],
       "expressive_mode": true,
@@ -4425,6 +4498,7 @@ func TestGetWire(t *testing.T) {
       "speed": 1.2,
       "similarity_boost": 0.5,
       "clone_strength": 0.5,
+      "gain_db": 9.99,
       "text_normalisation_type": "system_prompt",
       "pronunciation_dictionary_locators": [
         {
@@ -4502,13 +4576,15 @@ func TestGetWire(t *testing.T) {
                 "stability": 0.5,
                 "speed": 1.2,
                 "similarity_boost": 0.5,
-                "clone_strength": 0.5
+                "clone_strength": 0.5,
+                "gain_db": 9.99
               }
             ],
             "stability": 9.99,
             "speed": 9.99,
             "similarity_boost": 9.99,
             "clone_strength": 9.99,
+            "gain_db": 9.99,
             "pronunciation_dictionary_locators": [
               {
                 "pronunciation_dictionary_id": "value",
@@ -4605,7 +4681,8 @@ func TestGetWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -4637,7 +4714,8 @@ func TestGetWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -4650,7 +4728,8 @@ func TestGetWire(t *testing.T) {
           "execution_mode": "immediate",
           "timeout_secs": 123,
           "description": "value"
-        }
+        },
+        "pre_tool_speech": "force"
       },
       "prompt": {
         "prompt": "value",
@@ -4913,7 +4992,8 @@ func TestGetWire(t *testing.T) {
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -4964,7 +5044,8 @@ func TestGetWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -4982,7 +5063,8 @@ func TestGetWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -5015,7 +5097,8 @@ func TestGetWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -5047,7 +5130,8 @@ func TestGetWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -5076,7 +5160,8 @@ func TestGetWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -5108,7 +5193,8 @@ func TestGetWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -5436,7 +5522,8 @@ func TestGetWire(t *testing.T) {
         "is_system_provided": true,
         "dynamic_variable": "value",
         "allowed_values": {
-          "dynamic_variable": "value"
+          "dynamic_variable": "value",
+          "skip_if_missing": true
         },
         "allowed_values_dynamic_variable": "value",
         "constant_value": "value",
@@ -5490,6 +5577,7 @@ func TestGetWire(t *testing.T) {
           "speed": true,
           "similarity_boost": true,
           "clone_strength": true,
+          "gain_db": true,
           "pronunciation_dictionary_locators": true
         },
         "conversation": {
@@ -5531,6 +5619,8 @@ func TestGetWire(t *testing.T) {
         "transcript_format": "json",
         "include_envelope": true,
         "exclude_transcript": true,
+        "lite_payload": true,
+        "audio_as_url": true,
         "send_audio": true
       }
     },
@@ -5549,6 +5639,12 @@ func TestGetWire(t *testing.T) {
         "is_enabled": true
       },
       "prompt_injection": {
+        "is_enabled": true
+      },
+      "synthetic_voice": {
+        "is_enabled": true
+      },
+      "human_voice": {
         "is_enabled": true
       },
       "content": {
@@ -5872,7 +5968,8 @@ func TestGetWire(t *testing.T) {
           "stability": 0.5,
           "speed": 1.2,
           "similarity_boost": 0.5,
-          "clone_strength": 0.5
+          "clone_strength": 0.5,
+          "gain_db": 9.99
         }
       ],
       "expressive_mode": true,
@@ -5888,6 +5985,7 @@ func TestGetWire(t *testing.T) {
       "speed": 1.2,
       "similarity_boost": 0.5,
       "clone_strength": 0.5,
+      "gain_db": 9.99,
       "text_normalisation_type": "system_prompt",
       "pronunciation_dictionary_locators": [
         {
@@ -5965,13 +6063,15 @@ func TestGetWire(t *testing.T) {
                 "stability": 0.5,
                 "speed": 1.2,
                 "similarity_boost": 0.5,
-                "clone_strength": 0.5
+                "clone_strength": 0.5,
+                "gain_db": 9.99
               }
             ],
             "stability": 9.99,
             "speed": 9.99,
             "similarity_boost": 9.99,
             "clone_strength": 9.99,
+            "gain_db": 9.99,
             "pronunciation_dictionary_locators": [
               {
                 "pronunciation_dictionary_id": "value",
@@ -6068,7 +6168,8 @@ func TestGetWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -6100,7 +6201,8 @@ func TestGetWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -6113,7 +6215,8 @@ func TestGetWire(t *testing.T) {
           "execution_mode": "immediate",
           "timeout_secs": 123,
           "description": "value"
-        }
+        },
+        "pre_tool_speech": "force"
       },
       "prompt": {
         "prompt": "value",
@@ -6376,7 +6479,8 @@ func TestGetWire(t *testing.T) {
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -6427,7 +6531,8 @@ func TestGetWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -6445,7 +6550,8 @@ func TestGetWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -6478,7 +6584,8 @@ func TestGetWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -6510,7 +6617,8 @@ func TestGetWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -6539,7 +6647,8 @@ func TestGetWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -6571,7 +6680,8 @@ func TestGetWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -6899,7 +7009,8 @@ func TestGetWire(t *testing.T) {
         "is_system_provided": true,
         "dynamic_variable": "value",
         "allowed_values": {
-          "dynamic_variable": "value"
+          "dynamic_variable": "value",
+          "skip_if_missing": true
         },
         "allowed_values_dynamic_variable": "value",
         "constant_value": "value",
@@ -6953,6 +7064,7 @@ func TestGetWire(t *testing.T) {
           "speed": true,
           "similarity_boost": true,
           "clone_strength": true,
+          "gain_db": true,
           "pronunciation_dictionary_locators": true
         },
         "conversation": {
@@ -6994,6 +7106,8 @@ func TestGetWire(t *testing.T) {
         "transcript_format": "json",
         "include_envelope": true,
         "exclude_transcript": true,
+        "lite_payload": true,
+        "audio_as_url": true,
         "send_audio": true
       }
     },
@@ -7012,6 +7126,12 @@ func TestGetWire(t *testing.T) {
         "is_enabled": true
       },
       "prompt_injection": {
+        "is_enabled": true
+      },
+      "synthetic_voice": {
+        "is_enabled": true
+      },
+      "human_voice": {
         "is_enabled": true
       },
       "content": {
@@ -7399,7 +7519,8 @@ func TestUpdateWire(t *testing.T) {
           "stability": 0.5,
           "speed": 1.2,
           "similarity_boost": 0.5,
-          "clone_strength": 0.5
+          "clone_strength": 0.5,
+          "gain_db": 9.99
         }
       ],
       "expressive_mode": true,
@@ -7415,6 +7536,7 @@ func TestUpdateWire(t *testing.T) {
       "speed": 1.2,
       "similarity_boost": 0.5,
       "clone_strength": 0.5,
+      "gain_db": 9.99,
       "text_normalisation_type": "system_prompt",
       "pronunciation_dictionary_locators": [
         {
@@ -7492,13 +7614,15 @@ func TestUpdateWire(t *testing.T) {
                 "stability": 0.5,
                 "speed": 1.2,
                 "similarity_boost": 0.5,
-                "clone_strength": 0.5
+                "clone_strength": 0.5,
+                "gain_db": 9.99
               }
             ],
             "stability": 9.99,
             "speed": 9.99,
             "similarity_boost": 9.99,
             "clone_strength": 9.99,
+            "gain_db": 9.99,
             "pronunciation_dictionary_locators": [
               {
                 "pronunciation_dictionary_id": "value",
@@ -7595,7 +7719,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -7627,7 +7752,8 @@ func TestUpdateWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -7640,7 +7766,8 @@ func TestUpdateWire(t *testing.T) {
           "execution_mode": "immediate",
           "timeout_secs": 123,
           "description": "value"
-        }
+        },
+        "pre_tool_speech": "force"
       },
       "prompt": {
         "prompt": "value",
@@ -7903,7 +8030,8 @@ func TestUpdateWire(t *testing.T) {
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -7954,7 +8082,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -7972,7 +8101,8 @@ func TestUpdateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -8005,7 +8135,8 @@ func TestUpdateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -8037,7 +8168,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -8066,7 +8198,8 @@ func TestUpdateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -8098,7 +8231,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -8426,7 +8560,8 @@ func TestUpdateWire(t *testing.T) {
         "is_system_provided": true,
         "dynamic_variable": "value",
         "allowed_values": {
-          "dynamic_variable": "value"
+          "dynamic_variable": "value",
+          "skip_if_missing": true
         },
         "allowed_values_dynamic_variable": "value",
         "constant_value": "value",
@@ -8480,6 +8615,7 @@ func TestUpdateWire(t *testing.T) {
           "speed": true,
           "similarity_boost": true,
           "clone_strength": true,
+          "gain_db": true,
           "pronunciation_dictionary_locators": true
         },
         "conversation": {
@@ -8521,6 +8657,8 @@ func TestUpdateWire(t *testing.T) {
         "transcript_format": "json",
         "include_envelope": true,
         "exclude_transcript": true,
+        "lite_payload": true,
+        "audio_as_url": true,
         "send_audio": true
       }
     },
@@ -8539,6 +8677,12 @@ func TestUpdateWire(t *testing.T) {
         "is_enabled": true
       },
       "prompt_injection": {
+        "is_enabled": true
+      },
+      "synthetic_voice": {
+        "is_enabled": true
+      },
+      "human_voice": {
         "is_enabled": true
       },
       "content": {
@@ -8870,7 +9014,8 @@ func TestUpdateWire(t *testing.T) {
           "stability": 0.5,
           "speed": 1.2,
           "similarity_boost": 0.5,
-          "clone_strength": 0.5
+          "clone_strength": 0.5,
+          "gain_db": 9.99
         }
       ],
       "expressive_mode": true,
@@ -8886,6 +9031,7 @@ func TestUpdateWire(t *testing.T) {
       "speed": 1.2,
       "similarity_boost": 0.5,
       "clone_strength": 0.5,
+      "gain_db": 9.99,
       "text_normalisation_type": "system_prompt",
       "pronunciation_dictionary_locators": [
         {
@@ -8963,13 +9109,15 @@ func TestUpdateWire(t *testing.T) {
                 "stability": 0.5,
                 "speed": 1.2,
                 "similarity_boost": 0.5,
-                "clone_strength": 0.5
+                "clone_strength": 0.5,
+                "gain_db": 9.99
               }
             ],
             "stability": 9.99,
             "speed": 9.99,
             "similarity_boost": 9.99,
             "clone_strength": 9.99,
+            "gain_db": 9.99,
             "pronunciation_dictionary_locators": [
               {
                 "pronunciation_dictionary_id": "value",
@@ -9066,7 +9214,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -9098,7 +9247,8 @@ func TestUpdateWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -9111,7 +9261,8 @@ func TestUpdateWire(t *testing.T) {
           "execution_mode": "immediate",
           "timeout_secs": 123,
           "description": "value"
-        }
+        },
+        "pre_tool_speech": "force"
       },
       "prompt": {
         "prompt": "value",
@@ -9374,7 +9525,8 @@ func TestUpdateWire(t *testing.T) {
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -9425,7 +9577,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -9443,7 +9596,8 @@ func TestUpdateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -9476,7 +9630,8 @@ func TestUpdateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -9508,7 +9663,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -9537,7 +9693,8 @@ func TestUpdateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -9569,7 +9726,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -9893,7 +10051,8 @@ func TestUpdateWire(t *testing.T) {
         "is_system_provided": true,
         "dynamic_variable": "value",
         "allowed_values": {
-          "dynamic_variable": "value"
+          "dynamic_variable": "value",
+          "skip_if_missing": true
         },
         "allowed_values_dynamic_variable": "value",
         "constant_value": "value",
@@ -9947,6 +10106,7 @@ func TestUpdateWire(t *testing.T) {
           "speed": true,
           "similarity_boost": true,
           "clone_strength": true,
+          "gain_db": true,
           "pronunciation_dictionary_locators": true
         },
         "conversation": {
@@ -9988,6 +10148,8 @@ func TestUpdateWire(t *testing.T) {
         "transcript_format": "json",
         "include_envelope": true,
         "exclude_transcript": true,
+        "lite_payload": true,
+        "audio_as_url": true,
         "send_audio": true
       }
     },
@@ -10006,6 +10168,12 @@ func TestUpdateWire(t *testing.T) {
         "is_enabled": true
       },
       "prompt_injection": {
+        "is_enabled": true
+      },
+      "synthetic_voice": {
+        "is_enabled": true
+      },
+      "human_voice": {
         "is_enabled": true
       },
       "content": {
@@ -10273,7 +10441,8 @@ func TestUpdateWire(t *testing.T) {
           "stability": 0.5,
           "speed": 1.2,
           "similarity_boost": 0.5,
-          "clone_strength": 0.5
+          "clone_strength": 0.5,
+          "gain_db": 9.99
         }
       ],
       "expressive_mode": true,
@@ -10289,6 +10458,7 @@ func TestUpdateWire(t *testing.T) {
       "speed": 1.2,
       "similarity_boost": 0.5,
       "clone_strength": 0.5,
+      "gain_db": 9.99,
       "text_normalisation_type": "system_prompt",
       "pronunciation_dictionary_locators": [
         {
@@ -10366,13 +10536,15 @@ func TestUpdateWire(t *testing.T) {
                 "stability": 0.5,
                 "speed": 1.2,
                 "similarity_boost": 0.5,
-                "clone_strength": 0.5
+                "clone_strength": 0.5,
+                "gain_db": 9.99
               }
             ],
             "stability": 9.99,
             "speed": 9.99,
             "similarity_boost": 9.99,
             "clone_strength": 9.99,
+            "gain_db": 9.99,
             "pronunciation_dictionary_locators": [
               {
                 "pronunciation_dictionary_id": "value",
@@ -10469,7 +10641,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -10501,7 +10674,8 @@ func TestUpdateWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -10514,7 +10688,8 @@ func TestUpdateWire(t *testing.T) {
           "execution_mode": "immediate",
           "timeout_secs": 123,
           "description": "value"
-        }
+        },
+        "pre_tool_speech": "force"
       },
       "prompt": {
         "prompt": "value",
@@ -10777,7 +10952,8 @@ func TestUpdateWire(t *testing.T) {
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -10828,7 +11004,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -10846,7 +11023,8 @@ func TestUpdateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -10879,7 +11057,8 @@ func TestUpdateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -10911,7 +11090,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -10940,7 +11120,8 @@ func TestUpdateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -10972,7 +11153,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -11300,7 +11482,8 @@ func TestUpdateWire(t *testing.T) {
         "is_system_provided": true,
         "dynamic_variable": "value",
         "allowed_values": {
-          "dynamic_variable": "value"
+          "dynamic_variable": "value",
+          "skip_if_missing": true
         },
         "allowed_values_dynamic_variable": "value",
         "constant_value": "value",
@@ -11354,6 +11537,7 @@ func TestUpdateWire(t *testing.T) {
           "speed": true,
           "similarity_boost": true,
           "clone_strength": true,
+          "gain_db": true,
           "pronunciation_dictionary_locators": true
         },
         "conversation": {
@@ -11395,6 +11579,8 @@ func TestUpdateWire(t *testing.T) {
         "transcript_format": "json",
         "include_envelope": true,
         "exclude_transcript": true,
+        "lite_payload": true,
+        "audio_as_url": true,
         "send_audio": true
       }
     },
@@ -11413,6 +11599,12 @@ func TestUpdateWire(t *testing.T) {
         "is_enabled": true
       },
       "prompt_injection": {
+        "is_enabled": true
+      },
+      "synthetic_voice": {
+        "is_enabled": true
+      },
+      "human_voice": {
         "is_enabled": true
       },
       "content": {
@@ -11736,7 +11928,8 @@ func TestUpdateWire(t *testing.T) {
           "stability": 0.5,
           "speed": 1.2,
           "similarity_boost": 0.5,
-          "clone_strength": 0.5
+          "clone_strength": 0.5,
+          "gain_db": 9.99
         }
       ],
       "expressive_mode": true,
@@ -11752,6 +11945,7 @@ func TestUpdateWire(t *testing.T) {
       "speed": 1.2,
       "similarity_boost": 0.5,
       "clone_strength": 0.5,
+      "gain_db": 9.99,
       "text_normalisation_type": "system_prompt",
       "pronunciation_dictionary_locators": [
         {
@@ -11829,13 +12023,15 @@ func TestUpdateWire(t *testing.T) {
                 "stability": 0.5,
                 "speed": 1.2,
                 "similarity_boost": 0.5,
-                "clone_strength": 0.5
+                "clone_strength": 0.5,
+                "gain_db": 9.99
               }
             ],
             "stability": 9.99,
             "speed": 9.99,
             "similarity_boost": 9.99,
             "clone_strength": 9.99,
+            "gain_db": 9.99,
             "pronunciation_dictionary_locators": [
               {
                 "pronunciation_dictionary_id": "value",
@@ -11932,7 +12128,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -11964,7 +12161,8 @@ func TestUpdateWire(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -11977,7 +12175,8 @@ func TestUpdateWire(t *testing.T) {
           "execution_mode": "immediate",
           "timeout_secs": 123,
           "description": "value"
-        }
+        },
+        "pre_tool_speech": "force"
       },
       "prompt": {
         "prompt": "value",
@@ -12240,7 +12439,8 @@ func TestUpdateWire(t *testing.T) {
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -12291,7 +12491,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -12309,7 +12510,8 @@ func TestUpdateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -12342,7 +12544,8 @@ func TestUpdateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -12374,7 +12577,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -12403,7 +12607,8 @@ func TestUpdateWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -12435,7 +12640,8 @@ func TestUpdateWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -12763,7 +12969,8 @@ func TestUpdateWire(t *testing.T) {
         "is_system_provided": true,
         "dynamic_variable": "value",
         "allowed_values": {
-          "dynamic_variable": "value"
+          "dynamic_variable": "value",
+          "skip_if_missing": true
         },
         "allowed_values_dynamic_variable": "value",
         "constant_value": "value",
@@ -12817,6 +13024,7 @@ func TestUpdateWire(t *testing.T) {
           "speed": true,
           "similarity_boost": true,
           "clone_strength": true,
+          "gain_db": true,
           "pronunciation_dictionary_locators": true
         },
         "conversation": {
@@ -12858,6 +13066,8 @@ func TestUpdateWire(t *testing.T) {
         "transcript_format": "json",
         "include_envelope": true,
         "exclude_transcript": true,
+        "lite_payload": true,
+        "audio_as_url": true,
         "send_audio": true
       }
     },
@@ -12876,6 +13086,12 @@ func TestUpdateWire(t *testing.T) {
         "is_enabled": true
       },
       "prompt_injection": {
+        "is_enabled": true
+      },
+      "synthetic_voice": {
+        "is_enabled": true
+      },
+      "human_voice": {
         "is_enabled": true
       },
       "content": {
@@ -13249,7 +13465,8 @@ func TestUpdateWireError422(t *testing.T) {
           "stability": 0.5,
           "speed": 1.2,
           "similarity_boost": 0.5,
-          "clone_strength": 0.5
+          "clone_strength": 0.5,
+          "gain_db": 9.99
         }
       ],
       "expressive_mode": true,
@@ -13265,6 +13482,7 @@ func TestUpdateWireError422(t *testing.T) {
       "speed": 1.2,
       "similarity_boost": 0.5,
       "clone_strength": 0.5,
+      "gain_db": 9.99,
       "text_normalisation_type": "system_prompt",
       "pronunciation_dictionary_locators": [
         {
@@ -13342,13 +13560,15 @@ func TestUpdateWireError422(t *testing.T) {
                 "stability": 0.5,
                 "speed": 1.2,
                 "similarity_boost": 0.5,
-                "clone_strength": 0.5
+                "clone_strength": 0.5,
+                "gain_db": 9.99
               }
             ],
             "stability": 9.99,
             "speed": 9.99,
             "similarity_boost": 9.99,
             "clone_strength": 9.99,
+            "gain_db": 9.99,
             "pronunciation_dictionary_locators": [
               {
                 "pronunciation_dictionary_id": "value",
@@ -13445,7 +13665,8 @@ func TestUpdateWireError422(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -13477,7 +13698,8 @@ func TestUpdateWireError422(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -13490,7 +13712,8 @@ func TestUpdateWireError422(t *testing.T) {
           "execution_mode": "immediate",
           "timeout_secs": 123,
           "description": "value"
-        }
+        },
+        "pre_tool_speech": "force"
       },
       "prompt": {
         "prompt": "value",
@@ -13753,7 +13976,8 @@ func TestUpdateWireError422(t *testing.T) {
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -13804,7 +14028,8 @@ func TestUpdateWireError422(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -13822,7 +14047,8 @@ func TestUpdateWireError422(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -13855,7 +14081,8 @@ func TestUpdateWireError422(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -13887,7 +14114,8 @@ func TestUpdateWireError422(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -13916,7 +14144,8 @@ func TestUpdateWireError422(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -13948,7 +14177,8 @@ func TestUpdateWireError422(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -14272,7 +14502,8 @@ func TestUpdateWireError422(t *testing.T) {
         "is_system_provided": true,
         "dynamic_variable": "value",
         "allowed_values": {
-          "dynamic_variable": "value"
+          "dynamic_variable": "value",
+          "skip_if_missing": true
         },
         "allowed_values_dynamic_variable": "value",
         "constant_value": "value",
@@ -14326,6 +14557,7 @@ func TestUpdateWireError422(t *testing.T) {
           "speed": true,
           "similarity_boost": true,
           "clone_strength": true,
+          "gain_db": true,
           "pronunciation_dictionary_locators": true
         },
         "conversation": {
@@ -14367,6 +14599,8 @@ func TestUpdateWireError422(t *testing.T) {
         "transcript_format": "json",
         "include_envelope": true,
         "exclude_transcript": true,
+        "lite_payload": true,
+        "audio_as_url": true,
         "send_audio": true
       }
     },
@@ -14385,6 +14619,12 @@ func TestUpdateWireError422(t *testing.T) {
         "is_enabled": true
       },
       "prompt_injection": {
+        "is_enabled": true
+      },
+      "synthetic_voice": {
+        "is_enabled": true
+      },
+      "human_voice": {
         "is_enabled": true
       },
       "content": {
@@ -15065,7 +15305,8 @@ func TestRunTestsWire(t *testing.T) {
                 "convai_asr_provider": "value",
                 "convai_tts_model": "value",
                 "convai_tts_cascade": "value",
-                "voice_id": "value"
+                "voice_id": "value",
+                "language": "value"
               },
               "rag_retrieval_info": {
                 "chunks": [
@@ -15228,7 +15469,8 @@ func TestRunTestsWire(t *testing.T) {
               "convai_asr_provider": "value",
               "convai_tts_model": "value",
               "convai_tts_cascade": "value",
-              "voice_id": "value"
+              "voice_id": "value",
+              "language": "value"
             },
             "rag_retrieval_info": {
               "chunks": [
@@ -15411,7 +15653,8 @@ func TestRunTestsWire(t *testing.T) {
             "convai_asr_provider": "value",
             "convai_tts_model": "value",
             "convai_tts_cascade": "value",
-            "voice_id": "value"
+            "voice_id": "value",
+            "language": "value"
           },
           "rag_retrieval_info": {
             "chunks": [
@@ -15710,7 +15953,8 @@ func TestRunTestsWire(t *testing.T) {
             "stability": 0.5,
             "speed": 1.2,
             "similarity_boost": 0.5,
-            "clone_strength": 0.5
+            "clone_strength": 0.5,
+            "gain_db": 9.99
           }
         ],
         "expressive_mode": true,
@@ -15726,6 +15970,7 @@ func TestRunTestsWire(t *testing.T) {
         "speed": 1.2,
         "similarity_boost": 0.5,
         "clone_strength": 0.5,
+        "gain_db": 9.99,
         "text_normalisation_type": "system_prompt",
         "pronunciation_dictionary_locators": [
           {
@@ -15803,13 +16048,15 @@ func TestRunTestsWire(t *testing.T) {
                   "stability": 0.5,
                   "speed": 1.2,
                   "similarity_boost": 0.5,
-                  "clone_strength": 0.5
+                  "clone_strength": 0.5,
+                  "gain_db": 9.99
                 }
               ],
               "stability": 9.99,
               "speed": 9.99,
               "similarity_boost": 9.99,
               "clone_strength": 9.99,
+              "gain_db": 9.99,
               "pronunciation_dictionary_locators": [
                 {
                   "pronunciation_dictionary_id": "value",
@@ -15906,7 +16153,8 @@ func TestRunTestsWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -15938,7 +16186,8 @@ func TestRunTestsWire(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -15951,7 +16200,8 @@ func TestRunTestsWire(t *testing.T) {
             "execution_mode": "immediate",
             "timeout_secs": 123,
             "description": "value"
-          }
+          },
+          "pre_tool_speech": "force"
         },
         "prompt": {
           "prompt": "value",
@@ -16214,7 +16464,8 @@ func TestRunTestsWire(t *testing.T) {
               "enabled_strategies": [
                 "cat"
               ]
-            }
+            },
+            "include_source_urls": true
           },
           "timezone": "value",
           "backup_llm_config": {
@@ -16265,7 +16516,8 @@ func TestRunTestsWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -16283,7 +16535,8 @@ func TestRunTestsWire(t *testing.T) {
                       "is_system_provided": true,
                       "dynamic_variable": "value",
                       "allowed_values": {
-                        "dynamic_variable": "value"
+                        "dynamic_variable": "value",
+                        "skip_if_missing": true
                       },
                       "allowed_values_dynamic_variable": "value",
                       "constant_value": "value",
@@ -16316,7 +16569,8 @@ func TestRunTestsWire(t *testing.T) {
                       "is_system_provided": true,
                       "dynamic_variable": "value",
                       "allowed_values": {
-                        "dynamic_variable": "value"
+                        "dynamic_variable": "value",
+                        "skip_if_missing": true
                       },
                       "allowed_values_dynamic_variable": "value",
                       "constant_value": "value",
@@ -16348,7 +16602,8 @@ func TestRunTestsWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -16377,7 +16632,8 @@ func TestRunTestsWire(t *testing.T) {
                       "is_system_provided": true,
                       "dynamic_variable": "value",
                       "allowed_values": {
-                        "dynamic_variable": "value"
+                        "dynamic_variable": "value",
+                        "skip_if_missing": true
                       },
                       "allowed_values_dynamic_variable": "value",
                       "constant_value": "value",
@@ -16409,7 +16665,8 @@ func TestRunTestsWire(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -16733,7 +16990,8 @@ func TestRunTestsWire(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -16787,6 +17045,7 @@ func TestRunTestsWire(t *testing.T) {
             "speed": true,
             "similarity_boost": true,
             "clone_strength": true,
+            "gain_db": true,
             "pronunciation_dictionary_locators": true
           },
           "conversation": {
@@ -16828,6 +17087,8 @@ func TestRunTestsWire(t *testing.T) {
           "transcript_format": "json",
           "include_envelope": true,
           "exclude_transcript": true,
+          "lite_payload": true,
+          "audio_as_url": true,
           "send_audio": true
         }
       },
@@ -16846,6 +17107,12 @@ func TestRunTestsWire(t *testing.T) {
           "is_enabled": true
         },
         "prompt_injection": {
+          "is_enabled": true
+        },
+        "synthetic_voice": {
+          "is_enabled": true
+        },
+        "human_voice": {
           "is_enabled": true
         },
         "content": {
@@ -17163,7 +17430,8 @@ func TestRunTestsWire(t *testing.T) {
                 "convai_asr_provider": "value",
                 "convai_tts_model": "value",
                 "convai_tts_cascade": "value",
-                "voice_id": "value"
+                "voice_id": "value",
+                "language": "value"
               },
               "rag_retrieval_info": {
                 "chunks": [
@@ -17326,7 +17594,8 @@ func TestRunTestsWire(t *testing.T) {
               "convai_asr_provider": "value",
               "convai_tts_model": "value",
               "convai_tts_cascade": "value",
-              "voice_id": "value"
+              "voice_id": "value",
+              "language": "value"
             },
             "rag_retrieval_info": {
               "chunks": [
@@ -17509,7 +17778,8 @@ func TestRunTestsWire(t *testing.T) {
             "convai_asr_provider": "value",
             "convai_tts_model": "value",
             "convai_tts_cascade": "value",
-            "voice_id": "value"
+            "voice_id": "value",
+            "language": "value"
           },
           "rag_retrieval_info": {
             "chunks": [
@@ -17857,7 +18127,8 @@ func TestRunTestsWire(t *testing.T) {
                 "convai_asr_provider": "value",
                 "convai_tts_model": "value",
                 "convai_tts_cascade": "value",
-                "voice_id": "value"
+                "voice_id": "value",
+                "language": "value"
               },
               "rag_retrieval_info": {
                 "chunks": [
@@ -18020,7 +18291,8 @@ func TestRunTestsWire(t *testing.T) {
               "convai_asr_provider": "value",
               "convai_tts_model": "value",
               "convai_tts_cascade": "value",
-              "voice_id": "value"
+              "voice_id": "value",
+              "language": "value"
             },
             "rag_retrieval_info": {
               "chunks": [
@@ -18203,7 +18475,8 @@ func TestRunTestsWire(t *testing.T) {
             "convai_asr_provider": "value",
             "convai_tts_model": "value",
             "convai_tts_cascade": "value",
-            "voice_id": "value"
+            "voice_id": "value",
+            "language": "value"
           },
           "rag_retrieval_info": {
             "chunks": [
@@ -18535,7 +18808,8 @@ func TestRunTestsWireError422(t *testing.T) {
             "stability": 0.5,
             "speed": 1.2,
             "similarity_boost": 0.5,
-            "clone_strength": 0.5
+            "clone_strength": 0.5,
+            "gain_db": 9.99
           }
         ],
         "expressive_mode": true,
@@ -18551,6 +18825,7 @@ func TestRunTestsWireError422(t *testing.T) {
         "speed": 1.2,
         "similarity_boost": 0.5,
         "clone_strength": 0.5,
+        "gain_db": 9.99,
         "text_normalisation_type": "system_prompt",
         "pronunciation_dictionary_locators": [
           {
@@ -18628,13 +18903,15 @@ func TestRunTestsWireError422(t *testing.T) {
                   "stability": 0.5,
                   "speed": 1.2,
                   "similarity_boost": 0.5,
-                  "clone_strength": 0.5
+                  "clone_strength": 0.5,
+                  "gain_db": 9.99
                 }
               ],
               "stability": 9.99,
               "speed": 9.99,
               "similarity_boost": 9.99,
               "clone_strength": 9.99,
+              "gain_db": 9.99,
               "pronunciation_dictionary_locators": [
                 {
                   "pronunciation_dictionary_id": "value",
@@ -18731,7 +19008,8 @@ func TestRunTestsWireError422(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -18763,7 +19041,8 @@ func TestRunTestsWireError422(t *testing.T) {
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -18776,7 +19055,8 @@ func TestRunTestsWireError422(t *testing.T) {
             "execution_mode": "immediate",
             "timeout_secs": 123,
             "description": "value"
-          }
+          },
+          "pre_tool_speech": "force"
         },
         "prompt": {
           "prompt": "value",
@@ -19039,7 +19319,8 @@ func TestRunTestsWireError422(t *testing.T) {
               "enabled_strategies": [
                 "cat"
               ]
-            }
+            },
+            "include_source_urls": true
           },
           "timezone": "value",
           "backup_llm_config": {
@@ -19090,7 +19371,8 @@ func TestRunTestsWireError422(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -19108,7 +19390,8 @@ func TestRunTestsWireError422(t *testing.T) {
                       "is_system_provided": true,
                       "dynamic_variable": "value",
                       "allowed_values": {
-                        "dynamic_variable": "value"
+                        "dynamic_variable": "value",
+                        "skip_if_missing": true
                       },
                       "allowed_values_dynamic_variable": "value",
                       "constant_value": "value",
@@ -19141,7 +19424,8 @@ func TestRunTestsWireError422(t *testing.T) {
                       "is_system_provided": true,
                       "dynamic_variable": "value",
                       "allowed_values": {
-                        "dynamic_variable": "value"
+                        "dynamic_variable": "value",
+                        "skip_if_missing": true
                       },
                       "allowed_values_dynamic_variable": "value",
                       "constant_value": "value",
@@ -19173,7 +19457,8 @@ func TestRunTestsWireError422(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -19202,7 +19487,8 @@ func TestRunTestsWireError422(t *testing.T) {
                       "is_system_provided": true,
                       "dynamic_variable": "value",
                       "allowed_values": {
-                        "dynamic_variable": "value"
+                        "dynamic_variable": "value",
+                        "skip_if_missing": true
                       },
                       "allowed_values_dynamic_variable": "value",
                       "constant_value": "value",
@@ -19234,7 +19520,8 @@ func TestRunTestsWireError422(t *testing.T) {
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -19558,7 +19845,8 @@ func TestRunTestsWireError422(t *testing.T) {
           "is_system_provided": true,
           "dynamic_variable": "value",
           "allowed_values": {
-            "dynamic_variable": "value"
+            "dynamic_variable": "value",
+            "skip_if_missing": true
           },
           "allowed_values_dynamic_variable": "value",
           "constant_value": "value",
@@ -19612,6 +19900,7 @@ func TestRunTestsWireError422(t *testing.T) {
             "speed": true,
             "similarity_boost": true,
             "clone_strength": true,
+            "gain_db": true,
             "pronunciation_dictionary_locators": true
           },
           "conversation": {
@@ -19653,6 +19942,8 @@ func TestRunTestsWireError422(t *testing.T) {
           "transcript_format": "json",
           "include_envelope": true,
           "exclude_transcript": true,
+          "lite_payload": true,
+          "audio_as_url": true,
           "send_audio": true
         }
       },
@@ -19671,6 +19962,12 @@ func TestRunTestsWireError422(t *testing.T) {
           "is_enabled": true
         },
         "prompt_injection": {
+          "is_enabled": true
+        },
+        "synthetic_voice": {
+          "is_enabled": true
+        },
+        "human_voice": {
           "is_enabled": true
         },
         "content": {

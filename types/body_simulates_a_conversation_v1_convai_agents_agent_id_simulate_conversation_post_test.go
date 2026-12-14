@@ -52,7 +52,8 @@ func TestBodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -84,7 +85,8 @@ func TestBodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -97,7 +99,8 @@ func TestBodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost
           "execution_mode": "immediate",
           "timeout_secs": 123,
           "description": "value"
-        }
+        },
+        "pre_tool_speech": "force"
       },
       "prompt": {
         "prompt": "value",
@@ -360,7 +363,8 @@ func TestBodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost
             "enabled_strategies": [
               "cat"
             ]
-          }
+          },
+          "include_source_urls": true
         },
         "timezone": "value",
         "backup_llm_config": {
@@ -411,7 +415,8 @@ func TestBodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -429,7 +434,8 @@ func TestBodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -462,7 +468,8 @@ func TestBodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -494,7 +501,8 @@ func TestBodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -523,7 +531,8 @@ func TestBodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost
                     "is_system_provided": true,
                     "dynamic_variable": "value",
                     "allowed_values": {
-                      "dynamic_variable": "value"
+                      "dynamic_variable": "value",
+                      "skip_if_missing": true
                     },
                     "allowed_values_dynamic_variable": "value",
                     "constant_value": "value",
@@ -555,7 +564,8 @@ func TestBodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost
                   "is_system_provided": true,
                   "dynamic_variable": "value",
                   "allowed_values": {
-                    "dynamic_variable": "value"
+                    "dynamic_variable": "value",
+                    "skip_if_missing": true
                   },
                   "allowed_values_dynamic_variable": "value",
                   "constant_value": "value",
@@ -676,7 +686,8 @@ func TestBodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPost
           "convai_asr_provider": "value",
           "convai_tts_model": "value",
           "convai_tts_cascade": "value",
-          "voice_id": "value"
+          "voice_id": "value",
+          "language": "value"
         },
         "rag_retrieval_info": {
           "chunks": [

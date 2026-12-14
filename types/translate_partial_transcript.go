@@ -8,8 +8,10 @@ import (
 )
 
 type TranslatePartialTranscript struct {
-	messageType     string
-	Text            string `json:"text" xml:"text" required:"true"`
+	messageType string
+	Text        string `json:"text" xml:"text" required:"true"`
+	// The language of the speech so far in the current segment. Null until the text is long enough to tell and the same language has been seen on consecutive partials. The final transcript's language_code is authoritative.
+	LanguageCode    *string `json:"language_code,omitempty" xml:"language_code,omitempty"`
 	extraProperties map[string]interface{}
 }
 
@@ -20,8 +22,19 @@ func (t *TranslatePartialTranscript) GetText() (value string) {
 	return t.Text
 }
 
+func (t *TranslatePartialTranscript) GetLanguageCode() (value *string) {
+	if t == nil {
+		return
+	}
+	return t.LanguageCode
+}
+
 func (t *TranslatePartialTranscript) SetText(text string) {
 	t.Text = text
+}
+
+func (t *TranslatePartialTranscript) SetLanguageCode(languageCode *string) {
+	t.LanguageCode = languageCode
 }
 
 func (t *TranslatePartialTranscript) MessageType() string {

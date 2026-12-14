@@ -17,6 +17,7 @@ type ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoice
 	Speed                    *float64                                                                                     `json:"speed,omitempty" xml:"speed,omitempty" min:"0.7" max:"1.2"`
 	SimilarityBoost          *float64                                                                                     `json:"similarity_boost,omitempty" xml:"similarity_boost,omitempty" min:"0" max:"1"`
 	CloneStrength            *float64                                                                                     `json:"clone_strength,omitempty" xml:"clone_strength,omitempty" min:"0" max:"1"`
+	GainDb                   *float64                                                                                     `json:"gain_db,omitempty" xml:"gain_db,omitempty" min:"-12" max:"12"`
 	extraProperties          map[string]interface{}
 }
 
@@ -90,6 +91,13 @@ func (c *ConversationInitiationClientDataConversationConfigOverrideTtsSupportedV
 	return c.CloneStrength
 }
 
+func (c *ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem) GetGainDb() (value *float64) {
+	if c == nil {
+		return
+	}
+	return c.GainDb
+}
+
 func (c *ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem) SetLabel(label string) {
 	c.Label = label
 }
@@ -128,6 +136,10 @@ func (c *ConversationInitiationClientDataConversationConfigOverrideTtsSupportedV
 
 func (c *ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem) SetCloneStrength(cloneStrength *float64) {
 	c.CloneStrength = cloneStrength
+}
+
+func (c *ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem) SetGainDb(gainDb *float64) {
+	c.GainDb = gainDb
 }
 
 func (c *ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem) GetExtraProperties() map[string]interface{} {

@@ -50,7 +50,8 @@ func TestAgentConfigRoundTrip(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -82,7 +83,8 @@ func TestAgentConfigRoundTrip(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -95,7 +97,8 @@ func TestAgentConfigRoundTrip(t *testing.T) {
       "execution_mode": "immediate",
       "timeout_secs": 123,
       "description": "value"
-    }
+    },
+    "pre_tool_speech": "force"
   },
   "prompt": {
     "prompt": "value",
@@ -358,7 +361,8 @@ func TestAgentConfigRoundTrip(t *testing.T) {
         "enabled_strategies": [
           "cat"
         ]
-      }
+      },
+      "include_source_urls": true
     },
     "timezone": "value",
     "backup_llm_config": {
@@ -409,7 +413,8 @@ func TestAgentConfigRoundTrip(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -427,7 +432,8 @@ func TestAgentConfigRoundTrip(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -460,7 +466,8 @@ func TestAgentConfigRoundTrip(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -492,7 +499,8 @@ func TestAgentConfigRoundTrip(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -521,7 +529,8 @@ func TestAgentConfigRoundTrip(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -553,7 +562,8 @@ func TestAgentConfigRoundTrip(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -632,7 +642,8 @@ func TestAgentConfigRoundTrip2(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -664,7 +675,8 @@ func TestAgentConfigRoundTrip2(t *testing.T) {
             "is_system_provided": true,
             "dynamic_variable": "value",
             "allowed_values": {
-              "dynamic_variable": "value"
+              "dynamic_variable": "value",
+              "skip_if_missing": true
             },
             "allowed_values_dynamic_variable": "value",
             "constant_value": "value",
@@ -677,7 +689,8 @@ func TestAgentConfigRoundTrip2(t *testing.T) {
       "execution_mode": "immediate",
       "timeout_secs": 123,
       "description": "value"
-    }
+    },
+    "pre_tool_speech": "force"
   },
   "prompt": {
     "prompt": "value",
@@ -940,7 +953,8 @@ func TestAgentConfigRoundTrip2(t *testing.T) {
         "enabled_strategies": [
           "cat"
         ]
-      }
+      },
+      "include_source_urls": true
     },
     "timezone": "value",
     "backup_llm_config": {
@@ -991,7 +1005,8 @@ func TestAgentConfigRoundTrip2(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -1009,7 +1024,8 @@ func TestAgentConfigRoundTrip2(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -1042,7 +1058,8 @@ func TestAgentConfigRoundTrip2(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -1074,7 +1091,8 @@ func TestAgentConfigRoundTrip2(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
@@ -1103,7 +1121,8 @@ func TestAgentConfigRoundTrip2(t *testing.T) {
                 "is_system_provided": true,
                 "dynamic_variable": "value",
                 "allowed_values": {
-                  "dynamic_variable": "value"
+                  "dynamic_variable": "value",
+                  "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "value",
                 "constant_value": "value",
@@ -1135,7 +1154,8 @@ func TestAgentConfigRoundTrip2(t *testing.T) {
               "is_system_provided": true,
               "dynamic_variable": "value",
               "allowed_values": {
-                "dynamic_variable": "value"
+                "dynamic_variable": "value",
+                "skip_if_missing": true
               },
               "allowed_values_dynamic_variable": "value",
               "constant_value": "value",
