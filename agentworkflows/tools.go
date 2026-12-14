@@ -198,22 +198,96 @@ func FromJSONWithTools(data any, toolsByID map[string]Tool) (*Workflow, error) {
 		return nil, err
 	}
 	g := wf.g
-	swap := func(id string) string {
+	swap := func(nodeID, id string) string {
 		tool, ok := toolsByID[id]
 		if !ok || tool == nil {
 			return id
 		}
 		key := toolPlaceholder(tool.Name())
-		if _, known := g.toolRefs[key]; !known {
+		known, isKnown := g.toolRefs[key]
+		// Placeholders are keyed by name, so two different tools sharing one would merge. The later
+		// one keeps its id, and the clash is reported for as long as both are still used.
+		if isKnown && !sameTool(known, tool) {
+			g.toolClashes = append(g.toolClashes, toolClash{nodeID: nodeID, placeholder: key, toolID: id, tool: tool})
+			return id
+		}
+		if !isKnown {
 			g.toolRefOrder = append(g.toolRefOrder, key)
 		}
 		g.toolRefs[key] = tool
 		return key
 	}
-	for _, id := range g.nodeOrder {
-		g.nodes[id] = mapNodeToolIDs(g.nodes[id], swap)
+	for _, nodeID := range g.nodeOrder {
+		g.nodes[nodeID] = mapNodeToolIDs(g.nodes[nodeID], func(id string) string { return swap(nodeID, id) })
 	}
 	return wf, nil
+}
+
+// usedToolIDs are the tool ids and placeholders the graph's nodes use.
+func usedToolIDs(g *graph) map[string]bool {
+	used := map[string]bool{}
+	for _, nodeID := range g.nodeOrder {
+		for _, id := range nodeToolIDs(g.nodes[nodeID]) {
+			used[id] = true
+		}
+	}
+	return used
+}
+
+// endedClashToolNames returns, by node id, the loaded tool ids whose own tool has since taken its
+// name's placeholder, each with that tool's name. Such an id resolves like the placeholder, so one
+// tool isn't sent under two ids. Only while a node uses the placeholder: toolRefs keeps tools that
+// removed or edited nodes left behind.
+func endedClashToolNames(g *graph) map[string]map[string]string {
+	if len(g.toolClashes) == 0 {
+		return nil
+	}
+	used := usedToolIDs(g)
+	var names map[string]map[string]string
+	for _, clash := range g.toolClashes {
+		known, isKnown := g.toolRefs[clash.placeholder]
+		if !used[clash.placeholder] || !isKnown || !sameTool(known, clash.tool) {
+			continue
+		}
+		if names == nil {
+			names = map[string]map[string]string{}
+		}
+		if names[clash.nodeID] == nil {
+			names[clash.nodeID] = map[string]string{}
+		}
+		names[clash.nodeID][clash.toolID] = clash.tool.Name()
+	}
+	return names
+}
+
+// toolClashIssues reports the loaded tools that share a name with a different tool, where the
+// nodes involved still use both.
+func toolClashIssues(g *graph) []Issue {
+	if len(g.toolClashes) == 0 {
+		return nil
+	}
+	used := usedToolIDs(g)
+	var issues []Issue
+	for _, clash := range g.toolClashes {
+		// The placeholder may since have been freed and taken by another tool; the clashing id's
+		// own tool is no clash.
+		taken := used[clash.placeholder] && !sameTool(g.toolRefs[clash.placeholder], clash.tool)
+		if !taken || !g.hasNode(clash.nodeID) {
+			continue
+		}
+		for _, id := range nodeToolIDs(g.nodes[clash.nodeID]) {
+			if id == clash.toolID {
+				issues = append(issues, Issue{
+					Code:     DuplicateToolName,
+					Severity: SeverityError,
+					Message:  fmt.Sprintf("Node %q uses a different tool also named %q", clash.nodeID, displayTool(clash.placeholder)),
+					NodeID:   clash.nodeID,
+				})
+				break
+			}
+		}
+	}
+	return issues
 }
 
 // unresolvedTools reports each node that uses a Tool with no id in toolIDs.
@@ -239,11 +313,18 @@ func unresolvedTools(g *graph, toolIDs map[string]string) []Issue {
 }
 
 // resolveTools returns a copy of a node model with each Tool's placeholder replaced by its id.
-func resolveTools(g *graph, model map[string]any, toolIDs map[string]string) map[string]any {
+// sameToolNames are the node's loaded tool ids that stand for a tool now under its placeholder, by
+// tool name (see endedClashToolNames); each gets that tool's id when toolIDs has one.
+func resolveTools(g *graph, model map[string]any, toolIDs map[string]string, sameToolNames map[string]string) map[string]any {
 	if len(g.toolRefs) == 0 {
 		return model
 	}
 	return mapNodeToolIDs(model, func(id string) string {
+		if name, ok := sameToolNames[id]; ok {
+			if resolved, has := toolIDs[name]; has {
+				return resolved
+			}
+		}
 		if tool, ok := g.toolRefs[id]; ok {
 			return toolIDs[tool.Name()]
 		}

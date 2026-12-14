@@ -42,6 +42,17 @@ type graph struct {
 	// placeholders in the order they were first used.
 	toolRefs     map[string]Tool
 	toolRefOrder []string
+	// toolClashes are loaded tool ids left as they were because a different tool already held
+	// their name's placeholder. An error only while the node still uses the id and a different
+	// tool's placeholder is in use.
+	toolClashes []toolClash
+}
+
+// toolClash is a loaded tool id that a node kept because its tool's placeholder was taken.
+type toolClash struct {
+	nodeID, placeholder, toolID string
+	// tool is the tool toolID stands for. The same tool under the placeholder is no clash.
+	tool Tool
 }
 
 func newGraph() *graph {
@@ -296,6 +307,7 @@ func (g *graph) load(raw []byte) error {
 	g.preventLoop = nil
 	g.toolRefs = map[string]Tool{}
 	g.toolRefOrder = nil
+	g.toolClashes = nil
 
 	if value, ok := top["prevent_subagent_loops"]; ok {
 		var b bool
