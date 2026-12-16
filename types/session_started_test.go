@@ -21,6 +21,8 @@ func TestSessionStartedRoundTrip(t *testing.T) {
     "timestamps_granularity": "none",
     "vad_commit_strategy": true,
     "vad_silence_threshold_secs": 9.99,
+    "end_of_turn_threshold": 9.99,
+    "eager_end_of_turn_threshold": 9.99,
     "vad_threshold": 9.99,
     "min_speech_duration_ms": 123,
     "min_silence_duration_ms": 123,

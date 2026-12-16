@@ -11,6 +11,7 @@ const (
 	CampaignConversationTypeRetry    CampaignConversationType = "retry"
 	CampaignConversationTypeCallback CampaignConversationType = "callback"
 	CampaignConversationTypeRedirect CampaignConversationType = "redirect"
+	CampaignConversationTypeInbound  CampaignConversationType = "inbound"
 )
 
 func NewCampaignConversationTypeFromString(s string) (CampaignConversationType, error) {
@@ -23,6 +24,8 @@ func NewCampaignConversationTypeFromString(s string) (CampaignConversationType, 
 		return CampaignConversationTypeCallback, nil
 	case "redirect":
 		return CampaignConversationTypeRedirect, nil
+	case "inbound":
+		return CampaignConversationTypeInbound, nil
 	}
 	var t CampaignConversationType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

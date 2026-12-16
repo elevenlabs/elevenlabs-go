@@ -20,11 +20,15 @@ func TestResellerWorkspacesUsageResponseRoundTrip(t *testing.T) {
       "llm_tokens": [
         {
           "charge_type": "llm_input_tokens",
+          "model": "gpt-4o-mini",
           "quantity": 9.99
         }
       ],
       "workspace_id": "value",
       "business_name": "value",
+      "metadata": {
+        "key": "value"
+      },
       "phone_numbers": [
         "value"
       ],
@@ -39,6 +43,7 @@ func TestResellerWorkspacesUsageResponseRoundTrip(t *testing.T) {
           "llm_tokens": [
             {
               "charge_type": "llm_input_tokens",
+              "model": "gpt-4o-mini",
               "quantity": 9.99
             }
           ],

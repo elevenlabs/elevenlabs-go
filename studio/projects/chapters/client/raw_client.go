@@ -30,6 +30,44 @@ func NewRawClient(options *core.RequestOptions) *RawClient {
 	}
 }
 
+// Starts conversion of a specific chapter.
+func (r *RawClient) Convert(ctx context.Context, projectId string, chapterId string, opts ...option.RequestOption) (*core.Response[*types.ConvertChapterResponseModel], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.elevenlabs.io",
+	)
+	endpointURL := internal.EncodeURL(baseURL+"/v1/studio/projects/%v/chapters/%v/convert", projectId, chapterId)
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	var response types.ConvertChapterResponseModel
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodPost,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*types.ConvertChapterResponseModel]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       &response,
+	}, nil
+}
+
 // Returns a list of a Studio project's chapters.
 func (r *RawClient) List(ctx context.Context, projectId string, opts ...option.RequestOption) (*core.Response[*types.GetChaptersResponse], error) {
 	options := core.NewRequestOptions(opts...)
@@ -218,44 +256,6 @@ func (r *RawClient) Delete(ctx context.Context, projectId string, chapterId stri
 		return nil, err
 	}
 	return &core.Response[*types.DeleteChapterResponseModel]{
-		StatusCode: raw.StatusCode,
-		Header:     raw.Header,
-		Body:       &response,
-	}, nil
-}
-
-// Starts conversion of a specific chapter.
-func (r *RawClient) Convert(ctx context.Context, projectId string, chapterId string, opts ...option.RequestOption) (*core.Response[*types.ConvertChapterResponseModel], error) {
-	options := core.NewRequestOptions(opts...)
-	baseURL := internal.ResolveBaseURL(
-		options.BaseURL,
-		r.baseURL,
-		"https://api.elevenlabs.io",
-	)
-	endpointURL := internal.EncodeURL(baseURL+"/v1/studio/projects/%v/chapters/%v/convert", projectId, chapterId)
-	headers := internal.MergeHeaders(
-		r.options.ToHeader(),
-		options.ToHeader(),
-	)
-	var response types.ConvertChapterResponseModel
-	raw, err := r.caller.Call(
-		ctx,
-		&internal.CallParams{
-			URL:             endpointURL,
-			Method:          http.MethodPost,
-			Headers:         headers,
-			MaxAttempts:     options.MaxAttempts,
-			DisableRetries:  options.DisableRetries,
-			BodyProperties:  options.BodyProperties,
-			QueryParameters: options.QueryParameters,
-			Client:          options.HTTPClient,
-			Response:        &response,
-		},
-	)
-	if err != nil {
-		return nil, err
-	}
-	return &core.Response[*types.ConvertChapterResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,

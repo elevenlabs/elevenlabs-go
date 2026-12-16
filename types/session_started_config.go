@@ -16,6 +16,8 @@ type SessionStartedConfig struct {
 	TimestampsGranularity    *SessionStartedConfigTimestampsGranularity `json:"timestamps_granularity,omitempty" xml:"timestamps_granularity,omitempty"`
 	VadCommitStrategy        *bool                                      `json:"vad_commit_strategy,omitempty" xml:"vad_commit_strategy,omitempty"`
 	VadSilenceThresholdSecs  *float64                                   `json:"vad_silence_threshold_secs,omitempty" xml:"vad_silence_threshold_secs,omitempty"`
+	EndOfTurnThreshold       *float64                                   `json:"end_of_turn_threshold,omitempty" xml:"end_of_turn_threshold,omitempty"`
+	EagerEndOfTurnThreshold  *float64                                   `json:"eager_end_of_turn_threshold,omitempty" xml:"eager_end_of_turn_threshold,omitempty"`
 	VadThreshold             *float64                                   `json:"vad_threshold,omitempty" xml:"vad_threshold,omitempty"`
 	MinSpeechDurationMs      *int                                       `json:"min_speech_duration_ms,omitempty" xml:"min_speech_duration_ms,omitempty"`
 	MinSilenceDurationMs     *int                                       `json:"min_silence_duration_ms,omitempty" xml:"min_silence_duration_ms,omitempty"`
@@ -95,6 +97,20 @@ func (s *SessionStartedConfig) GetVadSilenceThresholdSecs() (value *float64) {
 		return
 	}
 	return s.VadSilenceThresholdSecs
+}
+
+func (s *SessionStartedConfig) GetEndOfTurnThreshold() (value *float64) {
+	if s == nil {
+		return
+	}
+	return s.EndOfTurnThreshold
+}
+
+func (s *SessionStartedConfig) GetEagerEndOfTurnThreshold() (value *float64) {
+	if s == nil {
+		return
+	}
+	return s.EagerEndOfTurnThreshold
 }
 
 func (s *SessionStartedConfig) GetVadThreshold() (value *float64) {
@@ -236,6 +252,14 @@ func (s *SessionStartedConfig) SetVadCommitStrategy(vadCommitStrategy *bool) {
 
 func (s *SessionStartedConfig) SetVadSilenceThresholdSecs(vadSilenceThresholdSecs *float64) {
 	s.VadSilenceThresholdSecs = vadSilenceThresholdSecs
+}
+
+func (s *SessionStartedConfig) SetEndOfTurnThreshold(endOfTurnThreshold *float64) {
+	s.EndOfTurnThreshold = endOfTurnThreshold
+}
+
+func (s *SessionStartedConfig) SetEagerEndOfTurnThreshold(eagerEndOfTurnThreshold *float64) {
+	s.EagerEndOfTurnThreshold = eagerEndOfTurnThreshold
 }
 
 func (s *SessionStartedConfig) SetVadThreshold(vadThreshold *float64) {

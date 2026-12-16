@@ -18,8 +18,8 @@ type Client struct {
 
 	PronunciationDictionaries *pronunciationdictionaries.Client
 	Content                   *content.Client
-	Snapshots                 *snapshots.Client
 	Chapters                  *chaptersclient.Client
+	Snapshots                 *snapshots.Client
 
 	options *core.RequestOptions
 	baseURL string
@@ -31,8 +31,8 @@ func NewClient(options *core.RequestOptions) *Client {
 		WithRawResponse:           NewRawClient(options),
 		PronunciationDictionaries: pronunciationdictionaries.NewClient(options),
 		Content:                   content.NewClient(options),
-		Snapshots:                 snapshots.NewClient(options),
 		Chapters:                  chaptersclient.NewClient(options),
+		Snapshots:                 snapshots.NewClient(options),
 		options:                   options,
 		baseURL:                   options.BaseURL,
 		caller: internal.NewCaller(

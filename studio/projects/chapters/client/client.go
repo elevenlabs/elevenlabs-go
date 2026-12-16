@@ -36,6 +36,15 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Starts conversion of a specific chapter.
+func (c *Client) Convert(ctx context.Context, projectId string, chapterId string, opts ...option.RequestOption) (*types.ConvertChapterResponseModel, error) {
+	response, err := c.WithRawResponse.Convert(ctx, projectId, chapterId, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Returns a list of a Studio project's chapters.
 func (c *Client) List(ctx context.Context, projectId string, opts ...option.RequestOption) (*types.GetChaptersResponse, error) {
 	response, err := c.WithRawResponse.List(ctx, projectId, opts...)
@@ -75,15 +84,6 @@ func (c *Client) Update(ctx context.Context, projectId string, chapterId string,
 // Deletes a chapter.
 func (c *Client) Delete(ctx context.Context, projectId string, chapterId string, opts ...option.RequestOption) (*types.DeleteChapterResponseModel, error) {
 	response, err := c.WithRawResponse.Delete(ctx, projectId, chapterId, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return response.Body, nil
-}
-
-// Starts conversion of a specific chapter.
-func (c *Client) Convert(ctx context.Context, projectId string, chapterId string, opts ...option.RequestOption) (*types.ConvertChapterResponseModel, error) {
-	response, err := c.WithRawResponse.Convert(ctx, projectId, chapterId, opts...)
 	if err != nil {
 		return nil, err
 	}

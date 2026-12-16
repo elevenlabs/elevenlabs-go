@@ -11,6 +11,9 @@ func TestResellerWorkspacesResponseRoundTrip(t *testing.T) {
     {
       "workspace_id": "value",
       "business_name": "value",
+      "metadata": {
+        "key": "value"
+      },
       "billing_tier": "value",
       "receptionist_count": 123,
       "calls_last_30_days": 123,
@@ -28,10 +31,7 @@ func TestResellerWorkspacesResponseRoundTrip(t *testing.T) {
       "can_delete": true,
       "has_payment_issue": true,
       "owner_email": "value",
-      "onboarding_completed_at_unix": 123,
-      "metadata": {
-        "key": "value"
-      }
+      "onboarding_completed_at_unix": 123
     }
   ],
   "total": 123,

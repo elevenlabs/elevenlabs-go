@@ -30,8 +30,8 @@ type ConfigManager struct {
 	pronunciationDictionaries  apiconfig.Config
 	projects                   apiconfig.Config
 	content                    apiconfig.Config
-	snapshots                  apiconfig.Config
 	chapters                   apiconfig.Config
+	snapshots                  apiconfig.Config
 	audioNative                apiconfig.Config
 	project                    apiconfig.Config
 	language                   apiconfig.Config
@@ -192,8 +192,8 @@ func NewConfigManager(config apiconfig.Config) *ConfigManager {
 		pronunciationDictionaries:  config,
 		projects:                   config,
 		content:                    config,
-		snapshots:                  config,
 		chapters:                   config,
+		snapshots:                  config,
 		audioNative:                config,
 		project:                    config,
 		language:                   config,
@@ -354,8 +354,8 @@ func (c *ConfigManager) SetBaseURL(baseURL string) {
 	c.pronunciationDictionaries.SetBaseURL(baseURL)
 	c.projects.SetBaseURL(baseURL)
 	c.content.SetBaseURL(baseURL)
-	c.snapshots.SetBaseURL(baseURL)
 	c.chapters.SetBaseURL(baseURL)
+	c.snapshots.SetBaseURL(baseURL)
 	c.audioNative.SetBaseURL(baseURL)
 	c.project.SetBaseURL(baseURL)
 	c.language.SetBaseURL(baseURL)
@@ -515,8 +515,8 @@ func (c *ConfigManager) SetTimeout(timeout time.Duration) {
 	c.pronunciationDictionaries.SetTimeout(timeout)
 	c.projects.SetTimeout(timeout)
 	c.content.SetTimeout(timeout)
-	c.snapshots.SetTimeout(timeout)
 	c.chapters.SetTimeout(timeout)
+	c.snapshots.SetTimeout(timeout)
 	c.audioNative.SetTimeout(timeout)
 	c.project.SetTimeout(timeout)
 	c.language.SetTimeout(timeout)
@@ -676,8 +676,8 @@ func (c *ConfigManager) SetRetryConfig(retry apiconfig.RetryConfig) {
 	c.pronunciationDictionaries.SetRetryConfig(retry)
 	c.projects.SetRetryConfig(retry)
 	c.content.SetRetryConfig(retry)
-	c.snapshots.SetRetryConfig(retry)
 	c.chapters.SetRetryConfig(retry)
+	c.snapshots.SetRetryConfig(retry)
 	c.audioNative.SetRetryConfig(retry)
 	c.project.SetRetryConfig(retry)
 	c.language.SetRetryConfig(retry)
@@ -944,16 +944,16 @@ func (c *ConfigManager) GetContent() *apiconfig.Config {
 	return &c.content
 }
 
-// GetSnapshots returns the configuration for the Snapshots service.
-// Returns a pointer to the service-specific config for use in API calls.
-func (c *ConfigManager) GetSnapshots() *apiconfig.Config {
-	return &c.snapshots
-}
-
 // GetChapters returns the configuration for the Chapters service.
 // Returns a pointer to the service-specific config for use in API calls.
 func (c *ConfigManager) GetChapters() *apiconfig.Config {
 	return &c.chapters
+}
+
+// GetSnapshots returns the configuration for the Snapshots service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetSnapshots() *apiconfig.Config {
+	return &c.snapshots
 }
 
 // GetAudioNative returns the configuration for the AudioNative service.

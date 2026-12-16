@@ -16,6 +16,7 @@ func TestResellerReceptionistUsageRoundTrip(t *testing.T) {
   "llm_tokens": [
     {
       "charge_type": "llm_input_tokens",
+      "model": "gpt-4o-mini",
       "quantity": 9.99
     }
   ],

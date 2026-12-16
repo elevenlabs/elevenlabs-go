@@ -16,7 +16,7 @@ type BodyCreateDubbingProjectV1DubbingProjectPost struct {
 	Reference *string `json:"reference,omitempty" xml:"reference,omitempty"`
 	// BCP-47 language tag of the source media; must be a language the transcription model supports. Any region or script subtag is ignored, since transcription is per-language. Omit to auto-detect.
 	SourceLanguage *string `json:"source_language,omitempty" xml:"source_language,omitempty"`
-	// Dubbing model (`dubbing_v1` or `dubbing_v2`) every language target of this project is dubbed with. Defaults to `dubbing_v2`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
+	// Dubbing model (`dubbing_v1`, `dubbing_v2` or `dubbing_v2.5`) every language target of this project is dubbed with. Defaults to `dubbing_v2.5`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
 	ModelId *CreateProjectRequestModelId `json:"model_id,omitempty" xml:"model_id,omitempty"`
 	// Key terms to bias transcription and translation toward (for example, product or brand names). At most 1,000 terms; each term at most 50 characters and 5 words; the characters `<>{}[]\` are not allowed. Terms are trimmed and deduplicated. Repeat the field once per term, or pass a single JSON array.
 	Keyterms []string `json:"keyterms,omitempty" xml:"keyterms,omitempty"`
@@ -166,7 +166,7 @@ func (b *BodyCreateDubbingProjectV1DubbingProjectPost) MarshalJSON() ([]byte, er
 	return json.Marshal(marshaler)
 }
 
-// Dubbing model (`dubbing_v1` or `dubbing_v2`) every language target of this project is dubbed with. Defaults to `dubbing_v2`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
+// Dubbing model (`dubbing_v1`, `dubbing_v2` or `dubbing_v2.5`) every language target of this project is dubbed with. Defaults to `dubbing_v2.5`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
 type CreateProjectRequestModelId struct {
 	CreateProjectRequestModelIdZero CreateProjectRequestModelIdZero
 	String                          string
@@ -231,8 +231,9 @@ func (c *CreateProjectRequestModelId) Accept(visitor CreateProjectRequestModelId
 type CreateProjectRequestModelIdZero string
 
 const (
-	CreateProjectRequestModelIdZeroDubbingV1 CreateProjectRequestModelIdZero = "dubbing_v1"
-	CreateProjectRequestModelIdZeroDubbingV2 CreateProjectRequestModelIdZero = "dubbing_v2"
+	CreateProjectRequestModelIdZeroDubbingV1  CreateProjectRequestModelIdZero = "dubbing_v1"
+	CreateProjectRequestModelIdZeroDubbingV2  CreateProjectRequestModelIdZero = "dubbing_v2"
+	CreateProjectRequestModelIdZeroDubbingV25 CreateProjectRequestModelIdZero = "dubbing_v2.5"
 )
 
 func NewCreateProjectRequestModelIdZeroFromString(s string) (CreateProjectRequestModelIdZero, error) {
@@ -241,6 +242,8 @@ func NewCreateProjectRequestModelIdZeroFromString(s string) (CreateProjectReques
 		return CreateProjectRequestModelIdZeroDubbingV1, nil
 	case "dubbing_v2":
 		return CreateProjectRequestModelIdZeroDubbingV2, nil
+	case "dubbing_v2.5":
+		return CreateProjectRequestModelIdZeroDubbingV25, nil
 	}
 	var t CreateProjectRequestModelIdZero
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

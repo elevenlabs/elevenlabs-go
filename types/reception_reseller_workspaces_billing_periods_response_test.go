@@ -11,6 +11,9 @@ func TestReceptionResellerWorkspacesBillingPeriodsResponseRoundTrip(t *testing.T
     {
       "workspace_id": "value",
       "business_name": "value",
+      "metadata": {
+        "key": "value"
+      },
       "periods": [
         {
           "billing_cycle_id": "value",

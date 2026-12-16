@@ -22,6 +22,8 @@ type SpeechToTextConnectRequest struct {
 	LanguageCode             *string
 	SecondaryLanguages       []string
 	CommitStrategy           *types.SpeechToTextRealtimeCommitStrategy
+	EndOfTurnThreshold       *float64
+	EagerEndOfTurnThreshold  *float64
 	VadThreshold             *float64
 	VadSilenceThresholdSecs  *float64
 	MinSpeechDurationMs      *int
@@ -60,6 +62,8 @@ func (c *Client) Realtime(ctx context.Context, request *SpeechToTextConnectReque
 	internal.AddWebSocketQuery(query, "language_code", request.LanguageCode)
 	internal.AddWebSocketQuery(query, "secondary_languages", request.SecondaryLanguages)
 	internal.AddWebSocketQuery(query, "commit_strategy", request.CommitStrategy)
+	internal.AddWebSocketQuery(query, "end_of_turn_threshold", request.EndOfTurnThreshold)
+	internal.AddWebSocketQuery(query, "eager_end_of_turn_threshold", request.EagerEndOfTurnThreshold)
 	internal.AddWebSocketQuery(query, "vad_threshold", request.VadThreshold)
 	internal.AddWebSocketQuery(query, "vad_silence_threshold_secs", request.VadSilenceThresholdSecs)
 	internal.AddWebSocketQuery(query, "min_speech_duration_ms", request.MinSpeechDurationMs)
@@ -97,8 +101,8 @@ func (c *Client) Realtime(ctx context.Context, request *SpeechToTextConnectReque
 			for _, platformHeader := range [][2]string{
 				{"X-Fern-Language", "Go"},
 				{"X-Fern-SDK-Name", "github.com/elevenlabs/elevenlabs-go"},
-				{"X-Fern-SDK-Version", "v1.3.1"},
-				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.3.1"},
+				{"X-Fern-SDK-Version", "v1.4.0"},
+				{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.4.0"},
 			} {
 				if header.Get(platformHeader[0]) == "" {
 					header.Set(platformHeader[0], platformHeader[1])

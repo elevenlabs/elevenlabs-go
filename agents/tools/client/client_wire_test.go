@@ -4391,9 +4391,11 @@ func TestGetDependentAgentsWire(t *testing.T) {
 
 	cursorValue := string("value")
 	pageSizeValue := int(100)
+	includeBranchesValue := bool(true)
 	request := &agents.GetDependentAgentsToolsRequest{
-		Cursor:   &cursorValue,
-		PageSize: &pageSizeValue,
+		Cursor:          &cursorValue,
+		PageSize:        &pageSizeValue,
+		IncludeBranches: &includeBranchesValue,
 	}
 	result, err := client.GetDependentAgents(context.Background(), string("value"), request)
 	if err != nil {
@@ -4468,6 +4470,9 @@ func TestGetDependentAgentsWire(t *testing.T) {
 	if got := req.Query.Get("page_size"); got != "100" {
 		t.Fatalf("query %s: got %q want %q", "page_size", got, "100")
 	}
+	if got := req.Query.Get("include_branches"); got != "true" {
+		t.Fatalf("query %s: got %q want %q", "include_branches", got, "true")
+	}
 }
 
 func TestGetDependentAgentsWireError422(t *testing.T) {
@@ -4492,9 +4497,11 @@ func TestGetDependentAgentsWireError422(t *testing.T) {
 
 	cursorValue := string("value")
 	pageSizeValue := int(100)
+	includeBranchesValue := bool(true)
 	request := &agents.GetDependentAgentsToolsRequest{
-		Cursor:   &cursorValue,
-		PageSize: &pageSizeValue,
+		Cursor:          &cursorValue,
+		PageSize:        &pageSizeValue,
+		IncludeBranches: &includeBranchesValue,
 	}
 	_, err := client.GetDependentAgents(context.Background(), string("value"), request)
 	if err == nil {

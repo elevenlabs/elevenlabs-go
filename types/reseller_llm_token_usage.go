@@ -8,7 +8,9 @@ import (
 
 type ResellerLlmTokenUsage struct {
 	ChargeType LlmChargeType `json:"charge_type" xml:"charge_type" required:"true"`
-	// Tokens, summed across models.
+	// The LLM, as on your usage invoice; null for resellers not billed per model.
+	Model *Llm `json:"model" xml:"model" required:"true"`
+	// Tokens.
 	Quantity        float64 `json:"quantity" xml:"quantity" required:"true"`
 	extraProperties map[string]interface{}
 }
@@ -20,6 +22,13 @@ func (r *ResellerLlmTokenUsage) GetChargeType() (value LlmChargeType) {
 	return r.ChargeType
 }
 
+func (r *ResellerLlmTokenUsage) GetModel() (value *Llm) {
+	if r == nil {
+		return
+	}
+	return r.Model
+}
+
 func (r *ResellerLlmTokenUsage) GetQuantity() (value float64) {
 	if r == nil {
 		return
@@ -29,6 +38,10 @@ func (r *ResellerLlmTokenUsage) GetQuantity() (value float64) {
 
 func (r *ResellerLlmTokenUsage) SetChargeType(chargeType LlmChargeType) {
 	r.ChargeType = chargeType
+}
+
+func (r *ResellerLlmTokenUsage) SetModel(model *Llm) {
+	r.Model = model
 }
 
 func (r *ResellerLlmTokenUsage) SetQuantity(quantity float64) {
@@ -51,15 +64,9 @@ func (r ResellerLlmTokenUsage) String() string {
 }
 
 func (r *ResellerLlmTokenUsage) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, r); err != nil {
+	if err := unmarshal.UnmarshalNullable(data, r); err != nil {
 		return err
 	}
-	type alias ResellerLlmTokenUsage
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*r = ResellerLlmTokenUsage(tmp)
 	extraProperties, err := internal.ExtractExtraProperties(data, *r)
 	if err != nil {
 		return err

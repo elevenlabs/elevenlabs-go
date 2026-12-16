@@ -9,6 +9,9 @@ func TestProvisionResellerWorkspaceResponseRoundTrip(t *testing.T) {
 	const wire = `{
   "workspace_id": "value",
   "business_name": "value",
+  "metadata": {
+    "key": "value"
+  },
   "billing_tier": "value",
   "receptionist_count": 123,
   "calls_last_30_days": 123,
@@ -27,9 +30,6 @@ func TestProvisionResellerWorkspaceResponseRoundTrip(t *testing.T) {
   "has_payment_issue": true,
   "owner_email": "value",
   "onboarding_completed_at_unix": 123,
-  "metadata": {
-    "key": "value"
-  },
   "member_results": [
     {
       "email": "value",
