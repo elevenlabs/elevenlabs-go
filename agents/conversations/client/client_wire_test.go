@@ -932,6 +932,12 @@ func TestResolveWire(t *testing.T) {
         "conversation_type": "initial"
       }
     },
+    "campaign": {
+      "campaign_id": "value",
+      "campaign_lead_id": "value",
+      "cold_attempt": 123,
+      "conversation_type": "initial"
+    },
     "termination_reason": "value",
     "error": {
       "code": 123,
@@ -1708,6 +1714,12 @@ func TestResolveWire(t *testing.T) {
         "conversation_type": "initial"
       }
     },
+    "campaign": {
+      "campaign_id": "value",
+      "campaign_lead_id": "value",
+      "cold_attempt": 123,
+      "conversation_type": "initial"
+    },
     "termination_reason": "value",
     "error": {
       "code": 123,
@@ -2466,6 +2478,12 @@ func TestResolveWire(t *testing.T) {
         "cold_attempt": 123,
         "conversation_type": "initial"
       }
+    },
+    "campaign": {
+      "campaign_id": "value",
+      "campaign_lead_id": "value",
+      "cold_attempt": 123,
+      "conversation_type": "initial"
     },
     "termination_reason": "value",
     "error": {
@@ -3283,6 +3301,12 @@ func TestGetWire(t *testing.T) {
         "conversation_type": "initial"
       }
     },
+    "campaign": {
+      "campaign_id": "value",
+      "campaign_lead_id": "value",
+      "cold_attempt": 123,
+      "conversation_type": "initial"
+    },
     "termination_reason": "value",
     "error": {
       "code": 123,
@@ -4056,6 +4080,12 @@ func TestGetWire(t *testing.T) {
         "conversation_type": "initial"
       }
     },
+    "campaign": {
+      "campaign_id": "value",
+      "campaign_lead_id": "value",
+      "cold_attempt": 123,
+      "conversation_type": "initial"
+    },
     "termination_reason": "value",
     "error": {
       "code": 123,
@@ -4814,6 +4844,12 @@ func TestGetWire(t *testing.T) {
         "cold_attempt": 123,
         "conversation_type": "initial"
       }
+    },
+    "campaign": {
+      "campaign_id": "value",
+      "campaign_lead_id": "value",
+      "cold_attempt": 123,
+      "conversation_type": "initial"
     },
     "termination_reason": "value",
     "error": {

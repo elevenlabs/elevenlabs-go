@@ -15,6 +15,7 @@ func TestVoiceDesignRequestModelModelIdVariantsRoundTrip(t *testing.T) {
 	cases := []enumCase{
 		{variant: VoiceDesignRequestModelModelIdElevenMultilingualTtvV2, wire: "\"eleven_multilingual_ttv_v2\""},
 		{variant: VoiceDesignRequestModelModelIdElevenTtvV3, wire: "\"eleven_ttv_v3\""},
+		{variant: VoiceDesignRequestModelModelIdElevenTtvV4, wire: "\"eleven_ttv_v4\""},
 	}
 	for _, tc := range cases {
 		tc := tc

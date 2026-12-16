@@ -30,6 +30,8 @@ type VoiceRemixRequestModel struct {
 	RemixingSessionIterationId *string `json:"remixing_session_iteration_id,omitempty" xml:"remixing_session_iteration_id,omitempty"`
 	// Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
 	PromptStrength *float64 `json:"prompt_strength,omitempty" xml:"prompt_strength,omitempty" min:"0" max:"1"`
+	// Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
+	ModelId *VoiceRemixRequestModelModelId `json:"model_id,omitempty" xml:"model_id,omitempty"`
 }
 
 func (v *VoiceRemixRequestModel) GetOutputFormat() (value *AllowedOutputFormats) {
@@ -116,6 +118,13 @@ func (v *VoiceRemixRequestModel) GetPromptStrength() (value *float64) {
 	return v.PromptStrength
 }
 
+func (v *VoiceRemixRequestModel) GetModelId() (value *VoiceRemixRequestModelModelId) {
+	if v == nil {
+		return
+	}
+	return v.ModelId
+}
+
 func (v *VoiceRemixRequestModel) SetOutputFormat(outputFormat *AllowedOutputFormats) {
 	v.OutputFormat = outputFormat
 }
@@ -162,6 +171,10 @@ func (v *VoiceRemixRequestModel) SetRemixingSessionIterationId(remixingSessionIt
 
 func (v *VoiceRemixRequestModel) SetPromptStrength(promptStrength *float64) {
 	v.PromptStrength = promptStrength
+}
+
+func (v *VoiceRemixRequestModel) SetModelId(modelId *VoiceRemixRequestModelModelId) {
+	v.ModelId = modelId
 }
 
 func (v *VoiceRemixRequestModel) GetExtraProperties() map[string]interface{} {

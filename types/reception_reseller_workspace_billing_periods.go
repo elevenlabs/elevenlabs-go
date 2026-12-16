@@ -9,6 +9,8 @@ import (
 type ReceptionResellerWorkspaceBillingPeriods struct {
 	WorkspaceId  string `json:"workspace_id" xml:"workspace_id" required:"true"`
 	BusinessName string `json:"business_name" xml:"business_name" required:"true"`
+	// Your own key-value pairs for the workspace.
+	Metadata map[string]string `json:"metadata,omitempty"`
 	// Closed periods, newest first.
 	Periods         []*ReceptionResellerBillingPeriod `json:"periods" xml:"periods" required:"true"`
 	extraProperties map[string]interface{}
@@ -28,6 +30,13 @@ func (r *ReceptionResellerWorkspaceBillingPeriods) GetBusinessName() (value stri
 	return r.BusinessName
 }
 
+func (r *ReceptionResellerWorkspaceBillingPeriods) GetMetadata() (value map[string]string) {
+	if r == nil {
+		return
+	}
+	return r.Metadata
+}
+
 func (r *ReceptionResellerWorkspaceBillingPeriods) GetPeriods() (value []*ReceptionResellerBillingPeriod) {
 	if r == nil {
 		return
@@ -41,6 +50,10 @@ func (r *ReceptionResellerWorkspaceBillingPeriods) SetWorkspaceId(workspaceId st
 
 func (r *ReceptionResellerWorkspaceBillingPeriods) SetBusinessName(businessName string) {
 	r.BusinessName = businessName
+}
+
+func (r *ReceptionResellerWorkspaceBillingPeriods) SetMetadata(metadata map[string]string) {
+	r.Metadata = metadata
 }
 
 func (r *ReceptionResellerWorkspaceBillingPeriods) SetPeriods(periods []*ReceptionResellerBillingPeriod) {

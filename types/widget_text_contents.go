@@ -13,7 +13,7 @@ type WidgetTextContents struct {
 	StartCall *string `json:"start_call,omitempty" xml:"start_call,omitempty"`
 	// Text and ARIA label for the start chat button (text only)
 	StartChat *string `json:"start_chat,omitempty" xml:"start_chat,omitempty"`
-	// Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one.
+	// Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order to start the next one.
 	NewCall *string `json:"new_call,omitempty" xml:"new_call,omitempty"`
 	// Text and ARIA label for the button that resumes the conversation.
 	ResumeCall *string `json:"resume_call,omitempty" xml:"resume_call,omitempty"`

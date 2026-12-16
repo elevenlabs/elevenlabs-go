@@ -74,6 +74,7 @@ func TestCreateProjectRequestModelIdZeroVariantsRoundTrip(t *testing.T) {
 	cases := []enumCase{
 		{variant: CreateProjectRequestModelIdZeroDubbingV1, wire: "\"dubbing_v1\""},
 		{variant: CreateProjectRequestModelIdZeroDubbingV2, wire: "\"dubbing_v2\""},
+		{variant: CreateProjectRequestModelIdZeroDubbingV25, wire: "\"dubbing_v2.5\""},
 	}
 	for _, tc := range cases {
 		tc := tc

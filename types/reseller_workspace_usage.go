@@ -11,6 +11,8 @@ type ResellerWorkspaceUsage struct {
 	LlmTokens    []*ResellerLlmTokenUsage `json:"llm_tokens" xml:"llm_tokens" required:"true"`
 	WorkspaceId  string                   `json:"workspace_id" xml:"workspace_id" required:"true"`
 	BusinessName string                   `json:"business_name" xml:"business_name" required:"true"`
+	// Your own key-value pairs for the workspace.
+	Metadata map[string]string `json:"metadata,omitempty"`
 	// Numbers assigned to the business's receptionists now.
 	PhoneNumbers []string `json:"phone_numbers" xml:"phone_numbers" required:"true"`
 	// The business's totals split by receptionist.
@@ -46,6 +48,13 @@ func (r *ResellerWorkspaceUsage) GetBusinessName() (value string) {
 	return r.BusinessName
 }
 
+func (r *ResellerWorkspaceUsage) GetMetadata() (value map[string]string) {
+	if r == nil {
+		return
+	}
+	return r.Metadata
+}
+
 func (r *ResellerWorkspaceUsage) GetPhoneNumbers() (value []string) {
 	if r == nil {
 		return
@@ -74,6 +83,10 @@ func (r *ResellerWorkspaceUsage) SetWorkspaceId(workspaceId string) {
 
 func (r *ResellerWorkspaceUsage) SetBusinessName(businessName string) {
 	r.BusinessName = businessName
+}
+
+func (r *ResellerWorkspaceUsage) SetMetadata(metadata map[string]string) {
+	r.Metadata = metadata
 }
 
 func (r *ResellerWorkspaceUsage) SetPhoneNumbers(phoneNumbers []string) {

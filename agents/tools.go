@@ -153,13 +153,15 @@ func (d *DeleteToolsRequest) SetForce(force *bool) {
 }
 
 var (
-	getDependentAgentsToolsRequestFieldCursor   = big.NewInt(1 << 0)
-	getDependentAgentsToolsRequestFieldPageSize = big.NewInt(1 << 1)
+	getDependentAgentsToolsRequestFieldCursor          = big.NewInt(1 << 0)
+	getDependentAgentsToolsRequestFieldPageSize        = big.NewInt(1 << 1)
+	getDependentAgentsToolsRequestFieldIncludeBranches = big.NewInt(1 << 2)
 )
 
 type GetDependentAgentsToolsRequest struct {
-	Cursor   *string `json:"-" url:"cursor,omitempty"`
-	PageSize *int    `json:"-" url:"page_size,omitempty"`
+	Cursor          *string `json:"-" url:"cursor,omitempty"`
+	PageSize        *int    `json:"-" url:"page_size,omitempty"`
+	IncludeBranches *bool   `json:"-" url:"include_branches,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -184,4 +186,11 @@ func (g *GetDependentAgentsToolsRequest) SetCursor(cursor *string) {
 func (g *GetDependentAgentsToolsRequest) SetPageSize(pageSize *int) {
 	g.PageSize = pageSize
 	g.require(getDependentAgentsToolsRequestFieldPageSize)
+}
+
+// SetIncludeBranches sets the IncludeBranches field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetDependentAgentsToolsRequest) SetIncludeBranches(includeBranches *bool) {
+	g.IncludeBranches = includeBranches
+	g.require(getDependentAgentsToolsRequestFieldIncludeBranches)
 }

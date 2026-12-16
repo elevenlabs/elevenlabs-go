@@ -855,6 +855,72 @@ Update Studio Project Content
 
 - `projectId` (required)
 
+## Chapters
+
+### `Convert`
+
+`POST /v1/studio/projects/{project_id}/chapters/{chapter_id}/convert`
+
+Convert Chapter
+
+**Parameters:**
+
+- `projectId` (required)
+- `chapterId` (required)
+
+### `List`
+
+`GET /v1/studio/projects/{project_id}/chapters`
+
+List Chapters
+
+**Parameters:**
+
+- `projectId` (required)
+
+### `Create`
+
+`POST /v1/studio/projects/{project_id}/chapters`
+
+Create Chapter
+
+**Parameters:**
+
+- `projectId` (required)
+
+### `Get`
+
+`GET /v1/studio/projects/{project_id}/chapters/{chapter_id}`
+
+Get Chapter
+
+**Parameters:**
+
+- `projectId` (required)
+- `chapterId` (required)
+
+### `Update`
+
+`POST /v1/studio/projects/{project_id}/chapters/{chapter_id}`
+
+Update Chapter
+
+**Parameters:**
+
+- `projectId` (required)
+- `chapterId` (required)
+
+### `Delete`
+
+`DELETE /v1/studio/projects/{project_id}/chapters/{chapter_id}`
+
+Delete Chapter
+
+**Parameters:**
+
+- `projectId` (required)
+- `chapterId` (required)
+
 ## Snapshots
 
 ### `List`
@@ -934,72 +1000,6 @@ Stream Chapter Audio
 - `projectId` (required)
 - `chapterId` (required)
 - `chapterSnapshotId` (required)
-
-## Chapters
-
-### `List`
-
-`GET /v1/studio/projects/{project_id}/chapters`
-
-List Chapters
-
-**Parameters:**
-
-- `projectId` (required)
-
-### `Create`
-
-`POST /v1/studio/projects/{project_id}/chapters`
-
-Create Chapter
-
-**Parameters:**
-
-- `projectId` (required)
-
-### `Get`
-
-`GET /v1/studio/projects/{project_id}/chapters/{chapter_id}`
-
-Get Chapter
-
-**Parameters:**
-
-- `projectId` (required)
-- `chapterId` (required)
-
-### `Update`
-
-`POST /v1/studio/projects/{project_id}/chapters/{chapter_id}`
-
-Update Chapter
-
-**Parameters:**
-
-- `projectId` (required)
-- `chapterId` (required)
-
-### `Delete`
-
-`DELETE /v1/studio/projects/{project_id}/chapters/{chapter_id}`
-
-Delete Chapter
-
-**Parameters:**
-
-- `projectId` (required)
-- `chapterId` (required)
-
-### `Convert`
-
-`POST /v1/studio/projects/{project_id}/chapters/{chapter_id}/convert`
-
-Convert Chapter
-
-**Parameters:**
-
-- `projectId` (required)
-- `chapterId` (required)
 
 ## AudioNative
 
@@ -3444,6 +3444,7 @@ Get Dependent Agents List
 - `toolId` (required)
 - `cursor`
 - `pageSize`
+- `includeBranches`
 
 ### `List1`
 

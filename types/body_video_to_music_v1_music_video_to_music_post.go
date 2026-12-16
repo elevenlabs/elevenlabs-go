@@ -28,6 +28,10 @@ type BodyVideoToMusicV1MusicVideoToMusicPost struct {
 	SeparateTracks *bool `json:"separate_tracks,omitempty" xml:"separate_tracks,omitempty"`
 	// When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
 	UseAudioAsReference *bool `json:"use_audio_as_reference,omitempty" xml:"use_audio_as_reference,omitempty"`
+	// The ID of the finetune to use for the generation
+	FinetuneId *string `json:"finetune_id,omitempty" xml:"finetune_id,omitempty" maxLength:"100"`
+	// How strongly the finetune influences the generation, where 1 is the strongest..
+	FinetuneStrength *float64 `json:"finetune_strength,omitempty" xml:"finetune_strength,omitempty" max:"1"`
 	// Whether to sign the generated song with C2PA. Applicable only for mp3 files.
 	SignWithC2Pa *bool `json:"sign_with_c2pa,omitempty" xml:"sign_with_c2pa,omitempty"`
 }
@@ -95,6 +99,20 @@ func (b *BodyVideoToMusicV1MusicVideoToMusicPost) GetUseAudioAsReference() (valu
 	return b.UseAudioAsReference
 }
 
+func (b *BodyVideoToMusicV1MusicVideoToMusicPost) GetFinetuneId() (value *string) {
+	if b == nil {
+		return
+	}
+	return b.FinetuneId
+}
+
+func (b *BodyVideoToMusicV1MusicVideoToMusicPost) GetFinetuneStrength() (value *float64) {
+	if b == nil {
+		return
+	}
+	return b.FinetuneStrength
+}
+
 func (b *BodyVideoToMusicV1MusicVideoToMusicPost) GetSignWithC2Pa() (value *bool) {
 	if b == nil {
 		return
@@ -136,6 +154,14 @@ func (b *BodyVideoToMusicV1MusicVideoToMusicPost) SetSeparateTracks(separateTrac
 
 func (b *BodyVideoToMusicV1MusicVideoToMusicPost) SetUseAudioAsReference(useAudioAsReference *bool) {
 	b.UseAudioAsReference = useAudioAsReference
+}
+
+func (b *BodyVideoToMusicV1MusicVideoToMusicPost) SetFinetuneId(finetuneId *string) {
+	b.FinetuneId = finetuneId
+}
+
+func (b *BodyVideoToMusicV1MusicVideoToMusicPost) SetFinetuneStrength(finetuneStrength *float64) {
+	b.FinetuneStrength = finetuneStrength
 }
 
 func (b *BodyVideoToMusicV1MusicVideoToMusicPost) SetSignWithC2Pa(signWithC2Pa *bool) {

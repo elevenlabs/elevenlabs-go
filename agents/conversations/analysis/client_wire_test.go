@@ -185,6 +185,12 @@ func TestRunWire(t *testing.T) {
         "conversation_type": "initial"
       }
     },
+    "campaign": {
+      "campaign_id": "value",
+      "campaign_lead_id": "value",
+      "cold_attempt": 123,
+      "conversation_type": "initial"
+    },
     "termination_reason": "value",
     "error": {
       "code": 123,
@@ -957,6 +963,12 @@ func TestRunWire(t *testing.T) {
         "conversation_type": "initial"
       }
     },
+    "campaign": {
+      "campaign_id": "value",
+      "campaign_lead_id": "value",
+      "cold_attempt": 123,
+      "conversation_type": "initial"
+    },
     "termination_reason": "value",
     "error": {
       "code": 123,
@@ -1715,6 +1727,12 @@ func TestRunWire(t *testing.T) {
         "cold_attempt": 123,
         "conversation_type": "initial"
       }
+    },
+    "campaign": {
+      "campaign_id": "value",
+      "campaign_lead_id": "value",
+      "cold_attempt": 123,
+      "conversation_type": "initial"
     },
     "termination_reason": "value",
     "error": {
@@ -2522,6 +2540,12 @@ func TestRunEvaluationWire(t *testing.T) {
         "conversation_type": "initial"
       }
     },
+    "campaign": {
+      "campaign_id": "value",
+      "campaign_lead_id": "value",
+      "cold_attempt": 123,
+      "conversation_type": "initial"
+    },
     "termination_reason": "value",
     "error": {
       "code": 123,
@@ -3304,6 +3328,12 @@ func TestRunEvaluationWire(t *testing.T) {
         "conversation_type": "initial"
       }
     },
+    "campaign": {
+      "campaign_id": "value",
+      "campaign_lead_id": "value",
+      "cold_attempt": 123,
+      "conversation_type": "initial"
+    },
     "termination_reason": "value",
     "error": {
       "code": 123,
@@ -4062,6 +4092,12 @@ func TestRunEvaluationWire(t *testing.T) {
         "cold_attempt": 123,
         "conversation_type": "initial"
       }
+    },
+    "campaign": {
+      "campaign_id": "value",
+      "campaign_lead_id": "value",
+      "cold_attempt": 123,
+      "conversation_type": "initial"
     },
     "termination_reason": "value",
     "error": {

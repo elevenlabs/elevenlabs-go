@@ -24,6 +24,9 @@ func TestListWire(t *testing.T) {
     {
       "workspace_id": "value",
       "business_name": "value",
+      "metadata": {
+        "key": "value"
+      },
       "periods": [
         {
           "billing_cycle_id": "value",
@@ -91,6 +94,9 @@ func TestListWire(t *testing.T) {
     {
       "workspace_id": "value",
       "business_name": "value",
+      "metadata": {
+        "key": "value"
+      },
       "periods": [
         {
           "billing_cycle_id": "value",
@@ -135,6 +141,9 @@ func TestListWire(t *testing.T) {
     {
       "workspace_id": "value",
       "business_name": "value",
+      "metadata": {
+        "key": "value"
+      },
       "periods": [
         {
           "billing_cycle_id": "value",
@@ -246,6 +255,9 @@ func TestGetWire(t *testing.T) {
 	server, recorded := serveWireReceptionWorkspacesBillingperiods(t, 200, `{
   "workspace_id": "value",
   "business_name": "value",
+  "metadata": {
+    "key": "value"
+  },
   "periods": [
     {
       "billing_cycle_id": "value",
@@ -303,6 +315,9 @@ func TestGetWire(t *testing.T) {
 	if !wireJSONBytesEqualReceptionWorkspacesBillingperiods(gotResponse, []byte(`{
   "workspace_id": "value",
   "business_name": "value",
+  "metadata": {
+    "key": "value"
+  },
   "periods": [
     {
       "billing_cycle_id": "value",
@@ -341,6 +356,9 @@ func TestGetWire(t *testing.T) {
 		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
   "workspace_id": "value",
   "business_name": "value",
+  "metadata": {
+    "key": "value"
+  },
   "periods": [
     {
       "billing_cycle_id": "value",

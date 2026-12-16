@@ -9,6 +9,9 @@ func TestReceptionResellerWorkspaceBillingPeriodsRoundTrip(t *testing.T) {
 	const wire = `{
   "workspace_id": "value",
   "business_name": "value",
+  "metadata": {
+    "key": "value"
+  },
   "periods": [
     {
       "billing_cycle_id": "value",

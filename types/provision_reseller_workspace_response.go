@@ -7,12 +7,14 @@ import (
 )
 
 type ProvisionResellerWorkspaceResponse struct {
-	WorkspaceId       string  `json:"workspace_id" xml:"workspace_id" required:"true"`
-	BusinessName      string  `json:"business_name" xml:"business_name" required:"true"`
-	BillingTier       *string `json:"billing_tier" xml:"billing_tier" required:"true"`
-	ReceptionistCount int     `json:"receptionist_count" xml:"receptionist_count" required:"true"`
-	CallsLast30Days   int     `json:"calls_last_30_days" xml:"calls_last_30_days" required:"true"`
-	CreatedAtUnix     int     `json:"created_at_unix" xml:"created_at_unix" required:"true"`
+	WorkspaceId  string `json:"workspace_id" xml:"workspace_id" required:"true"`
+	BusinessName string `json:"business_name" xml:"business_name" required:"true"`
+	// Your own key-value pairs for the workspace.
+	Metadata          map[string]string `json:"metadata,omitempty"`
+	BillingTier       *string           `json:"billing_tier" xml:"billing_tier" required:"true"`
+	ReceptionistCount int               `json:"receptionist_count" xml:"receptionist_count" required:"true"`
+	CallsLast30Days   int               `json:"calls_last_30_days" xml:"calls_last_30_days" required:"true"`
+	CreatedAtUnix     int               `json:"created_at_unix" xml:"created_at_unix" required:"true"`
 	// The reseller-managed subscription, when this workspace has one. None means the reseller sells nothing here: no tier is assigned yet, or the workspace pays for its own subscription (see charge_customer).
 	Subscription *ResellerWorkspaceSubscription `json:"subscription,omitempty" xml:"subscription,omitempty"`
 	// The workspace pays for its own subscription, so its tier can't be assigned or changed here.
@@ -24,11 +26,9 @@ type ProvisionResellerWorkspaceResponse struct {
 	// The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.
 	OwnerEmail *string `json:"owner_email,omitempty" xml:"owner_email,omitempty"`
 	// When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.
-	OnboardingCompletedAtUnix *int `json:"onboarding_completed_at_unix,omitempty" xml:"onboarding_completed_at_unix,omitempty"`
-	// Your own key-value pairs for the workspace.
-	Metadata        map[string]string   `json:"metadata,omitempty"`
-	MemberResults   []*TeamInviteResult `json:"member_results,omitempty" xml:"member_results,omitempty"`
-	extraProperties map[string]interface{}
+	OnboardingCompletedAtUnix *int                `json:"onboarding_completed_at_unix,omitempty" xml:"onboarding_completed_at_unix,omitempty"`
+	MemberResults             []*TeamInviteResult `json:"member_results,omitempty" xml:"member_results,omitempty"`
+	extraProperties           map[string]interface{}
 }
 
 func (p *ProvisionResellerWorkspaceResponse) GetWorkspaceId() (value string) {
@@ -43,6 +43,13 @@ func (p *ProvisionResellerWorkspaceResponse) GetBusinessName() (value string) {
 		return
 	}
 	return p.BusinessName
+}
+
+func (p *ProvisionResellerWorkspaceResponse) GetMetadata() (value map[string]string) {
+	if p == nil {
+		return
+	}
+	return p.Metadata
 }
 
 func (p *ProvisionResellerWorkspaceResponse) GetBillingTier() (value *string) {
@@ -115,13 +122,6 @@ func (p *ProvisionResellerWorkspaceResponse) GetOnboardingCompletedAtUnix() (val
 	return p.OnboardingCompletedAtUnix
 }
 
-func (p *ProvisionResellerWorkspaceResponse) GetMetadata() (value map[string]string) {
-	if p == nil {
-		return
-	}
-	return p.Metadata
-}
-
 func (p *ProvisionResellerWorkspaceResponse) GetMemberResults() (value []*TeamInviteResult) {
 	if p == nil {
 		return
@@ -135,6 +135,10 @@ func (p *ProvisionResellerWorkspaceResponse) SetWorkspaceId(workspaceId string) 
 
 func (p *ProvisionResellerWorkspaceResponse) SetBusinessName(businessName string) {
 	p.BusinessName = businessName
+}
+
+func (p *ProvisionResellerWorkspaceResponse) SetMetadata(metadata map[string]string) {
+	p.Metadata = metadata
 }
 
 func (p *ProvisionResellerWorkspaceResponse) SetBillingTier(billingTier *string) {
@@ -175,10 +179,6 @@ func (p *ProvisionResellerWorkspaceResponse) SetOwnerEmail(ownerEmail *string) {
 
 func (p *ProvisionResellerWorkspaceResponse) SetOnboardingCompletedAtUnix(onboardingCompletedAtUnix *int) {
 	p.OnboardingCompletedAtUnix = onboardingCompletedAtUnix
-}
-
-func (p *ProvisionResellerWorkspaceResponse) SetMetadata(metadata map[string]string) {
-	p.Metadata = metadata
 }
 
 func (p *ProvisionResellerWorkspaceResponse) SetMemberResults(memberResults []*TeamInviteResult) {

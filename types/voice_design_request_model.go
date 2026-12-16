@@ -10,7 +10,7 @@ type VoiceDesignRequestModel struct {
 	OutputFormat *AllowedOutputFormats `json:"-" url:"output_format,omitempty" explode:"true" serializationStyle:"form" queryParam:"output_format"`
 	// Description to use for the created voice.
 	VoiceDescription string `json:"voice_description" xml:"voice_description" required:"true" maxLength:"1000" minLength:"20"`
-	// Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.
+	// Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
 	ModelId *VoiceDesignRequestModelModelId `json:"model_id,omitempty" xml:"model_id,omitempty"`
 	// Text to generate, text length has to be between 100 and 1000.
 	Text *string `json:"text,omitempty" xml:"text,omitempty" maxLength:"1000" minLength:"100"`

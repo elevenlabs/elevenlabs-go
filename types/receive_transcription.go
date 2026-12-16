@@ -8,6 +8,8 @@ import (
 type ReceiveTranscription struct {
 	SessionStarted                       *SessionStarted
 	PartialTranscript                    *PartialTranscript
+	EagerEndOfTurn                       *EagerEndOfTurn
+	TurnResumed                          *TurnResumed
 	CommittedTranscript                  *CommittedTranscript
 	DiarizedTranscript                   *DiarizedTranscript
 	SpeakersMerged                       *SpeakersMerged
@@ -54,6 +56,26 @@ func (r *ReceiveTranscription) GetPartialTranscript() *PartialTranscript {
 		return nil
 	}
 	return r.PartialTranscript
+}
+
+func (r *ReceiveTranscription) GetEagerEndOfTurn() *EagerEndOfTurn {
+	if r == nil {
+		return nil
+	}
+	if r.EagerEndOfTurn == nil {
+		return nil
+	}
+	return r.EagerEndOfTurn
+}
+
+func (r *ReceiveTranscription) GetTurnResumed() *TurnResumed {
+	if r == nil {
+		return nil
+	}
+	if r.TurnResumed == nil {
+		return nil
+	}
+	return r.TurnResumed
 }
 
 func (r *ReceiveTranscription) GetCommittedTranscript() *CommittedTranscript {
@@ -336,6 +358,24 @@ func (r *ReceiveTranscription) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	if hasLiteral("message_type", "eager_end_of_turn") {
+		matchedLiteral = true
+		var valueEagerEndOfTurnLiteral *EagerEndOfTurn
+		if err := json.Unmarshal(data, &valueEagerEndOfTurnLiteral); err == nil {
+			r.typ = "EagerEndOfTurn"
+			r.EagerEndOfTurn = valueEagerEndOfTurnLiteral
+			return nil
+		}
+	}
+	if hasLiteral("message_type", "turn_resumed") {
+		matchedLiteral = true
+		var valueTurnResumedLiteral *TurnResumed
+		if err := json.Unmarshal(data, &valueTurnResumedLiteral); err == nil {
+			r.typ = "TurnResumed"
+			r.TurnResumed = valueTurnResumedLiteral
+			return nil
+		}
+	}
 	if hasLiteral("message_type", "committed_transcript") {
 		matchedLiteral = true
 		var valueCommittedTranscriptLiteral *CommittedTranscript
@@ -567,6 +607,18 @@ func (r *ReceiveTranscription) UnmarshalJSON(data []byte) error {
 		r.PartialTranscript = valuePartialTranscript
 		return nil
 	}
+	var valueEagerEndOfTurn *EagerEndOfTurn
+	if err := json.Unmarshal(data, &valueEagerEndOfTurn); err == nil {
+		r.typ = "EagerEndOfTurn"
+		r.EagerEndOfTurn = valueEagerEndOfTurn
+		return nil
+	}
+	var valueTurnResumed *TurnResumed
+	if err := json.Unmarshal(data, &valueTurnResumed); err == nil {
+		r.typ = "TurnResumed"
+		r.TurnResumed = valueTurnResumed
+		return nil
+	}
 	var valueCommittedTranscript *CommittedTranscript
 	if err := json.Unmarshal(data, &valueCommittedTranscript); err == nil {
 		r.typ = "CommittedTranscript"
@@ -727,6 +779,12 @@ func (r ReceiveTranscription) MarshalJSON() ([]byte, error) {
 	if r.typ == "PartialTranscript" || r.PartialTranscript != nil {
 		return json.Marshal(r.PartialTranscript)
 	}
+	if r.typ == "EagerEndOfTurn" || r.EagerEndOfTurn != nil {
+		return json.Marshal(r.EagerEndOfTurn)
+	}
+	if r.typ == "TurnResumed" || r.TurnResumed != nil {
+		return json.Marshal(r.TurnResumed)
+	}
 	if r.typ == "CommittedTranscript" || r.CommittedTranscript != nil {
 		return json.Marshal(r.CommittedTranscript)
 	}
@@ -808,6 +866,8 @@ func (r ReceiveTranscription) MarshalJSON() ([]byte, error) {
 type ReceiveTranscriptionVisitor interface {
 	VisitSessionStarted(*SessionStarted) error
 	VisitPartialTranscript(*PartialTranscript) error
+	VisitEagerEndOfTurn(*EagerEndOfTurn) error
+	VisitTurnResumed(*TurnResumed) error
 	VisitCommittedTranscript(*CommittedTranscript) error
 	VisitDiarizedTranscript(*DiarizedTranscript) error
 	VisitSpeakersMerged(*SpeakersMerged) error
@@ -841,6 +901,12 @@ func (r *ReceiveTranscription) Accept(visitor ReceiveTranscriptionVisitor) error
 	}
 	if r.typ == "PartialTranscript" || r.PartialTranscript != nil {
 		return visitor.VisitPartialTranscript(r.PartialTranscript)
+	}
+	if r.typ == "EagerEndOfTurn" || r.EagerEndOfTurn != nil {
+		return visitor.VisitEagerEndOfTurn(r.EagerEndOfTurn)
+	}
+	if r.typ == "TurnResumed" || r.TurnResumed != nil {
+		return visitor.VisitTurnResumed(r.TurnResumed)
 	}
 	if r.typ == "CommittedTranscript" || r.CommittedTranscript != nil {
 		return visitor.VisitCommittedTranscript(r.CommittedTranscript)

@@ -16,6 +16,75 @@ import (
 	projects "github.com/elevenlabs/elevenlabs-go/studio/projects"
 )
 
+func TestConvertWire(t *testing.T) {
+	t.Parallel()
+
+	server, recorded := serveWireStudioProjectsChaptersClient(t, 200, `{
+  "status": "value"
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+	))
+
+	result, err := client.Convert(context.Background(), string("value"), string("value2"))
+	if err != nil {
+		t.Fatalf("call: %v", err)
+	}
+	gotResponse, err := json.Marshal(result)
+	if err != nil {
+		t.Fatalf("marshal result: %v", err)
+	}
+	if !wireJSONBytesEqualStudioProjectsChaptersClient(gotResponse, []byte(`{
+  "status": "value"
+}`)) {
+		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
+  "status": "value"
+}`)
+	}
+
+	req := receiveWireStudioProjectsChaptersClient(t, recorded)
+	if req.Method != "POST" {
+		t.Fatalf("method: got %q want %q", req.Method, "POST")
+	}
+	if req.Path != "/v1/studio/projects/value/chapters/value2/convert" {
+		t.Fatalf("path: got %q want %q", req.Path, "/v1/studio/projects/value/chapters/value2/convert")
+	}
+}
+
+func TestConvertWireError422(t *testing.T) {
+	t.Parallel()
+
+	server, _ := serveWireStudioProjectsChaptersClient(t, 422, `{
+  "detail": [
+    {
+      "loc": [
+        "value"
+      ],
+      "msg": "value",
+      "type": "value"
+    }
+  ]
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+		option.WithMaxAttempts(1),
+	))
+
+	_, err := client.Convert(context.Background(), string("value"), string("value2"))
+	if err == nil {
+		t.Fatal("expected an error for a 422 response")
+	}
+	var apiErr *core.APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("expected a *core.APIError, got %T: %v", err, err)
+	}
+	if apiErr.StatusCode != 422 {
+		t.Fatalf("status: got %d want %d", apiErr.StatusCode, 422)
+	}
+}
+
 func TestListWire(t *testing.T) {
 	t.Parallel()
 
@@ -908,75 +977,6 @@ func TestDeleteWireError422(t *testing.T) {
 	))
 
 	_, err := client.Delete(context.Background(), string("value"), string("value2"))
-	if err == nil {
-		t.Fatal("expected an error for a 422 response")
-	}
-	var apiErr *core.APIError
-	if !errors.As(err, &apiErr) {
-		t.Fatalf("expected a *core.APIError, got %T: %v", err, err)
-	}
-	if apiErr.StatusCode != 422 {
-		t.Fatalf("status: got %d want %d", apiErr.StatusCode, 422)
-	}
-}
-
-func TestConvertWire(t *testing.T) {
-	t.Parallel()
-
-	server, recorded := serveWireStudioProjectsChaptersClient(t, 200, `{
-  "status": "value"
-}`)
-
-	client := NewClient(core.NewRequestOptions(
-		option.WithBaseURL(server.URL),
-	))
-
-	result, err := client.Convert(context.Background(), string("value"), string("value2"))
-	if err != nil {
-		t.Fatalf("call: %v", err)
-	}
-	gotResponse, err := json.Marshal(result)
-	if err != nil {
-		t.Fatalf("marshal result: %v", err)
-	}
-	if !wireJSONBytesEqualStudioProjectsChaptersClient(gotResponse, []byte(`{
-  "status": "value"
-}`)) {
-		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{
-  "status": "value"
-}`)
-	}
-
-	req := receiveWireStudioProjectsChaptersClient(t, recorded)
-	if req.Method != "POST" {
-		t.Fatalf("method: got %q want %q", req.Method, "POST")
-	}
-	if req.Path != "/v1/studio/projects/value/chapters/value2/convert" {
-		t.Fatalf("path: got %q want %q", req.Path, "/v1/studio/projects/value/chapters/value2/convert")
-	}
-}
-
-func TestConvertWireError422(t *testing.T) {
-	t.Parallel()
-
-	server, _ := serveWireStudioProjectsChaptersClient(t, 422, `{
-  "detail": [
-    {
-      "loc": [
-        "value"
-      ],
-      "msg": "value",
-      "type": "value"
-    }
-  ]
-}`)
-
-	client := NewClient(core.NewRequestOptions(
-		option.WithBaseURL(server.URL),
-		option.WithMaxAttempts(1),
-	))
-
-	_, err := client.Convert(context.Background(), string("value"), string("value2"))
 	if err == nil {
 		t.Fatal("expected an error for a 422 response")
 	}

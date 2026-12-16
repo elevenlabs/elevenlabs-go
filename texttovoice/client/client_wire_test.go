@@ -936,7 +936,8 @@ func TestRemixWire(t *testing.T) {
   "stream_previews": true,
   "remixing_session_id": "value",
   "remixing_session_iteration_id": "value",
-  "prompt_strength": 0.5
+  "prompt_strength": 0.5,
+  "model_id": "eleven_ttv_v3"
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
@@ -1013,7 +1014,8 @@ func TestRemixWireError409(t *testing.T) {
   "stream_previews": true,
   "remixing_session_id": "value",
   "remixing_session_iteration_id": "value",
-  "prompt_strength": 0.5
+  "prompt_strength": 0.5,
+  "model_id": "eleven_ttv_v3"
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}

@@ -19,6 +19,7 @@ type ConversationHistoryMetadataCommonModel struct {
 	Charging            *ConversationChargingCommonModel                 `json:"charging,omitempty" xml:"charging,omitempty"`
 	PhoneCall           *ConversationHistoryMetadataCommonModelPhoneCall `json:"phone_call,omitempty" xml:"phone_call,omitempty"`
 	BatchCall           *ConversationHistoryBatchCallModel               `json:"batch_call,omitempty" xml:"batch_call,omitempty"`
+	Campaign            *BatchCallingCampaignInformation                 `json:"campaign,omitempty" xml:"campaign,omitempty"`
 	TerminationReason   *string                                          `json:"termination_reason,omitempty" xml:"termination_reason,omitempty"`
 	Error               *ConversationHistoryErrorCommonModel             `json:"error,omitempty" xml:"error,omitempty"`
 	Warnings            []string                                         `json:"warnings,omitempty" xml:"warnings,omitempty"`
@@ -120,6 +121,13 @@ func (c *ConversationHistoryMetadataCommonModel) GetBatchCall() (value *Conversa
 		return
 	}
 	return c.BatchCall
+}
+
+func (c *ConversationHistoryMetadataCommonModel) GetCampaign() (value *BatchCallingCampaignInformation) {
+	if c == nil {
+		return
+	}
+	return c.Campaign
 }
 
 func (c *ConversationHistoryMetadataCommonModel) GetTerminationReason() (value *string) {
@@ -304,6 +312,10 @@ func (c *ConversationHistoryMetadataCommonModel) SetPhoneCall(phoneCall *Convers
 
 func (c *ConversationHistoryMetadataCommonModel) SetBatchCall(batchCall *ConversationHistoryBatchCallModel) {
 	c.BatchCall = batchCall
+}
+
+func (c *ConversationHistoryMetadataCommonModel) SetCampaign(campaign *BatchCallingCampaignInformation) {
+	c.Campaign = campaign
 }
 
 func (c *ConversationHistoryMetadataCommonModel) SetTerminationReason(terminationReason *string) {

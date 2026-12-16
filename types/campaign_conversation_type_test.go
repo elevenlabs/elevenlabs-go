@@ -17,6 +17,7 @@ func TestCampaignConversationTypeVariantsRoundTrip(t *testing.T) {
 		{variant: CampaignConversationTypeRetry, wire: "\"retry\""},
 		{variant: CampaignConversationTypeCallback, wire: "\"callback\""},
 		{variant: CampaignConversationTypeRedirect, wire: "\"redirect\""},
+		{variant: CampaignConversationTypeInbound, wire: "\"inbound\""},
 	}
 	for _, tc := range cases {
 		tc := tc
@@ -59,6 +60,7 @@ func TestCampaignConversationTypeVariantsRoundTrip2(t *testing.T) {
 		{variant: CampaignConversationTypeRetry, wire: "\"retry\""},
 		{variant: CampaignConversationTypeCallback, wire: "\"callback\""},
 		{variant: CampaignConversationTypeRedirect, wire: "\"redirect\""},
+		{variant: CampaignConversationTypeInbound, wire: "\"inbound\""},
 	}
 	for _, tc := range cases {
 		tc := tc

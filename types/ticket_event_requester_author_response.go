@@ -8,7 +8,7 @@ import (
 )
 
 type TicketEventRequesterAuthorResponse struct {
-	Id              string  `json:"id" xml:"id" required:"true"`
+	Id              *string `json:"id" xml:"id" required:"true"`
 	FirstName       *string `json:"first_name" xml:"first_name" required:"true"`
 	LastName        *string `json:"last_name" xml:"last_name" required:"true"`
 	FullName        *string `json:"full_name" xml:"full_name" required:"true"`
@@ -17,7 +17,7 @@ type TicketEventRequesterAuthorResponse struct {
 	extraProperties map[string]interface{}
 }
 
-func (t *TicketEventRequesterAuthorResponse) GetId() (value string) {
+func (t *TicketEventRequesterAuthorResponse) GetId() (value *string) {
 	if t == nil {
 		return
 	}
@@ -52,7 +52,7 @@ func (t *TicketEventRequesterAuthorResponse) GetEmail() (value *string) {
 	return t.Email
 }
 
-func (t *TicketEventRequesterAuthorResponse) SetId(id string) {
+func (t *TicketEventRequesterAuthorResponse) SetId(id *string) {
 	t.Id = id
 }
 

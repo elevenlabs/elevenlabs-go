@@ -25,7 +25,7 @@ type BuiltInToolsInput struct {
 	SkipTurn *SystemToolConfigInput `json:"skip_turn,omitempty" xml:"skip_turn,omitempty"`
 	// The play DTMF tool
 	PlayKeypadTouchTone *SystemToolConfigInput `json:"play_keypad_touch_tone,omitempty" xml:"play_keypad_touch_tone,omitempty"`
-	// The voicemail detection tool
+	// The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.
 	VoicemailDetection *SystemToolConfigInput `json:"voicemail_detection,omitempty" xml:"voicemail_detection,omitempty"`
 	extraProperties    map[string]interface{}
 }

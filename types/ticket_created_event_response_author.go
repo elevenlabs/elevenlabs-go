@@ -11,6 +11,7 @@ type TicketCreatedEventResponseAuthor struct {
 	AiAgent    *TicketEventAiAgentAuthorResponse
 	HumanAgent *TicketEventHumanAgentAuthorResponse
 	Requester  *TicketEventRequesterAuthorResponse
+	ThirdParty *TicketEventThirdPartyAuthorResponse
 }
 
 func (t *TicketCreatedEventResponseAuthor) GetAiAgent() *TicketEventAiAgentAuthorResponse {
@@ -41,6 +42,16 @@ func (t *TicketCreatedEventResponseAuthor) GetRequester() *TicketEventRequesterA
 		return nil
 	}
 	return t.Requester
+}
+
+func (t *TicketCreatedEventResponseAuthor) GetThirdParty() *TicketEventThirdPartyAuthorResponse {
+	if t == nil {
+		return nil
+	}
+	if t.ThirdParty == nil {
+		return nil
+	}
+	return t.ThirdParty
 }
 
 func (t *TicketCreatedEventResponseAuthor) GetType() string {
@@ -80,6 +91,12 @@ func (t *TicketCreatedEventResponseAuthor) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		t.Requester = value
+	case "third_party":
+		value := new(TicketEventThirdPartyAuthorResponse)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.ThirdParty = value
 	}
 	return nil
 }
@@ -97,6 +114,9 @@ func (t TicketCreatedEventResponseAuthor) MarshalJSON() ([]byte, error) {
 	if t.Requester != nil {
 		return internal.MarshalJSONWithDiscriminant(t.Requester, "type", "requester")
 	}
+	if t.ThirdParty != nil {
+		return internal.MarshalJSONWithDiscriminant(t.ThirdParty, "type", "third_party")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", t)
 }
 
@@ -104,6 +124,7 @@ type TicketCreatedEventResponseAuthorVisitor interface {
 	VisitAiAgent(*TicketEventAiAgentAuthorResponse) error
 	VisitHumanAgent(*TicketEventHumanAgentAuthorResponse) error
 	VisitRequester(*TicketEventRequesterAuthorResponse) error
+	VisitThirdParty(*TicketEventThirdPartyAuthorResponse) error
 }
 
 func (t *TicketCreatedEventResponseAuthor) Accept(visitor TicketCreatedEventResponseAuthorVisitor) error {
@@ -115,6 +136,9 @@ func (t *TicketCreatedEventResponseAuthor) Accept(visitor TicketCreatedEventResp
 	}
 	if t.Requester != nil {
 		return visitor.VisitRequester(t.Requester)
+	}
+	if t.ThirdParty != nil {
+		return visitor.VisitThirdParty(t.ThirdParty)
 	}
 	return fmt.Errorf("type %T does not define a non-empty union type", t)
 }
@@ -132,6 +156,9 @@ func (t *TicketCreatedEventResponseAuthor) validate() error {
 	}
 	if t.Requester != nil {
 		fields = append(fields, "requester")
+	}
+	if t.ThirdParty != nil {
+		fields = append(fields, "third_party")
 	}
 	if len(fields) == 0 {
 		if t.Type != "" {

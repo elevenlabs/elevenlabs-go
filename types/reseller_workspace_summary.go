@@ -7,12 +7,14 @@ import (
 )
 
 type ResellerWorkspaceSummary struct {
-	WorkspaceId       string  `json:"workspace_id" xml:"workspace_id" required:"true"`
-	BusinessName      string  `json:"business_name" xml:"business_name" required:"true"`
-	BillingTier       *string `json:"billing_tier" xml:"billing_tier" required:"true"`
-	ReceptionistCount int     `json:"receptionist_count" xml:"receptionist_count" required:"true"`
-	CallsLast30Days   int     `json:"calls_last_30_days" xml:"calls_last_30_days" required:"true"`
-	CreatedAtUnix     int     `json:"created_at_unix" xml:"created_at_unix" required:"true"`
+	WorkspaceId  string `json:"workspace_id" xml:"workspace_id" required:"true"`
+	BusinessName string `json:"business_name" xml:"business_name" required:"true"`
+	// Your own key-value pairs for the workspace.
+	Metadata          map[string]string `json:"metadata,omitempty"`
+	BillingTier       *string           `json:"billing_tier" xml:"billing_tier" required:"true"`
+	ReceptionistCount int               `json:"receptionist_count" xml:"receptionist_count" required:"true"`
+	CallsLast30Days   int               `json:"calls_last_30_days" xml:"calls_last_30_days" required:"true"`
+	CreatedAtUnix     int               `json:"created_at_unix" xml:"created_at_unix" required:"true"`
 	// The reseller-managed subscription, when this workspace has one. None means the reseller sells nothing here: no tier is assigned yet, or the workspace pays for its own subscription (see charge_customer).
 	Subscription *ResellerWorkspaceSubscription `json:"subscription,omitempty" xml:"subscription,omitempty"`
 	// The workspace pays for its own subscription, so its tier can't be assigned or changed here.
@@ -25,9 +27,7 @@ type ResellerWorkspaceSummary struct {
 	OwnerEmail *string `json:"owner_email,omitempty" xml:"owner_email,omitempty"`
 	// When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.
 	OnboardingCompletedAtUnix *int `json:"onboarding_completed_at_unix,omitempty" xml:"onboarding_completed_at_unix,omitempty"`
-	// Your own key-value pairs for the workspace.
-	Metadata        map[string]string `json:"metadata,omitempty"`
-	extraProperties map[string]interface{}
+	extraProperties           map[string]interface{}
 }
 
 func (r *ResellerWorkspaceSummary) GetWorkspaceId() (value string) {
@@ -42,6 +42,13 @@ func (r *ResellerWorkspaceSummary) GetBusinessName() (value string) {
 		return
 	}
 	return r.BusinessName
+}
+
+func (r *ResellerWorkspaceSummary) GetMetadata() (value map[string]string) {
+	if r == nil {
+		return
+	}
+	return r.Metadata
 }
 
 func (r *ResellerWorkspaceSummary) GetBillingTier() (value *string) {
@@ -114,19 +121,16 @@ func (r *ResellerWorkspaceSummary) GetOnboardingCompletedAtUnix() (value *int) {
 	return r.OnboardingCompletedAtUnix
 }
 
-func (r *ResellerWorkspaceSummary) GetMetadata() (value map[string]string) {
-	if r == nil {
-		return
-	}
-	return r.Metadata
-}
-
 func (r *ResellerWorkspaceSummary) SetWorkspaceId(workspaceId string) {
 	r.WorkspaceId = workspaceId
 }
 
 func (r *ResellerWorkspaceSummary) SetBusinessName(businessName string) {
 	r.BusinessName = businessName
+}
+
+func (r *ResellerWorkspaceSummary) SetMetadata(metadata map[string]string) {
+	r.Metadata = metadata
 }
 
 func (r *ResellerWorkspaceSummary) SetBillingTier(billingTier *string) {
@@ -167,10 +171,6 @@ func (r *ResellerWorkspaceSummary) SetOwnerEmail(ownerEmail *string) {
 
 func (r *ResellerWorkspaceSummary) SetOnboardingCompletedAtUnix(onboardingCompletedAtUnix *int) {
 	r.OnboardingCompletedAtUnix = onboardingCompletedAtUnix
-}
-
-func (r *ResellerWorkspaceSummary) SetMetadata(metadata map[string]string) {
-	r.Metadata = metadata
 }
 
 func (r *ResellerWorkspaceSummary) GetExtraProperties() map[string]interface{} {
