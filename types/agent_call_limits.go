@@ -8,7 +8,7 @@ import (
 type AgentCallLimits struct {
 	// The maximum number of concurrent conversations. -1 indicates that there is no maximum
 	AgentConcurrencyLimit *int `json:"agent_concurrency_limit,omitempty" xml:"agent_concurrency_limit,omitempty"`
-	// The maximum number of conversations per day
+	// The maximum number of conversations per day. -1 indicates that there is no maximum
 	DailyLimit *int `json:"daily_limit,omitempty" xml:"daily_limit,omitempty"`
 	// Whether to enable bursting. If true, exceeding workspace concurrency limit will be allowed up to 3 times the limit. Calls will be charged at double rate when exceeding the limit.
 	BurstingEnabled *bool `json:"bursting_enabled,omitempty" xml:"bursting_enabled,omitempty"`

@@ -29,7 +29,7 @@ type UpdateSimulationTestRequest struct {
 	SimulationEnvironment *string `json:"simulation_environment,omitempty" xml:"simulation_environment,omitempty"`
 	// Simulation/preview-side config: tools are identified by IDs, resolved to names at runtime.
 	ToolMockConfig *SimulationToolMockBehaviorConfig `json:"tool_mock_config,omitempty" xml:"tool_mock_config,omitempty"`
-	// Test-specific response mocks, keyed by tool ID. Applied ahead of the tool's shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config).
+	// Test-specific response mocks, keyed by tool ID. Applied ahead of the tool's shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool ('__system_escalate'), a mock's is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule's on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source.
 	ToolMockOverrides map[string][]*ToolResponseMockConfigInput `json:"tool_mock_overrides,omitempty"`
 	// LLM model to use for evaluating simulation results.
 	EvaluationModel *Llm `json:"evaluation_model,omitempty" xml:"evaluation_model,omitempty"`

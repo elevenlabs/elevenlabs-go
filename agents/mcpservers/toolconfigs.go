@@ -27,6 +27,8 @@ type McpToolConfigOverrideCreateRequestModel struct {
 	ToolCallSoundBehavior *types.ToolCallSoundBehavior `json:"tool_call_sound_behavior,omitempty" xml:"tool_call_sound_behavior,omitempty"`
 	// If set, overrides the server's execution_mode setting for this tool
 	ExecutionMode *types.ToolExecutionMode `json:"execution_mode,omitempty" xml:"execution_mode,omitempty"`
+	// If set, replaces the server's whole large_result_handling setting for this tool.
+	LargeResultHandling *types.LargeResultHandling `json:"large_result_handling,omitempty" xml:"large_result_handling,omitempty"`
 	// If set, overrides the server's response timeout for this MCP tool.
 	ResponseTimeoutSecs *int `json:"response_timeout_secs,omitempty" xml:"response_timeout_secs,omitempty" min:"5" max:"300"`
 	// Dynamic variable assignments for this MCP tool
@@ -102,6 +104,13 @@ func (m *McpToolConfigOverrideCreateRequestModel) GetExecutionMode() (value *typ
 	return m.ExecutionMode
 }
 
+func (m *McpToolConfigOverrideCreateRequestModel) GetLargeResultHandling() (value *types.LargeResultHandling) {
+	if m == nil {
+		return
+	}
+	return m.LargeResultHandling
+}
+
 func (m *McpToolConfigOverrideCreateRequestModel) GetResponseTimeoutSecs() (value *int) {
 	if m == nil {
 		return
@@ -171,6 +180,10 @@ func (m *McpToolConfigOverrideCreateRequestModel) SetToolCallSoundBehavior(toolC
 
 func (m *McpToolConfigOverrideCreateRequestModel) SetExecutionMode(executionMode *types.ToolExecutionMode) {
 	m.ExecutionMode = executionMode
+}
+
+func (m *McpToolConfigOverrideCreateRequestModel) SetLargeResultHandling(largeResultHandling *types.LargeResultHandling) {
+	m.LargeResultHandling = largeResultHandling
 }
 
 func (m *McpToolConfigOverrideCreateRequestModel) SetResponseTimeoutSecs(responseTimeoutSecs *int) {
@@ -417,6 +430,8 @@ type McpToolConfigOverrideUpdateRequestModel struct {
 	ToolCallSoundBehavior *types.ToolCallSoundBehavior `json:"tool_call_sound_behavior,omitempty" xml:"tool_call_sound_behavior,omitempty"`
 	// If set, overrides the server's execution_mode setting for this tool
 	ExecutionMode *types.ToolExecutionMode `json:"execution_mode,omitempty" xml:"execution_mode,omitempty"`
+	// If set, replaces the server's whole large_result_handling setting for this tool.
+	LargeResultHandling *types.LargeResultHandling `json:"large_result_handling,omitempty" xml:"large_result_handling,omitempty"`
 	// If set, overrides the server's response timeout for this MCP tool.
 	ResponseTimeoutSecs *int `json:"response_timeout_secs,omitempty" xml:"response_timeout_secs,omitempty" min:"5" max:"300"`
 	// Dynamic variable assignments for this MCP tool
@@ -497,6 +512,13 @@ func (m *McpToolConfigOverrideUpdateRequestModel) GetExecutionMode() (value *typ
 	return m.ExecutionMode
 }
 
+func (m *McpToolConfigOverrideUpdateRequestModel) GetLargeResultHandling() (value *types.LargeResultHandling) {
+	if m == nil {
+		return
+	}
+	return m.LargeResultHandling
+}
+
 func (m *McpToolConfigOverrideUpdateRequestModel) GetResponseTimeoutSecs() (value *int) {
 	if m == nil {
 		return
@@ -563,6 +585,10 @@ func (m *McpToolConfigOverrideUpdateRequestModel) SetToolCallSoundBehavior(toolC
 
 func (m *McpToolConfigOverrideUpdateRequestModel) SetExecutionMode(executionMode *types.ToolExecutionMode) {
 	m.ExecutionMode = executionMode
+}
+
+func (m *McpToolConfigOverrideUpdateRequestModel) SetLargeResultHandling(largeResultHandling *types.LargeResultHandling) {
+	m.LargeResultHandling = largeResultHandling
 }
 
 func (m *McpToolConfigOverrideUpdateRequestModel) SetResponseTimeoutSecs(responseTimeoutSecs *int) {

@@ -27,6 +27,11 @@ func TestClientToolConfigOutputRoundTrip(t *testing.T) {
   "tool_call_sound": "typing",
   "tool_call_sound_behavior": "auto",
   "tool_error_handling_mode": "auto",
+  "large_result_handling": {
+    "enabled": true,
+    "max_text_result_length": 123,
+    "max_voice_result_length": 123
+  },
   "parameters": {
     "description": "value",
     "dynamic_variable": "value",
@@ -123,6 +128,11 @@ func TestClientToolConfigOutputRoundTrip2(t *testing.T) {
   "tool_call_sound": "typing",
   "tool_call_sound_behavior": "auto",
   "tool_error_handling_mode": "auto",
+  "large_result_handling": {
+    "enabled": true,
+    "max_text_result_length": 123,
+    "max_voice_result_length": 123
+  },
   "parameters": {
     "description": "value",
     "dynamic_variable": "value",
@@ -219,6 +229,11 @@ func TestClientToolConfigOutputRoundTrip3(t *testing.T) {
   "tool_call_sound": "typing",
   "tool_call_sound_behavior": "auto",
   "tool_error_handling_mode": "auto",
+  "large_result_handling": {
+    "enabled": true,
+    "max_text_result_length": 123,
+    "max_voice_result_length": 123
+  },
   "parameters": {
     "description": "value",
     "dynamic_variable": "value",

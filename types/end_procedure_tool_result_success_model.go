@@ -7,11 +7,12 @@ import (
 )
 
 type EndProcedureToolResultSuccessModel struct {
-	Status          *string `json:"status,omitempty" xml:"status,omitempty"`
-	ProcedureId     string  `json:"procedure_id" xml:"procedure_id" required:"true"`
-	ProcedureName   string  `json:"procedure_name" xml:"procedure_name" required:"true"`
-	Message         *string `json:"message,omitempty" xml:"message,omitempty"`
-	extraProperties map[string]interface{}
+	Status             *string                         `json:"status,omitempty" xml:"status,omitempty"`
+	ProcedureId        string                          `json:"procedure_id" xml:"procedure_id" required:"true"`
+	ProcedureName      string                          `json:"procedure_name" xml:"procedure_name" required:"true"`
+	CompletionBehavior *EndProcedureCompletionBehavior `json:"completion_behavior,omitempty" xml:"completion_behavior,omitempty"`
+	Message            *string                         `json:"message,omitempty" xml:"message,omitempty"`
+	extraProperties    map[string]interface{}
 }
 
 func (e *EndProcedureToolResultSuccessModel) GetStatus() (value *string) {
@@ -35,6 +36,13 @@ func (e *EndProcedureToolResultSuccessModel) GetProcedureName() (value string) {
 	return e.ProcedureName
 }
 
+func (e *EndProcedureToolResultSuccessModel) GetCompletionBehavior() (value *EndProcedureCompletionBehavior) {
+	if e == nil {
+		return
+	}
+	return e.CompletionBehavior
+}
+
 func (e *EndProcedureToolResultSuccessModel) GetMessage() (value *string) {
 	if e == nil {
 		return
@@ -52,6 +60,10 @@ func (e *EndProcedureToolResultSuccessModel) SetProcedureId(procedureId string) 
 
 func (e *EndProcedureToolResultSuccessModel) SetProcedureName(procedureName string) {
 	e.ProcedureName = procedureName
+}
+
+func (e *EndProcedureToolResultSuccessModel) SetCompletionBehavior(completionBehavior *EndProcedureCompletionBehavior) {
+	e.CompletionBehavior = completionBehavior
 }
 
 func (e *EndProcedureToolResultSuccessModel) SetMessage(message *string) {

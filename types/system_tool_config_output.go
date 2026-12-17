@@ -28,9 +28,11 @@ type SystemToolConfigOutput struct {
 	// Determines how the tool call sound should be played.
 	ToolCallSoundBehavior *ToolCallSoundBehavior `json:"tool_call_sound_behavior,omitempty" xml:"tool_call_sound_behavior,omitempty"`
 	// Controls how tool errors are processed before being shared with the agent.
-	ToolErrorHandlingMode *ToolErrorHandlingMode        `json:"tool_error_handling_mode,omitempty" xml:"tool_error_handling_mode,omitempty"`
-	Params                *SystemToolConfigOutputParams `json:"params" xml:"params" required:"true"`
-	extraProperties       map[string]interface{}
+	ToolErrorHandlingMode *ToolErrorHandlingMode `json:"tool_error_handling_mode,omitempty" xml:"tool_error_handling_mode,omitempty"`
+	// How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling          `json:"large_result_handling,omitempty" xml:"large_result_handling,omitempty"`
+	Params              *SystemToolConfigOutputParams `json:"params" xml:"params" required:"true"`
+	extraProperties     map[string]interface{}
 }
 
 func (s *SystemToolConfigOutput) GetType() (value *string) {
@@ -117,6 +119,13 @@ func (s *SystemToolConfigOutput) GetToolErrorHandlingMode() (value *ToolErrorHan
 	return s.ToolErrorHandlingMode
 }
 
+func (s *SystemToolConfigOutput) GetLargeResultHandling() (value *LargeResultHandling) {
+	if s == nil {
+		return
+	}
+	return s.LargeResultHandling
+}
+
 func (s *SystemToolConfigOutput) GetParams() (value *SystemToolConfigOutputParams) {
 	if s == nil {
 		return
@@ -170,6 +179,10 @@ func (s *SystemToolConfigOutput) SetToolCallSoundBehavior(toolCallSoundBehavior 
 
 func (s *SystemToolConfigOutput) SetToolErrorHandlingMode(toolErrorHandlingMode *ToolErrorHandlingMode) {
 	s.ToolErrorHandlingMode = toolErrorHandlingMode
+}
+
+func (s *SystemToolConfigOutput) SetLargeResultHandling(largeResultHandling *LargeResultHandling) {
+	s.LargeResultHandling = largeResultHandling
 }
 
 func (s *SystemToolConfigOutput) SetParams(params *SystemToolConfigOutputParams) {

@@ -6,8 +6,9 @@ import (
 )
 
 type EndProcedureToolConfig struct {
-	Procedures      map[string]*EndProcedureToolConfigProceduresValue `json:"procedures,omitempty"`
-	extraProperties map[string]interface{}
+	Procedures         map[string]*EndProcedureToolConfigProceduresValue `json:"procedures,omitempty"`
+	CompletionBehavior *EndProcedureCompletionBehavior                   `json:"completion_behavior,omitempty" xml:"completion_behavior,omitempty"`
+	extraProperties    map[string]interface{}
 }
 
 func (e *EndProcedureToolConfig) GetProcedures() (value map[string]*EndProcedureToolConfigProceduresValue) {
@@ -17,8 +18,19 @@ func (e *EndProcedureToolConfig) GetProcedures() (value map[string]*EndProcedure
 	return e.Procedures
 }
 
+func (e *EndProcedureToolConfig) GetCompletionBehavior() (value *EndProcedureCompletionBehavior) {
+	if e == nil {
+		return
+	}
+	return e.CompletionBehavior
+}
+
 func (e *EndProcedureToolConfig) SetProcedures(procedures map[string]*EndProcedureToolConfigProceduresValue) {
 	e.Procedures = procedures
+}
+
+func (e *EndProcedureToolConfig) SetCompletionBehavior(completionBehavior *EndProcedureCompletionBehavior) {
+	e.CompletionBehavior = completionBehavior
 }
 
 func (e *EndProcedureToolConfig) GetExtraProperties() map[string]interface{} {

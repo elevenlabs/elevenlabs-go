@@ -45,6 +45,11 @@ func TestListWire(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "tool_error_handling_mode": "auto",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "dynamic_variables": {
           "dynamic_variable_placeholders": {
             "key": {}
@@ -326,6 +331,11 @@ func TestListWire(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "tool_error_handling_mode": "auto",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "dynamic_variables": {
           "dynamic_variable_placeholders": {
             "key": {}
@@ -580,6 +590,11 @@ func TestListWire(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "tool_error_handling_mode": "auto",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "dynamic_variables": {
           "dynamic_variable_placeholders": {
             "key": {}
@@ -911,6 +926,11 @@ func TestCreateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}
@@ -1164,6 +1184,11 @@ func TestCreateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}
@@ -1412,6 +1437,11 @@ func TestCreateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}
@@ -1660,6 +1690,11 @@ func TestCreateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}
@@ -1946,6 +1981,11 @@ func TestCreateWireError422(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}
@@ -2202,6 +2242,11 @@ func TestGetWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}
@@ -2467,6 +2512,11 @@ func TestGetWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}
@@ -2715,6 +2765,11 @@ func TestGetWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}
@@ -3017,6 +3072,11 @@ func TestUpdateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}
@@ -3270,6 +3330,11 @@ func TestUpdateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}
@@ -3518,6 +3583,11 @@ func TestUpdateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}
@@ -3766,6 +3836,11 @@ func TestUpdateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}
@@ -4052,6 +4127,11 @@ func TestUpdateWireError422(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "tool_error_handling_mode": "auto",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "dynamic_variables": {
       "dynamic_variable_placeholders": {
         "key": {}

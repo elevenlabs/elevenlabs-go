@@ -27,6 +27,8 @@ type ClientToolConfigOutput struct {
 	ToolCallSoundBehavior *ToolCallSoundBehavior `json:"tool_call_sound_behavior,omitempty" xml:"tool_call_sound_behavior,omitempty"`
 	// Controls how tool errors are processed before being shared with the agent.
 	ToolErrorHandlingMode *ToolErrorHandlingMode `json:"tool_error_handling_mode,omitempty" xml:"tool_error_handling_mode,omitempty"`
+	// How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty" xml:"large_result_handling,omitempty"`
 	// Schema for any parameters to pass to the client
 	Parameters *ObjectJsonSchemaPropertyOutput `json:"parameters,omitempty" xml:"parameters,omitempty"`
 	// If true, calling this tool should block the conversation until the client responds with some response which is passed to the llm. If false then we will continue the conversation without waiting for the client to respond, this is useful to show content to a user but not block the conversation
@@ -113,6 +115,13 @@ func (c *ClientToolConfigOutput) GetToolErrorHandlingMode() (value *ToolErrorHan
 	return c.ToolErrorHandlingMode
 }
 
+func (c *ClientToolConfigOutput) GetLargeResultHandling() (value *LargeResultHandling) {
+	if c == nil {
+		return
+	}
+	return c.LargeResultHandling
+}
+
 func (c *ClientToolConfigOutput) GetParameters() (value *ObjectJsonSchemaPropertyOutput) {
 	if c == nil {
 		return
@@ -183,6 +192,10 @@ func (c *ClientToolConfigOutput) SetToolCallSoundBehavior(toolCallSoundBehavior 
 
 func (c *ClientToolConfigOutput) SetToolErrorHandlingMode(toolErrorHandlingMode *ToolErrorHandlingMode) {
 	c.ToolErrorHandlingMode = toolErrorHandlingMode
+}
+
+func (c *ClientToolConfigOutput) SetLargeResultHandling(largeResultHandling *LargeResultHandling) {
+	c.LargeResultHandling = largeResultHandling
 }
 
 func (c *ClientToolConfigOutput) SetParameters(parameters *ObjectJsonSchemaPropertyOutput) {

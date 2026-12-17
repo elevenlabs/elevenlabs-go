@@ -57,6 +57,18 @@ const (
 	ReceptionAgentInfoResponseCurrencyKes ReceptionAgentInfoResponseCurrency = "KES"
 	ReceptionAgentInfoResponseCurrencyPkr ReceptionAgentInfoResponseCurrency = "PKR"
 	ReceptionAgentInfoResponseCurrencyGel ReceptionAgentInfoResponseCurrency = "GEL"
+	ReceptionAgentInfoResponseCurrencyUyu ReceptionAgentInfoResponseCurrency = "UYU"
+	ReceptionAgentInfoResponseCurrencyCrc ReceptionAgentInfoResponseCurrency = "CRC"
+	ReceptionAgentInfoResponseCurrencyGtq ReceptionAgentInfoResponseCurrency = "GTQ"
+	ReceptionAgentInfoResponseCurrencyBob ReceptionAgentInfoResponseCurrency = "BOB"
+	ReceptionAgentInfoResponseCurrencyPyg ReceptionAgentInfoResponseCurrency = "PYG"
+	ReceptionAgentInfoResponseCurrencyMad ReceptionAgentInfoResponseCurrency = "MAD"
+	ReceptionAgentInfoResponseCurrencyJod ReceptionAgentInfoResponseCurrency = "JOD"
+	ReceptionAgentInfoResponseCurrencyBhd ReceptionAgentInfoResponseCurrency = "BHD"
+	ReceptionAgentInfoResponseCurrencyOmr ReceptionAgentInfoResponseCurrency = "OMR"
+	ReceptionAgentInfoResponseCurrencyZmw ReceptionAgentInfoResponseCurrency = "ZMW"
+	ReceptionAgentInfoResponseCurrencyMkd ReceptionAgentInfoResponseCurrency = "MKD"
+	ReceptionAgentInfoResponseCurrencyNpr ReceptionAgentInfoResponseCurrency = "NPR"
 )
 
 func NewReceptionAgentInfoResponseCurrencyFromString(s string) (ReceptionAgentInfoResponseCurrency, error) {
@@ -159,6 +171,30 @@ func NewReceptionAgentInfoResponseCurrencyFromString(s string) (ReceptionAgentIn
 		return ReceptionAgentInfoResponseCurrencyPkr, nil
 	case "GEL":
 		return ReceptionAgentInfoResponseCurrencyGel, nil
+	case "UYU":
+		return ReceptionAgentInfoResponseCurrencyUyu, nil
+	case "CRC":
+		return ReceptionAgentInfoResponseCurrencyCrc, nil
+	case "GTQ":
+		return ReceptionAgentInfoResponseCurrencyGtq, nil
+	case "BOB":
+		return ReceptionAgentInfoResponseCurrencyBob, nil
+	case "PYG":
+		return ReceptionAgentInfoResponseCurrencyPyg, nil
+	case "MAD":
+		return ReceptionAgentInfoResponseCurrencyMad, nil
+	case "JOD":
+		return ReceptionAgentInfoResponseCurrencyJod, nil
+	case "BHD":
+		return ReceptionAgentInfoResponseCurrencyBhd, nil
+	case "OMR":
+		return ReceptionAgentInfoResponseCurrencyOmr, nil
+	case "ZMW":
+		return ReceptionAgentInfoResponseCurrencyZmw, nil
+	case "MKD":
+		return ReceptionAgentInfoResponseCurrencyMkd, nil
+	case "NPR":
+		return ReceptionAgentInfoResponseCurrencyNpr, nil
 	}
 	var t ReceptionAgentInfoResponseCurrency
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

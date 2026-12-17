@@ -26,10 +26,12 @@ type WebhookToolConfigOutput struct {
 	// Determines how the tool call sound should be played.
 	ToolCallSoundBehavior *ToolCallSoundBehavior `json:"tool_call_sound_behavior,omitempty" xml:"tool_call_sound_behavior,omitempty"`
 	// Controls how tool errors are processed before being shared with the agent.
-	ToolErrorHandlingMode *ToolErrorHandlingMode            `json:"tool_error_handling_mode,omitempty" xml:"tool_error_handling_mode,omitempty"`
-	DynamicVariables      *DynamicVariablesConfig           `json:"dynamic_variables,omitempty" xml:"dynamic_variables,omitempty"`
-	ExecutionMode         *ToolExecutionMode                `json:"execution_mode,omitempty" xml:"execution_mode,omitempty"`
-	ApiSchema             *WebhookToolApiSchemaConfigOutput `json:"api_schema" xml:"api_schema" required:"true"`
+	ToolErrorHandlingMode *ToolErrorHandlingMode `json:"tool_error_handling_mode,omitempty" xml:"tool_error_handling_mode,omitempty"`
+	// How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling              `json:"large_result_handling,omitempty" xml:"large_result_handling,omitempty"`
+	DynamicVariables    *DynamicVariablesConfig           `json:"dynamic_variables,omitempty" xml:"dynamic_variables,omitempty"`
+	ExecutionMode       *ToolExecutionMode                `json:"execution_mode,omitempty" xml:"execution_mode,omitempty"`
+	ApiSchema           *WebhookToolApiSchemaConfigOutput `json:"api_schema" xml:"api_schema" required:"true"`
 	// Whether to resolve a redirect from the endpoint and return the final response. One redirect is followed, as a GET without the request body; nothing configured on this tool (headers, authentication, client certificate) is sent to the redirect target. Both the endpoint and the redirect target must use HTTPS. Not supported for API integration tools.
 	FollowRedirects *bool `json:"follow_redirects,omitempty" xml:"follow_redirects,omitempty"`
 	// Domains a redirect may point at, e.g. 'test.example.com'. Required when following redirects, and a target outside the list is refused.
@@ -114,6 +116,13 @@ func (w *WebhookToolConfigOutput) GetToolErrorHandlingMode() (value *ToolErrorHa
 	return w.ToolErrorHandlingMode
 }
 
+func (w *WebhookToolConfigOutput) GetLargeResultHandling() (value *LargeResultHandling) {
+	if w == nil {
+		return
+	}
+	return w.LargeResultHandling
+}
+
 func (w *WebhookToolConfigOutput) GetDynamicVariables() (value *DynamicVariablesConfig) {
 	if w == nil {
 		return
@@ -191,6 +200,10 @@ func (w *WebhookToolConfigOutput) SetToolCallSoundBehavior(toolCallSoundBehavior
 
 func (w *WebhookToolConfigOutput) SetToolErrorHandlingMode(toolErrorHandlingMode *ToolErrorHandlingMode) {
 	w.ToolErrorHandlingMode = toolErrorHandlingMode
+}
+
+func (w *WebhookToolConfigOutput) SetLargeResultHandling(largeResultHandling *LargeResultHandling) {
+	w.LargeResultHandling = largeResultHandling
 }
 
 func (w *WebhookToolConfigOutput) SetDynamicVariables(dynamicVariables *DynamicVariablesConfig) {

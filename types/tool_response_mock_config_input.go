@@ -6,6 +6,9 @@ import (
 	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
 )
 
+// For the escalate system tool in a simulation, `is_error` picks the outcome
+// (false: handed over, true: failed) and `mock_result` is ignored. An exact
+// condition on `escalation_rule` limits the mock to that rule.
 type ToolResponseMockConfigInput struct {
 	// If the list is empty, the mock will always activate.
 	ParameterConditions []*UnitTestToolCallParameter `json:"parameter_conditions,omitempty" xml:"parameter_conditions,omitempty"`

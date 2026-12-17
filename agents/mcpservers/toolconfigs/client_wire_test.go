@@ -53,6 +53,11 @@ func TestCreateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "execution_mode": "immediate",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "response_timeout_secs": 123,
     "tool_config_overrides": [
       {
@@ -64,6 +69,11 @@ func TestCreateWire(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "execution_mode": "immediate",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "response_timeout_secs": 123,
         "assignments": [
           {
@@ -140,6 +150,11 @@ func TestCreateWire(t *testing.T) {
   "tool_call_sound": "typing",
   "tool_call_sound_behavior": "auto",
   "execution_mode": "immediate",
+  "large_result_handling": {
+    "enabled": true,
+    "max_text_result_length": 123,
+    "max_voice_result_length": 123
+  },
   "response_timeout_secs": 123,
   "assignments": [
     {
@@ -219,6 +234,11 @@ func TestCreateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "execution_mode": "immediate",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "response_timeout_secs": 123,
     "tool_config_overrides": [
       {
@@ -230,6 +250,11 @@ func TestCreateWire(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "execution_mode": "immediate",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "response_timeout_secs": 123,
         "assignments": [
           {
@@ -324,6 +349,11 @@ func TestCreateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "execution_mode": "immediate",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "response_timeout_secs": 123,
     "tool_config_overrides": [
       {
@@ -335,6 +365,11 @@ func TestCreateWire(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "execution_mode": "immediate",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "response_timeout_secs": 123,
         "assignments": [
           {
@@ -437,6 +472,11 @@ func TestCreateWireError409(t *testing.T) {
   "tool_call_sound": "typing",
   "tool_call_sound_behavior": "auto",
   "execution_mode": "immediate",
+  "large_result_handling": {
+    "enabled": true,
+    "max_text_result_length": 123,
+    "max_voice_result_length": 123
+  },
   "response_timeout_secs": 123,
   "assignments": [
     {
@@ -499,6 +539,11 @@ func TestGetWire(t *testing.T) {
   "tool_call_sound": "typing",
   "tool_call_sound_behavior": "auto",
   "execution_mode": "immediate",
+  "large_result_handling": {
+    "enabled": true,
+    "max_text_result_length": 123,
+    "max_voice_result_length": 123
+  },
   "response_timeout_secs": 123,
   "assignments": [
     {
@@ -553,6 +598,11 @@ func TestGetWire(t *testing.T) {
   "tool_call_sound": "typing",
   "tool_call_sound_behavior": "auto",
   "execution_mode": "immediate",
+  "large_result_handling": {
+    "enabled": true,
+    "max_text_result_length": 123,
+    "max_voice_result_length": 123
+  },
   "response_timeout_secs": 123,
   "assignments": [
     {
@@ -594,6 +644,11 @@ func TestGetWire(t *testing.T) {
   "tool_call_sound": "typing",
   "tool_call_sound_behavior": "auto",
   "execution_mode": "immediate",
+  "large_result_handling": {
+    "enabled": true,
+    "max_text_result_length": 123,
+    "max_voice_result_length": 123
+  },
   "response_timeout_secs": 123,
   "assignments": [
     {
@@ -697,6 +752,11 @@ func TestUpdateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "execution_mode": "immediate",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "response_timeout_secs": 123,
     "tool_config_overrides": [
       {
@@ -708,6 +768,11 @@ func TestUpdateWire(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "execution_mode": "immediate",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "response_timeout_secs": 123,
         "assignments": [
           {
@@ -785,6 +850,11 @@ func TestUpdateWire(t *testing.T) {
   "tool_call_sound": "typing",
   "tool_call_sound_behavior": "auto",
   "execution_mode": "immediate",
+  "large_result_handling": {
+    "enabled": true,
+    "max_text_result_length": 123,
+    "max_voice_result_length": 123
+  },
   "response_timeout_secs": 123,
   "assignments": [
     {
@@ -863,6 +933,11 @@ func TestUpdateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "execution_mode": "immediate",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "response_timeout_secs": 123,
     "tool_config_overrides": [
       {
@@ -874,6 +949,11 @@ func TestUpdateWire(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "execution_mode": "immediate",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "response_timeout_secs": 123,
         "assignments": [
           {
@@ -968,6 +1048,11 @@ func TestUpdateWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "execution_mode": "immediate",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "response_timeout_secs": 123,
     "tool_config_overrides": [
       {
@@ -979,6 +1064,11 @@ func TestUpdateWire(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "execution_mode": "immediate",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "response_timeout_secs": 123,
         "assignments": [
           {
@@ -1082,6 +1172,11 @@ func TestUpdateWireError404(t *testing.T) {
   "tool_call_sound": "typing",
   "tool_call_sound_behavior": "auto",
   "execution_mode": "immediate",
+  "large_result_handling": {
+    "enabled": true,
+    "max_text_result_length": 123,
+    "max_voice_result_length": 123
+  },
   "response_timeout_secs": 123,
   "assignments": [
     {
@@ -1168,6 +1263,11 @@ func TestDeleteWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "execution_mode": "immediate",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "response_timeout_secs": 123,
     "tool_config_overrides": [
       {
@@ -1179,6 +1279,11 @@ func TestDeleteWire(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "execution_mode": "immediate",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "response_timeout_secs": 123,
         "assignments": [
           {
@@ -1286,6 +1391,11 @@ func TestDeleteWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "execution_mode": "immediate",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "response_timeout_secs": 123,
     "tool_config_overrides": [
       {
@@ -1297,6 +1407,11 @@ func TestDeleteWire(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "execution_mode": "immediate",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "response_timeout_secs": 123,
         "assignments": [
           {
@@ -1391,6 +1506,11 @@ func TestDeleteWire(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "execution_mode": "immediate",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "response_timeout_secs": 123,
     "tool_config_overrides": [
       {
@@ -1402,6 +1522,11 @@ func TestDeleteWire(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "execution_mode": "immediate",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "response_timeout_secs": 123,
         "assignments": [
           {

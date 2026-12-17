@@ -78,6 +78,8 @@ type McpServerConfigUpdateRequestModel struct {
 	ToolCallSoundBehavior *types.ToolCallSoundBehavior `json:"tool_call_sound_behavior,omitempty" xml:"tool_call_sound_behavior,omitempty"`
 	// If set, overrides the server's execution_mode setting for this tool
 	ExecutionMode *types.ToolExecutionMode `json:"execution_mode,omitempty" xml:"execution_mode,omitempty"`
+	// If set, changes how the agent receives large results from the tools of this MCP server.
+	LargeResultHandling *types.LargeResultHandling `json:"large_result_handling,omitempty" xml:"large_result_handling,omitempty"`
 	// The maximum time in seconds to wait for each MCP tool call to complete.
 	ResponseTimeoutSecs *int `json:"response_timeout_secs,omitempty" xml:"response_timeout_secs,omitempty" min:"5" max:"300"`
 	// The headers to include in requests to the MCP server
@@ -153,6 +155,13 @@ func (m *McpServerConfigUpdateRequestModel) GetExecutionMode() (value *types.Too
 		return
 	}
 	return m.ExecutionMode
+}
+
+func (m *McpServerConfigUpdateRequestModel) GetLargeResultHandling() (value *types.LargeResultHandling) {
+	if m == nil {
+		return
+	}
+	return m.LargeResultHandling
 }
 
 func (m *McpServerConfigUpdateRequestModel) GetResponseTimeoutSecs() (value *int) {
@@ -231,6 +240,10 @@ func (m *McpServerConfigUpdateRequestModel) SetToolCallSoundBehavior(toolCallSou
 
 func (m *McpServerConfigUpdateRequestModel) SetExecutionMode(executionMode *types.ToolExecutionMode) {
 	m.ExecutionMode = executionMode
+}
+
+func (m *McpServerConfigUpdateRequestModel) SetLargeResultHandling(largeResultHandling *types.LargeResultHandling) {
+	m.LargeResultHandling = largeResultHandling
 }
 
 func (m *McpServerConfigUpdateRequestModel) SetResponseTimeoutSecs(responseTimeoutSecs *int) {

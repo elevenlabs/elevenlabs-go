@@ -86,6 +86,8 @@ func TestConversationInitiationClientDataConversationConfigOverrideAgentPromptLl
 		{variant: ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmGlm45AirFp8, wire: "\"glm-45-air-fp8\""},
 		{variant: ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmGlm52, wire: "\"glm-52\""},
 		{variant: ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmDeepseekV41Flash, wire: "\"deepseek-v41-flash\""},
+		{variant: ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmDeepseekV41Flash1214, wire: "\"deepseek-v41-flash-1214\""},
+		{variant: ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmQwen435BA3B, wire: "\"qwen4-35b-a3b\""},
 		{variant: ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmNemotron35SuperVlNvfp4, wire: "\"nemotron-35-super-vl-nvfp4\""},
 		{variant: ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmGemini25FlashPreview092025, wire: "\"gemini-2.5-flash-preview-09-2025\""},
 		{variant: ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmGemini25FlashLitePreview092025, wire: "\"gemini-2.5-flash-lite-preview-09-2025\""},

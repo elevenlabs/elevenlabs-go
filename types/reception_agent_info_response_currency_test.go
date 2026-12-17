@@ -62,6 +62,18 @@ func TestReceptionAgentInfoResponseCurrencyVariantsRoundTrip(t *testing.T) {
 		{variant: ReceptionAgentInfoResponseCurrencyKes, wire: "\"KES\""},
 		{variant: ReceptionAgentInfoResponseCurrencyPkr, wire: "\"PKR\""},
 		{variant: ReceptionAgentInfoResponseCurrencyGel, wire: "\"GEL\""},
+		{variant: ReceptionAgentInfoResponseCurrencyUyu, wire: "\"UYU\""},
+		{variant: ReceptionAgentInfoResponseCurrencyCrc, wire: "\"CRC\""},
+		{variant: ReceptionAgentInfoResponseCurrencyGtq, wire: "\"GTQ\""},
+		{variant: ReceptionAgentInfoResponseCurrencyBob, wire: "\"BOB\""},
+		{variant: ReceptionAgentInfoResponseCurrencyPyg, wire: "\"PYG\""},
+		{variant: ReceptionAgentInfoResponseCurrencyMad, wire: "\"MAD\""},
+		{variant: ReceptionAgentInfoResponseCurrencyJod, wire: "\"JOD\""},
+		{variant: ReceptionAgentInfoResponseCurrencyBhd, wire: "\"BHD\""},
+		{variant: ReceptionAgentInfoResponseCurrencyOmr, wire: "\"OMR\""},
+		{variant: ReceptionAgentInfoResponseCurrencyZmw, wire: "\"ZMW\""},
+		{variant: ReceptionAgentInfoResponseCurrencyMkd, wire: "\"MKD\""},
+		{variant: ReceptionAgentInfoResponseCurrencyNpr, wire: "\"NPR\""},
 	}
 	for _, tc := range cases {
 		tc := tc
@@ -149,6 +161,18 @@ func TestReceptionAgentInfoResponseCurrencyVariantsRoundTrip2(t *testing.T) {
 		{variant: ReceptionAgentInfoResponseCurrencyKes, wire: "\"KES\""},
 		{variant: ReceptionAgentInfoResponseCurrencyPkr, wire: "\"PKR\""},
 		{variant: ReceptionAgentInfoResponseCurrencyGel, wire: "\"GEL\""},
+		{variant: ReceptionAgentInfoResponseCurrencyUyu, wire: "\"UYU\""},
+		{variant: ReceptionAgentInfoResponseCurrencyCrc, wire: "\"CRC\""},
+		{variant: ReceptionAgentInfoResponseCurrencyGtq, wire: "\"GTQ\""},
+		{variant: ReceptionAgentInfoResponseCurrencyBob, wire: "\"BOB\""},
+		{variant: ReceptionAgentInfoResponseCurrencyPyg, wire: "\"PYG\""},
+		{variant: ReceptionAgentInfoResponseCurrencyMad, wire: "\"MAD\""},
+		{variant: ReceptionAgentInfoResponseCurrencyJod, wire: "\"JOD\""},
+		{variant: ReceptionAgentInfoResponseCurrencyBhd, wire: "\"BHD\""},
+		{variant: ReceptionAgentInfoResponseCurrencyOmr, wire: "\"OMR\""},
+		{variant: ReceptionAgentInfoResponseCurrencyZmw, wire: "\"ZMW\""},
+		{variant: ReceptionAgentInfoResponseCurrencyMkd, wire: "\"MKD\""},
+		{variant: ReceptionAgentInfoResponseCurrencyNpr, wire: "\"NPR\""},
 	}
 	for _, tc := range cases {
 		tc := tc

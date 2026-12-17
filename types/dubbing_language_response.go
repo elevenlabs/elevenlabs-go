@@ -18,7 +18,7 @@ type DubbingLanguageResponse struct {
 	Status DubbingLanguageResponseStatus `json:"status" xml:"status" required:"true"`
 	// Dubbing model this target is dubbed with, inherited from the project and not selectable per language.
 	ModelId *string `json:"model_id,omitempty" xml:"model_id,omitempty"`
-	// Voice settings applied to every speaker in this language, or null if the defaults apply.
+	// Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.
 	VoiceSettings *DubbingVoiceSettings `json:"voice_settings,omitempty" xml:"voice_settings,omitempty"`
 	// Signed output URLs; null until the target has produced an output (present once `completed`, and kept while `stale` — compare `output_revision` against `revision` to tell whether the output is up to date).
 	Outputs *DubbingLanguageOutputs `json:"outputs,omitempty" xml:"outputs,omitempty"`

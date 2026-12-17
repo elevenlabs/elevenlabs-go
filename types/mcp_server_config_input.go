@@ -36,6 +36,8 @@ type McpServerConfigInput struct {
 	// Determines how the tool call sound should be played.
 	ToolCallSoundBehavior *ToolCallSoundBehavior `json:"tool_call_sound_behavior,omitempty" xml:"tool_call_sound_behavior,omitempty"`
 	ExecutionMode         *ToolExecutionMode     `json:"execution_mode,omitempty" xml:"execution_mode,omitempty"`
+	// How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview and reads the parts it needs; with enabled false, it always gets the whole result. A new server that leaves this out gets enabled true. Applies to every tool from this MCP server unless overridden per tool.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty" xml:"large_result_handling,omitempty"`
 	// The maximum time in seconds to wait for each MCP tool call to complete. Must be between 5 and 300 seconds (inclusive).
 	ResponseTimeoutSecs *int `json:"response_timeout_secs,omitempty" xml:"response_timeout_secs,omitempty" min:"5" max:"300"`
 	// List of per-tool configuration overrides that override the server-level defaults for specific tools
@@ -164,6 +166,13 @@ func (m *McpServerConfigInput) GetExecutionMode() (value *ToolExecutionMode) {
 	return m.ExecutionMode
 }
 
+func (m *McpServerConfigInput) GetLargeResultHandling() (value *LargeResultHandling) {
+	if m == nil {
+		return
+	}
+	return m.LargeResultHandling
+}
+
 func (m *McpServerConfigInput) GetResponseTimeoutSecs() (value *int) {
 	if m == nil {
 		return
@@ -251,6 +260,10 @@ func (m *McpServerConfigInput) SetToolCallSoundBehavior(toolCallSoundBehavior *T
 
 func (m *McpServerConfigInput) SetExecutionMode(executionMode *ToolExecutionMode) {
 	m.ExecutionMode = executionMode
+}
+
+func (m *McpServerConfigInput) SetLargeResultHandling(largeResultHandling *LargeResultHandling) {
+	m.LargeResultHandling = largeResultHandling
 }
 
 func (m *McpServerConfigInput) SetResponseTimeoutSecs(responseTimeoutSecs *int) {

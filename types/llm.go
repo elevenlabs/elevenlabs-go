@@ -81,6 +81,7 @@ const (
 	LlmGlm52                          Llm = "glm-52"
 	LlmDeepseekV41Flash               Llm = "deepseek-v41-flash"
 	LlmDeepseekV41Flash1214           Llm = "deepseek-v41-flash-1214"
+	LlmQwen435BA3B                    Llm = "qwen4-35b-a3b"
 	LlmNemotron35SuperVlNvfp4         Llm = "nemotron-35-super-vl-nvfp4"
 	LlmGemini25FlashPreview092025     Llm = "gemini-2.5-flash-preview-09-2025"
 	LlmGemini25FlashLitePreview092025 Llm = "gemini-2.5-flash-lite-preview-09-2025"
@@ -275,6 +276,8 @@ func NewLlmFromString(s string) (Llm, error) {
 		return LlmDeepseekV41Flash, nil
 	case "deepseek-v41-flash-1214":
 		return LlmDeepseekV41Flash1214, nil
+	case "qwen4-35b-a3b":
+		return LlmQwen435BA3B, nil
 	case "nemotron-35-super-vl-nvfp4":
 		return LlmNemotron35SuperVlNvfp4, nil
 	case "gemini-2.5-flash-preview-09-2025":

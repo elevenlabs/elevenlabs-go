@@ -8,7 +8,7 @@ import (
 
 // The accepted re-dub: what it covers and what it cost.
 type DubbingRegenerateResponse struct {
-	// The segments this re-dub re-synthesizes: those with edits to apply.
+	// The segments this re-dub re-synthesizes: those with edits to apply and those named in `segment_ids`.
 	RegeneratedSegmentIds []string `json:"regenerated_segment_ids" xml:"regenerated_segment_ids" required:"true"`
 	// Seconds of audio this re-dub covers — the edited regions only, never the whole target. `charged_seconds` is the part of it that was billed.
 	RegeneratedSeconds float64 `json:"regenerated_seconds" xml:"regenerated_seconds" required:"true"`
