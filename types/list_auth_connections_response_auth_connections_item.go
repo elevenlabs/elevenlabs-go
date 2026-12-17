@@ -17,6 +17,7 @@ type ListAuthConnectionsResponseAuthConnectionsItem struct {
 	Mtls                          *MtlsAuthResponse
 	Oauth2ClientCredentials       *OAuth2ClientCredsResponse
 	Oauth2Jwt                     *OAuth2JwtResponse
+	Oauth2PasswordGrant           *OAuth2PasswordGrantResponse
 	PrivateKeyJwt                 *PrivateKeyJwtResponse
 	RefreshTokenAuth              *RefreshTokenAuthResponse
 	SlackBotAuth                  *SlackBotAuthResponse
@@ -102,6 +103,16 @@ func (l *ListAuthConnectionsResponseAuthConnectionsItem) GetOauth2Jwt() *OAuth2J
 		return nil
 	}
 	return l.Oauth2Jwt
+}
+
+func (l *ListAuthConnectionsResponseAuthConnectionsItem) GetOauth2PasswordGrant() *OAuth2PasswordGrantResponse {
+	if l == nil {
+		return nil
+	}
+	if l.Oauth2PasswordGrant == nil {
+		return nil
+	}
+	return l.Oauth2PasswordGrant
 }
 
 func (l *ListAuthConnectionsResponseAuthConnectionsItem) GetPrivateKeyJwt() *PrivateKeyJwtResponse {
@@ -221,6 +232,12 @@ func (l *ListAuthConnectionsResponseAuthConnectionsItem) UnmarshalJSON(data []by
 			return err
 		}
 		l.Oauth2Jwt = value
+	case "oauth2_password_grant":
+		value := new(OAuth2PasswordGrantResponse)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		l.Oauth2PasswordGrant = value
 	case "private_key_jwt":
 		value := new(PrivateKeyJwtResponse)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -283,6 +300,9 @@ func (l ListAuthConnectionsResponseAuthConnectionsItem) MarshalJSON() ([]byte, e
 	if l.Oauth2Jwt != nil {
 		return internal.MarshalJSONWithDiscriminant(l.Oauth2Jwt, "auth_type", "oauth2_jwt")
 	}
+	if l.Oauth2PasswordGrant != nil {
+		return internal.MarshalJSONWithDiscriminant(l.Oauth2PasswordGrant, "auth_type", "oauth2_password_grant")
+	}
 	if l.PrivateKeyJwt != nil {
 		return internal.MarshalJSONWithDiscriminant(l.PrivateKeyJwt, "auth_type", "private_key_jwt")
 	}
@@ -310,6 +330,7 @@ type ListAuthConnectionsResponseAuthConnectionsItemVisitor interface {
 	VisitMtls(*MtlsAuthResponse) error
 	VisitOauth2ClientCredentials(*OAuth2ClientCredsResponse) error
 	VisitOauth2Jwt(*OAuth2JwtResponse) error
+	VisitOauth2PasswordGrant(*OAuth2PasswordGrantResponse) error
 	VisitPrivateKeyJwt(*PrivateKeyJwtResponse) error
 	VisitRefreshTokenAuth(*RefreshTokenAuthResponse) error
 	VisitSlackBotAuth(*SlackBotAuthResponse) error
@@ -341,6 +362,9 @@ func (l *ListAuthConnectionsResponseAuthConnectionsItem) Accept(visitor ListAuth
 	}
 	if l.Oauth2Jwt != nil {
 		return visitor.VisitOauth2Jwt(l.Oauth2Jwt)
+	}
+	if l.Oauth2PasswordGrant != nil {
+		return visitor.VisitOauth2PasswordGrant(l.Oauth2PasswordGrant)
 	}
 	if l.PrivateKeyJwt != nil {
 		return visitor.VisitPrivateKeyJwt(l.PrivateKeyJwt)
@@ -388,6 +412,9 @@ func (l *ListAuthConnectionsResponseAuthConnectionsItem) validate() error {
 	}
 	if l.Oauth2Jwt != nil {
 		fields = append(fields, "oauth2_jwt")
+	}
+	if l.Oauth2PasswordGrant != nil {
+		fields = append(fields, "oauth2_password_grant")
 	}
 	if l.PrivateKeyJwt != nil {
 		fields = append(fields, "private_key_jwt")

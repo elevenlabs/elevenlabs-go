@@ -81,6 +81,8 @@ const (
 	ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmGlm45AirFp8                    ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm = "glm-45-air-fp8"
 	ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmGlm52                          ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm = "glm-52"
 	ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmDeepseekV41Flash               ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm = "deepseek-v41-flash"
+	ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmDeepseekV41Flash1214           ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm = "deepseek-v41-flash-1214"
+	ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmQwen435BA3B                    ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm = "qwen4-35b-a3b"
 	ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmNemotron35SuperVlNvfp4         ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm = "nemotron-35-super-vl-nvfp4"
 	ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmGemini25FlashPreview092025     ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm = "gemini-2.5-flash-preview-09-2025"
 	ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmGemini25FlashLitePreview092025 ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm = "gemini-2.5-flash-lite-preview-09-2025"
@@ -273,6 +275,10 @@ func NewConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm
 		return ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmGlm52, nil
 	case "deepseek-v41-flash":
 		return ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmDeepseekV41Flash, nil
+	case "deepseek-v41-flash-1214":
+		return ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmDeepseekV41Flash1214, nil
+	case "qwen4-35b-a3b":
+		return ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmQwen435BA3B, nil
 	case "nemotron-35-super-vl-nvfp4":
 		return ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlmNemotron35SuperVlNvfp4, nil
 	case "gemini-2.5-flash-preview-09-2025":

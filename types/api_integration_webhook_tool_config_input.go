@@ -25,9 +25,11 @@ type ApiIntegrationWebhookToolConfigInput struct {
 	// Determines how the tool call sound should be played.
 	ToolCallSoundBehavior *ToolCallSoundBehavior `json:"tool_call_sound_behavior,omitempty" xml:"tool_call_sound_behavior,omitempty"`
 	// Controls how tool errors are processed before being shared with the agent.
-	ToolErrorHandlingMode *ToolErrorHandlingMode  `json:"tool_error_handling_mode,omitempty" xml:"tool_error_handling_mode,omitempty"`
-	DynamicVariables      *DynamicVariablesConfig `json:"dynamic_variables,omitempty" xml:"dynamic_variables,omitempty"`
-	ExecutionMode         *ToolExecutionMode      `json:"execution_mode,omitempty" xml:"execution_mode,omitempty"`
+	ToolErrorHandlingMode *ToolErrorHandlingMode `json:"tool_error_handling_mode,omitempty" xml:"tool_error_handling_mode,omitempty"`
+	// How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling    `json:"large_result_handling,omitempty" xml:"large_result_handling,omitempty"`
+	DynamicVariables    *DynamicVariablesConfig `json:"dynamic_variables,omitempty" xml:"dynamic_variables,omitempty"`
+	ExecutionMode       *ToolExecutionMode      `json:"execution_mode,omitempty" xml:"execution_mode,omitempty"`
 	// The version of the API integration tool
 	ToolVersion                *string `json:"tool_version,omitempty" xml:"tool_version,omitempty"`
 	ApiIntegrationId           string  `json:"api_integration_id" xml:"api_integration_id" required:"true"`
@@ -114,6 +116,13 @@ func (a *ApiIntegrationWebhookToolConfigInput) GetToolErrorHandlingMode() (value
 	return a.ToolErrorHandlingMode
 }
 
+func (a *ApiIntegrationWebhookToolConfigInput) GetLargeResultHandling() (value *LargeResultHandling) {
+	if a == nil {
+		return
+	}
+	return a.LargeResultHandling
+}
+
 func (a *ApiIntegrationWebhookToolConfigInput) GetDynamicVariables() (value *DynamicVariablesConfig) {
 	if a == nil {
 		return
@@ -198,6 +207,10 @@ func (a *ApiIntegrationWebhookToolConfigInput) SetToolCallSoundBehavior(toolCall
 
 func (a *ApiIntegrationWebhookToolConfigInput) SetToolErrorHandlingMode(toolErrorHandlingMode *ToolErrorHandlingMode) {
 	a.ToolErrorHandlingMode = toolErrorHandlingMode
+}
+
+func (a *ApiIntegrationWebhookToolConfigInput) SetLargeResultHandling(largeResultHandling *LargeResultHandling) {
+	a.LargeResultHandling = largeResultHandling
 }
 
 func (a *ApiIntegrationWebhookToolConfigInput) SetDynamicVariables(dynamicVariables *DynamicVariablesConfig) {

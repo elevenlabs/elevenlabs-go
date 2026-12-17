@@ -36,6 +36,7 @@ type ConfigManager struct {
 	project                    apiconfig.Config
 	language                   apiconfig.Config
 	transcript                 apiconfig.Config
+	lipsync                    apiconfig.Config
 	dubbing                    apiconfig.Config
 	transcripts                apiconfig.Config
 	models                     apiconfig.Config
@@ -198,6 +199,7 @@ func NewConfigManager(config apiconfig.Config) *ConfigManager {
 		project:                    config,
 		language:                   config,
 		transcript:                 config,
+		lipsync:                    config,
 		dubbing:                    config,
 		transcripts:                config,
 		models:                     config,
@@ -360,6 +362,7 @@ func (c *ConfigManager) SetBaseURL(baseURL string) {
 	c.project.SetBaseURL(baseURL)
 	c.language.SetBaseURL(baseURL)
 	c.transcript.SetBaseURL(baseURL)
+	c.lipsync.SetBaseURL(baseURL)
 	c.dubbing.SetBaseURL(baseURL)
 	c.transcripts.SetBaseURL(baseURL)
 	c.models.SetBaseURL(baseURL)
@@ -521,6 +524,7 @@ func (c *ConfigManager) SetTimeout(timeout time.Duration) {
 	c.project.SetTimeout(timeout)
 	c.language.SetTimeout(timeout)
 	c.transcript.SetTimeout(timeout)
+	c.lipsync.SetTimeout(timeout)
 	c.dubbing.SetTimeout(timeout)
 	c.transcripts.SetTimeout(timeout)
 	c.models.SetTimeout(timeout)
@@ -682,6 +686,7 @@ func (c *ConfigManager) SetRetryConfig(retry apiconfig.RetryConfig) {
 	c.project.SetRetryConfig(retry)
 	c.language.SetRetryConfig(retry)
 	c.transcript.SetRetryConfig(retry)
+	c.lipsync.SetRetryConfig(retry)
 	c.dubbing.SetRetryConfig(retry)
 	c.transcripts.SetRetryConfig(retry)
 	c.models.SetRetryConfig(retry)
@@ -978,6 +983,12 @@ func (c *ConfigManager) GetLanguage() *apiconfig.Config {
 // Returns a pointer to the service-specific config for use in API calls.
 func (c *ConfigManager) GetTranscript() *apiconfig.Config {
 	return &c.transcript
+}
+
+// GetLipsync returns the configuration for the Lipsync service.
+// Returns a pointer to the service-specific config for use in API calls.
+func (c *ConfigManager) GetLipsync() *apiconfig.Config {
+	return &c.lipsync
 }
 
 // GetDubbing returns the configuration for the Dubbing service.

@@ -18,6 +18,7 @@ type CreateAuthConnectionsResponse struct {
 	Mtls                          *types.MtlsAuthResponse
 	Oauth2ClientCredentials       *types.OAuth2ClientCredsResponse
 	Oauth2Jwt                     *types.OAuth2JwtResponse
+	Oauth2PasswordGrant           *types.OAuth2PasswordGrantResponse
 	PrivateKeyJwt                 *types.PrivateKeyJwtResponse
 	RefreshTokenAuth              *types.RefreshTokenAuthResponse
 	SlackBotAuth                  *types.SlackBotAuthResponse
@@ -103,6 +104,16 @@ func (c *CreateAuthConnectionsResponse) GetOauth2Jwt() *types.OAuth2JwtResponse 
 		return nil
 	}
 	return c.Oauth2Jwt
+}
+
+func (c *CreateAuthConnectionsResponse) GetOauth2PasswordGrant() *types.OAuth2PasswordGrantResponse {
+	if c == nil {
+		return nil
+	}
+	if c.Oauth2PasswordGrant == nil {
+		return nil
+	}
+	return c.Oauth2PasswordGrant
 }
 
 func (c *CreateAuthConnectionsResponse) GetPrivateKeyJwt() *types.PrivateKeyJwtResponse {
@@ -222,6 +233,12 @@ func (c *CreateAuthConnectionsResponse) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.Oauth2Jwt = value
+	case "oauth2_password_grant":
+		value := new(types.OAuth2PasswordGrantResponse)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Oauth2PasswordGrant = value
 	case "private_key_jwt":
 		value := new(types.PrivateKeyJwtResponse)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -284,6 +301,9 @@ func (c CreateAuthConnectionsResponse) MarshalJSON() ([]byte, error) {
 	if c.Oauth2Jwt != nil {
 		return internal.MarshalJSONWithDiscriminant(c.Oauth2Jwt, "auth_type", "oauth2_jwt")
 	}
+	if c.Oauth2PasswordGrant != nil {
+		return internal.MarshalJSONWithDiscriminant(c.Oauth2PasswordGrant, "auth_type", "oauth2_password_grant")
+	}
 	if c.PrivateKeyJwt != nil {
 		return internal.MarshalJSONWithDiscriminant(c.PrivateKeyJwt, "auth_type", "private_key_jwt")
 	}
@@ -311,6 +331,7 @@ type CreateAuthConnectionsResponseVisitor interface {
 	VisitMtls(*types.MtlsAuthResponse) error
 	VisitOauth2ClientCredentials(*types.OAuth2ClientCredsResponse) error
 	VisitOauth2Jwt(*types.OAuth2JwtResponse) error
+	VisitOauth2PasswordGrant(*types.OAuth2PasswordGrantResponse) error
 	VisitPrivateKeyJwt(*types.PrivateKeyJwtResponse) error
 	VisitRefreshTokenAuth(*types.RefreshTokenAuthResponse) error
 	VisitSlackBotAuth(*types.SlackBotAuthResponse) error
@@ -342,6 +363,9 @@ func (c *CreateAuthConnectionsResponse) Accept(visitor CreateAuthConnectionsResp
 	}
 	if c.Oauth2Jwt != nil {
 		return visitor.VisitOauth2Jwt(c.Oauth2Jwt)
+	}
+	if c.Oauth2PasswordGrant != nil {
+		return visitor.VisitOauth2PasswordGrant(c.Oauth2PasswordGrant)
 	}
 	if c.PrivateKeyJwt != nil {
 		return visitor.VisitPrivateKeyJwt(c.PrivateKeyJwt)
@@ -389,6 +413,9 @@ func (c *CreateAuthConnectionsResponse) validate() error {
 	}
 	if c.Oauth2Jwt != nil {
 		fields = append(fields, "oauth2_jwt")
+	}
+	if c.Oauth2PasswordGrant != nil {
+		fields = append(fields, "oauth2_password_grant")
 	}
 	if c.PrivateKeyJwt != nil {
 		fields = append(fields, "private_key_jwt")
@@ -698,6 +725,7 @@ type UpdateAuthConnectionsResponse struct {
 	Mtls                          *types.MtlsAuthResponse
 	Oauth2ClientCredentials       *types.OAuth2ClientCredsResponse
 	Oauth2Jwt                     *types.OAuth2JwtResponse
+	Oauth2PasswordGrant           *types.OAuth2PasswordGrantResponse
 	PrivateKeyJwt                 *types.PrivateKeyJwtResponse
 	RefreshTokenAuth              *types.RefreshTokenAuthResponse
 	SlackBotAuth                  *types.SlackBotAuthResponse
@@ -783,6 +811,16 @@ func (u *UpdateAuthConnectionsResponse) GetOauth2Jwt() *types.OAuth2JwtResponse 
 		return nil
 	}
 	return u.Oauth2Jwt
+}
+
+func (u *UpdateAuthConnectionsResponse) GetOauth2PasswordGrant() *types.OAuth2PasswordGrantResponse {
+	if u == nil {
+		return nil
+	}
+	if u.Oauth2PasswordGrant == nil {
+		return nil
+	}
+	return u.Oauth2PasswordGrant
 }
 
 func (u *UpdateAuthConnectionsResponse) GetPrivateKeyJwt() *types.PrivateKeyJwtResponse {
@@ -902,6 +940,12 @@ func (u *UpdateAuthConnectionsResponse) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Oauth2Jwt = value
+	case "oauth2_password_grant":
+		value := new(types.OAuth2PasswordGrantResponse)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Oauth2PasswordGrant = value
 	case "private_key_jwt":
 		value := new(types.PrivateKeyJwtResponse)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -964,6 +1008,9 @@ func (u UpdateAuthConnectionsResponse) MarshalJSON() ([]byte, error) {
 	if u.Oauth2Jwt != nil {
 		return internal.MarshalJSONWithDiscriminant(u.Oauth2Jwt, "auth_type", "oauth2_jwt")
 	}
+	if u.Oauth2PasswordGrant != nil {
+		return internal.MarshalJSONWithDiscriminant(u.Oauth2PasswordGrant, "auth_type", "oauth2_password_grant")
+	}
 	if u.PrivateKeyJwt != nil {
 		return internal.MarshalJSONWithDiscriminant(u.PrivateKeyJwt, "auth_type", "private_key_jwt")
 	}
@@ -991,6 +1038,7 @@ type UpdateAuthConnectionsResponseVisitor interface {
 	VisitMtls(*types.MtlsAuthResponse) error
 	VisitOauth2ClientCredentials(*types.OAuth2ClientCredsResponse) error
 	VisitOauth2Jwt(*types.OAuth2JwtResponse) error
+	VisitOauth2PasswordGrant(*types.OAuth2PasswordGrantResponse) error
 	VisitPrivateKeyJwt(*types.PrivateKeyJwtResponse) error
 	VisitRefreshTokenAuth(*types.RefreshTokenAuthResponse) error
 	VisitSlackBotAuth(*types.SlackBotAuthResponse) error
@@ -1022,6 +1070,9 @@ func (u *UpdateAuthConnectionsResponse) Accept(visitor UpdateAuthConnectionsResp
 	}
 	if u.Oauth2Jwt != nil {
 		return visitor.VisitOauth2Jwt(u.Oauth2Jwt)
+	}
+	if u.Oauth2PasswordGrant != nil {
+		return visitor.VisitOauth2PasswordGrant(u.Oauth2PasswordGrant)
 	}
 	if u.PrivateKeyJwt != nil {
 		return visitor.VisitPrivateKeyJwt(u.PrivateKeyJwt)
@@ -1069,6 +1120,9 @@ func (u *UpdateAuthConnectionsResponse) validate() error {
 	}
 	if u.Oauth2Jwt != nil {
 		fields = append(fields, "oauth2_jwt")
+	}
+	if u.Oauth2PasswordGrant != nil {
+		fields = append(fields, "oauth2_password_grant")
 	}
 	if u.PrivateKeyJwt != nil {
 		fields = append(fields, "private_key_jwt")

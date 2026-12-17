@@ -10,17 +10,17 @@ type VoiceRemixRequestModel struct {
 	OutputFormat *AllowedOutputFormats `json:"-" url:"output_format,omitempty" explode:"true" serializationStyle:"form" queryParam:"output_format"`
 	// Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.
 	VoiceId string `json:"-" url:"-"`
-	// Description of the changes to make to the voice.
+	// The change to make to the voice, such as 'Make this sound older.'
 	VoiceDescription string `json:"voice_description" xml:"voice_description" required:"true" maxLength:"1000" minLength:"5"`
 	// Text to generate, text length has to be between 100 and 1000.
 	Text *string `json:"text,omitempty" xml:"text,omitempty" maxLength:"1000" minLength:"100"`
 	// Whether to automatically generate a text suitable for the voice description.
 	AutoGenerateText *bool `json:"auto_generate_text,omitempty" xml:"auto_generate_text,omitempty"`
-	// Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+	// Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
 	Loudness *float64 `json:"loudness,omitempty" xml:"loudness,omitempty" min:"-1" max:"1"`
 	// Random number that controls the voice generation. Same seed with same inputs produces same voice.
 	Seed *int `json:"seed,omitempty" xml:"seed,omitempty" min:"0" max:"2147483647"`
-	// Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+	// Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
 	GuidanceScale *float64 `json:"guidance_scale,omitempty" xml:"guidance_scale,omitempty" min:"0" max:"100"`
 	// Determines whether the Text to Voice previews should be included in the response. If true, only the generated IDs will be returned which can then be streamed via the /v1/text-to-voice/:generated_voice_id/stream endpoint.
 	StreamPreviews *bool `json:"stream_previews,omitempty" xml:"stream_previews,omitempty"`
@@ -28,7 +28,7 @@ type VoiceRemixRequestModel struct {
 	RemixingSessionId *string `json:"remixing_session_id,omitempty" xml:"remixing_session_id,omitempty"`
 	// The id of the remixing session iteration where these generations should be attached to. If not provided, a new iteration will be created.
 	RemixingSessionIterationId *string `json:"remixing_session_iteration_id,omitempty" xml:"remixing_session_iteration_id,omitempty"`
-	// Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+	// How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
 	PromptStrength *float64 `json:"prompt_strength,omitempty" xml:"prompt_strength,omitempty" min:"0" max:"1"`
 	// Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
 	ModelId *VoiceRemixRequestModelModelId `json:"model_id,omitempty" xml:"model_id,omitempty"`

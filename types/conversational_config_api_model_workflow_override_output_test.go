@@ -269,6 +269,11 @@ func TestConversationalConfigApiModelWorkflowOverrideOutputRoundTrip(t *testing.
           "tool_call_sound": "typing",
           "tool_call_sound_behavior": "auto",
           "tool_error_handling_mode": "auto",
+          "large_result_handling": {
+            "enabled": true,
+            "max_text_result_length": 123,
+            "max_voice_result_length": 123
+          },
           "params": {
             "system_tool_type": "end_call"
           }
@@ -294,6 +299,11 @@ func TestConversationalConfigApiModelWorkflowOverrideOutputRoundTrip(t *testing.
           "tool_call_sound": "typing",
           "tool_call_sound_behavior": "auto",
           "tool_error_handling_mode": "auto",
+          "large_result_handling": {
+            "enabled": true,
+            "max_text_result_length": 123,
+            "max_voice_result_length": 123
+          },
           "params": {
             "system_tool_type": "end_call"
           }
@@ -319,6 +329,11 @@ func TestConversationalConfigApiModelWorkflowOverrideOutputRoundTrip(t *testing.
           "tool_call_sound": "typing",
           "tool_call_sound_behavior": "auto",
           "tool_error_handling_mode": "auto",
+          "large_result_handling": {
+            "enabled": true,
+            "max_text_result_length": 123,
+            "max_voice_result_length": 123
+          },
           "params": {
             "system_tool_type": "end_call"
           }
@@ -344,6 +359,11 @@ func TestConversationalConfigApiModelWorkflowOverrideOutputRoundTrip(t *testing.
           "tool_call_sound": "typing",
           "tool_call_sound_behavior": "auto",
           "tool_error_handling_mode": "auto",
+          "large_result_handling": {
+            "enabled": true,
+            "max_text_result_length": 123,
+            "max_voice_result_length": 123
+          },
           "params": {
             "system_tool_type": "end_call"
           }
@@ -369,6 +389,11 @@ func TestConversationalConfigApiModelWorkflowOverrideOutputRoundTrip(t *testing.
           "tool_call_sound": "typing",
           "tool_call_sound_behavior": "auto",
           "tool_error_handling_mode": "auto",
+          "large_result_handling": {
+            "enabled": true,
+            "max_text_result_length": 123,
+            "max_voice_result_length": 123
+          },
           "params": {
             "system_tool_type": "end_call"
           }
@@ -394,6 +419,11 @@ func TestConversationalConfigApiModelWorkflowOverrideOutputRoundTrip(t *testing.
           "tool_call_sound": "typing",
           "tool_call_sound_behavior": "auto",
           "tool_error_handling_mode": "auto",
+          "large_result_handling": {
+            "enabled": true,
+            "max_text_result_length": 123,
+            "max_voice_result_length": 123
+          },
           "params": {
             "system_tool_type": "end_call"
           }
@@ -419,6 +449,11 @@ func TestConversationalConfigApiModelWorkflowOverrideOutputRoundTrip(t *testing.
           "tool_call_sound": "typing",
           "tool_call_sound_behavior": "auto",
           "tool_error_handling_mode": "auto",
+          "large_result_handling": {
+            "enabled": true,
+            "max_text_result_length": 123,
+            "max_voice_result_length": 123
+          },
           "params": {
             "system_tool_type": "end_call"
           }
@@ -444,6 +479,11 @@ func TestConversationalConfigApiModelWorkflowOverrideOutputRoundTrip(t *testing.
           "tool_call_sound": "typing",
           "tool_call_sound_behavior": "auto",
           "tool_error_handling_mode": "auto",
+          "large_result_handling": {
+            "enabled": true,
+            "max_text_result_length": 123,
+            "max_voice_result_length": 123
+          },
           "params": {
             "system_tool_type": "end_call"
           }
@@ -525,6 +565,11 @@ func TestConversationalConfigApiModelWorkflowOverrideOutputRoundTrip(t *testing.
           "tool_call_sound": "typing",
           "tool_call_sound_behavior": "auto",
           "tool_error_handling_mode": "auto",
+          "large_result_handling": {
+            "enabled": true,
+            "max_text_result_length": 123,
+            "max_voice_result_length": 123
+          },
           "dynamic_variables": {
             "dynamic_variable_placeholders": {
               "key": {}

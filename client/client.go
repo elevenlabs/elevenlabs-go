@@ -16,6 +16,7 @@ import (
 	"github.com/elevenlabs/elevenlabs-go/forcedalignment"
 	"github.com/elevenlabs/elevenlabs-go/history"
 	"github.com/elevenlabs/elevenlabs-go/internal"
+	"github.com/elevenlabs/elevenlabs-go/lipsync"
 	"github.com/elevenlabs/elevenlabs-go/models"
 	musicclient "github.com/elevenlabs/elevenlabs-go/music/client"
 	"github.com/elevenlabs/elevenlabs-go/option"
@@ -83,6 +84,7 @@ type Client struct {
 	TextToDialogueMultiContext *texttodialoguemulticontext.Client
 	TextToSpeechMultiContext   *texttospeechmulticontext.Client
 	Subtitling                 *subtitling.Client
+	Lipsync                    *lipsync.Client
 	Translation                *translation.Client
 	options                    *core.RequestOptions
 	baseURL                    string
@@ -130,6 +132,7 @@ func NewClient(opts ...option.RequestOption) *Client {
 		TextToDialogueMultiContext: texttodialoguemulticontext.NewClient(options),
 		TextToSpeechMultiContext:   texttospeechmulticontext.NewClient(options),
 		Subtitling:                 subtitling.NewClient(options),
+		Lipsync:                    lipsync.NewClient(options),
 		Translation:                translation.NewClient(options),
 		options:                    options,
 		baseURL:                    options.BaseURL,

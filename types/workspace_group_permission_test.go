@@ -48,6 +48,7 @@ func TestWorkspaceGroupPermissionVariantsRoundTrip(t *testing.T) {
 		{variant: WorkspaceGroupPermissionGroupMembersManage, wire: "\"group_members_manage\""},
 		{variant: WorkspaceGroupPermissionWorkspaceMembersInvite, wire: "\"workspace_members_invite\""},
 		{variant: WorkspaceGroupPermissionWorkspaceMembersRemove, wire: "\"workspace_members_remove\""},
+		{variant: WorkspaceGroupPermissionWorkspaceMembersUpdate, wire: "\"workspace_members_update\""},
 		{variant: WorkspaceGroupPermissionTermsOfServiceAccept, wire: "\"terms_of_service_accept\""},
 		{variant: WorkspaceGroupPermissionAuditLogRead, wire: "\"audit_log_read\""},
 		{variant: WorkspaceGroupPermissionConversationPrivacyManage, wire: "\"conversation_privacy_manage\""},

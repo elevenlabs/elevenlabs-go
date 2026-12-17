@@ -28,7 +28,9 @@ type McpToolConfigInput struct {
 	ToolCallSoundBehavior *ToolCallSoundBehavior `json:"tool_call_sound_behavior,omitempty" xml:"tool_call_sound_behavior,omitempty"`
 	// Controls how tool errors are processed before being shared with the agent.
 	ToolErrorHandlingMode *ToolErrorHandlingMode `json:"tool_error_handling_mode,omitempty" xml:"tool_error_handling_mode,omitempty"`
-	IntegrationType       IntegrationType        `json:"integration_type" xml:"integration_type" required:"true"`
+	// How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty" xml:"large_result_handling,omitempty"`
+	IntegrationType     IntegrationType      `json:"integration_type" xml:"integration_type" required:"true"`
 	// Schema for any parameters the LLM needs to provide to the MCP tool.
 	Parameters *ObjectJsonSchemaPropertyInput `json:"parameters,omitempty" xml:"parameters,omitempty"`
 	// Defines the MCP server-level approval policy for tool execution.
@@ -131,6 +133,13 @@ func (m *McpToolConfigInput) GetToolErrorHandlingMode() (value *ToolErrorHandlin
 		return
 	}
 	return m.ToolErrorHandlingMode
+}
+
+func (m *McpToolConfigInput) GetLargeResultHandling() (value *LargeResultHandling) {
+	if m == nil {
+		return
+	}
+	return m.LargeResultHandling
 }
 
 func (m *McpToolConfigInput) GetIntegrationType() (value IntegrationType) {
@@ -249,6 +258,10 @@ func (m *McpToolConfigInput) SetToolCallSoundBehavior(toolCallSoundBehavior *Too
 
 func (m *McpToolConfigInput) SetToolErrorHandlingMode(toolErrorHandlingMode *ToolErrorHandlingMode) {
 	m.ToolErrorHandlingMode = toolErrorHandlingMode
+}
+
+func (m *McpToolConfigInput) SetLargeResultHandling(largeResultHandling *LargeResultHandling) {
+	m.LargeResultHandling = largeResultHandling
 }
 
 func (m *McpToolConfigInput) SetIntegrationType(integrationType IntegrationType) {

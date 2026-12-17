@@ -23,6 +23,8 @@ const (
 	PermissionTypeVoiceGeneration                 PermissionType = "voice_generation"
 	PermissionTypeDubbingRead                     PermissionType = "dubbing_read"
 	PermissionTypeDubbingWrite                    PermissionType = "dubbing_write"
+	PermissionTypeLipsyncRead                     PermissionType = "lipsync_read"
+	PermissionTypeLipsyncWrite                    PermissionType = "lipsync_write"
 	PermissionTypePronunciationDictionariesRead   PermissionType = "pronunciation_dictionaries_read"
 	PermissionTypePronunciationDictionariesWrite  PermissionType = "pronunciation_dictionaries_write"
 	PermissionTypeUserRead                        PermissionType = "user_read"
@@ -54,6 +56,7 @@ const (
 	PermissionTypeGroupMembersManage              PermissionType = "group_members_manage"
 	PermissionTypeWorkspaceMembersRead            PermissionType = "workspace_members_read"
 	PermissionTypeWorkspaceMembersInvite          PermissionType = "workspace_members_invite"
+	PermissionTypeWorkspaceMembersUpdate          PermissionType = "workspace_members_update"
 	PermissionTypeWorkspaceMembersRemove          PermissionType = "workspace_members_remove"
 	PermissionTypeTermsOfServiceAccept            PermissionType = "terms_of_service_accept"
 	PermissionTypeAuditLogRead                    PermissionType = "audit_log_read"
@@ -97,6 +100,10 @@ func NewPermissionTypeFromString(s string) (PermissionType, error) {
 		return PermissionTypeDubbingRead, nil
 	case "dubbing_write":
 		return PermissionTypeDubbingWrite, nil
+	case "lipsync_read":
+		return PermissionTypeLipsyncRead, nil
+	case "lipsync_write":
+		return PermissionTypeLipsyncWrite, nil
 	case "pronunciation_dictionaries_read":
 		return PermissionTypePronunciationDictionariesRead, nil
 	case "pronunciation_dictionaries_write":
@@ -159,6 +166,8 @@ func NewPermissionTypeFromString(s string) (PermissionType, error) {
 		return PermissionTypeWorkspaceMembersRead, nil
 	case "workspace_members_invite":
 		return PermissionTypeWorkspaceMembersInvite, nil
+	case "workspace_members_update":
+		return PermissionTypeWorkspaceMembersUpdate, nil
 	case "workspace_members_remove":
 		return PermissionTypeWorkspaceMembersRemove, nil
 	case "terms_of_service_accept":

@@ -11,6 +11,7 @@ func TestEndProcedureToolResultSuccessModelRoundTrip(t *testing.T) {
   "status": "success",
   "procedure_id": "value",
   "procedure_name": "value",
+  "completion_behavior": "continue",
   "message": "value"
 }`
 	assertRoundTrip(t, wire, new(EndProcedureToolResultSuccessModel))
@@ -23,6 +24,7 @@ func TestEndProcedureToolResultSuccessModelRoundTrip2(t *testing.T) {
   "status": "success",
   "procedure_id": "value",
   "procedure_name": "value",
+  "completion_behavior": "continue",
   "message": "value"
 }`
 	assertRoundTrip(t, wire, new(EndProcedureToolResultSuccessModel))

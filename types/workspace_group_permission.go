@@ -42,6 +42,7 @@ const (
 	WorkspaceGroupPermissionGroupMembersManage              WorkspaceGroupPermission = "group_members_manage"
 	WorkspaceGroupPermissionWorkspaceMembersInvite          WorkspaceGroupPermission = "workspace_members_invite"
 	WorkspaceGroupPermissionWorkspaceMembersRemove          WorkspaceGroupPermission = "workspace_members_remove"
+	WorkspaceGroupPermissionWorkspaceMembersUpdate          WorkspaceGroupPermission = "workspace_members_update"
 	WorkspaceGroupPermissionTermsOfServiceAccept            WorkspaceGroupPermission = "terms_of_service_accept"
 	WorkspaceGroupPermissionAuditLogRead                    WorkspaceGroupPermission = "audit_log_read"
 	WorkspaceGroupPermissionConversationPrivacyManage       WorkspaceGroupPermission = "conversation_privacy_manage"
@@ -123,6 +124,8 @@ func NewWorkspaceGroupPermissionFromString(s string) (WorkspaceGroupPermission, 
 		return WorkspaceGroupPermissionWorkspaceMembersInvite, nil
 	case "workspace_members_remove":
 		return WorkspaceGroupPermissionWorkspaceMembersRemove, nil
+	case "workspace_members_update":
+		return WorkspaceGroupPermissionWorkspaceMembersUpdate, nil
 	case "terms_of_service_accept":
 		return WorkspaceGroupPermissionTermsOfServiceAccept, nil
 	case "audit_log_read":

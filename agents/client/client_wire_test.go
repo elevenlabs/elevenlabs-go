@@ -371,6 +371,11 @@ func TestCreateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -396,6 +401,11 @@ func TestCreateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -421,6 +431,11 @@ func TestCreateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -446,6 +461,11 @@ func TestCreateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -471,6 +491,11 @@ func TestCreateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -496,6 +521,11 @@ func TestCreateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -521,6 +551,11 @@ func TestCreateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -546,6 +581,11 @@ func TestCreateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -627,6 +667,11 @@ func TestCreateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "dynamic_variables": {
               "dynamic_variable_placeholders": {
                 "key": {}
@@ -1834,6 +1879,11 @@ func TestCreateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -1859,6 +1909,11 @@ func TestCreateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -1884,6 +1939,11 @@ func TestCreateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -1909,6 +1969,11 @@ func TestCreateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -1934,6 +1999,11 @@ func TestCreateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -1959,6 +2029,11 @@ func TestCreateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -1984,6 +2059,11 @@ func TestCreateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -2009,6 +2089,11 @@ func TestCreateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -2090,6 +2175,11 @@ func TestCreateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "dynamic_variables": {
               "dynamic_variable_placeholders": {
                 "key": {}
@@ -3258,6 +3348,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -3283,6 +3378,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -3308,6 +3408,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -3333,6 +3438,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -3358,6 +3468,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -3383,6 +3498,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -3408,6 +3528,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -3433,6 +3558,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -3514,6 +3644,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "dynamic_variables": {
               "dynamic_variable_placeholders": {
                 "key": {}
@@ -4766,6 +4901,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -4791,6 +4931,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -4816,6 +4961,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -4841,6 +4991,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -4866,6 +5021,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -4891,6 +5051,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -4916,6 +5081,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -4941,6 +5111,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -5022,6 +5197,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "dynamic_variables": {
               "dynamic_variable_placeholders": {
                 "key": {}
@@ -6253,6 +6433,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -6278,6 +6463,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -6303,6 +6493,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -6328,6 +6523,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -6353,6 +6553,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -6378,6 +6583,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -6403,6 +6613,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -6428,6 +6643,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -6509,6 +6729,11 @@ func TestGetWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "dynamic_variables": {
               "dynamic_variable_placeholders": {
                 "key": {}
@@ -7804,6 +8029,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -7829,6 +8059,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -7854,6 +8089,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -7879,6 +8119,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -7904,6 +8149,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -7929,6 +8179,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -7954,6 +8209,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -7979,6 +8239,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -8060,6 +8325,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "dynamic_variables": {
               "dynamic_variable_placeholders": {
                 "key": {}
@@ -9299,6 +9569,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -9324,6 +9599,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -9349,6 +9629,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -9374,6 +9659,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -9399,6 +9689,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -9424,6 +9719,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -9449,6 +9749,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -9474,6 +9779,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -9555,6 +9865,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "dynamic_variables": {
               "dynamic_variable_placeholders": {
                 "key": {}
@@ -10726,6 +11041,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -10751,6 +11071,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -10776,6 +11101,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -10801,6 +11131,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -10826,6 +11161,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -10851,6 +11191,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -10876,6 +11221,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -10901,6 +11251,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -10982,6 +11337,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "dynamic_variables": {
               "dynamic_variable_placeholders": {
                 "key": {}
@@ -12213,6 +12573,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -12238,6 +12603,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -12263,6 +12633,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -12288,6 +12663,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -12313,6 +12693,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -12338,6 +12723,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -12363,6 +12753,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -12388,6 +12783,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -12469,6 +12869,11 @@ func TestUpdateWire(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "dynamic_variables": {
               "dynamic_variable_placeholders": {
                 "key": {}
@@ -13750,6 +14155,11 @@ func TestUpdateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -13775,6 +14185,11 @@ func TestUpdateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -13800,6 +14215,11 @@ func TestUpdateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -13825,6 +14245,11 @@ func TestUpdateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -13850,6 +14275,11 @@ func TestUpdateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -13875,6 +14305,11 @@ func TestUpdateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -13900,6 +14335,11 @@ func TestUpdateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -13925,6 +14365,11 @@ func TestUpdateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "params": {
               "system_tool_type": "end_call"
             }
@@ -14006,6 +14451,11 @@ func TestUpdateWireError422(t *testing.T) {
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "tool_error_handling_mode": "auto",
+            "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 123,
+              "max_voice_result_length": 123
+            },
             "dynamic_variables": {
               "dynamic_variable_placeholders": {
                 "key": {}
@@ -16238,6 +16688,11 @@ func TestRunTestsWire(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -16263,6 +16718,11 @@ func TestRunTestsWire(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -16288,6 +16748,11 @@ func TestRunTestsWire(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -16313,6 +16778,11 @@ func TestRunTestsWire(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -16338,6 +16808,11 @@ func TestRunTestsWire(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -16363,6 +16838,11 @@ func TestRunTestsWire(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -16388,6 +16868,11 @@ func TestRunTestsWire(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -16413,6 +16898,11 @@ func TestRunTestsWire(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -16494,6 +16984,11 @@ func TestRunTestsWire(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "dynamic_variables": {
                 "dynamic_variable_placeholders": {
                   "key": {}
@@ -19093,6 +19588,11 @@ func TestRunTestsWireError422(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -19118,6 +19618,11 @@ func TestRunTestsWireError422(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -19143,6 +19648,11 @@ func TestRunTestsWireError422(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -19168,6 +19678,11 @@ func TestRunTestsWireError422(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -19193,6 +19708,11 @@ func TestRunTestsWireError422(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -19218,6 +19738,11 @@ func TestRunTestsWireError422(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -19243,6 +19768,11 @@ func TestRunTestsWireError422(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -19268,6 +19798,11 @@ func TestRunTestsWireError422(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "params": {
                 "system_tool_type": "end_call"
               }
@@ -19349,6 +19884,11 @@ func TestRunTestsWireError422(t *testing.T) {
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "tool_error_handling_mode": "auto",
+              "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 123,
+                "max_voice_result_length": 123
+              },
               "dynamic_variables": {
                 "dynamic_variable_placeholders": {
                   "key": {}

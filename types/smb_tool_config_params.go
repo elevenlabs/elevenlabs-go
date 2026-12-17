@@ -63,7 +63,6 @@ type SmbToolConfigParams struct {
 	ListClientInteractions             *ListClientInteractionsParams
 	ListClients                        *ListClientsParams
 	ListCustomerFacingAgents           *ListCustomerFacingAgentsParams
-	ListGroupSessions                  *ListGroupSessionsParams
 	ListHolidays                       *ListHolidaysParams
 	ListKnowledgeGaps                  *ListKnowledgeGapsParams
 	ListLocations                      *ListLocationsParams
@@ -659,16 +658,6 @@ func (s *SmbToolConfigParams) GetListCustomerFacingAgents() *ListCustomerFacingA
 		return nil
 	}
 	return s.ListCustomerFacingAgents
-}
-
-func (s *SmbToolConfigParams) GetListGroupSessions() *ListGroupSessionsParams {
-	if s == nil {
-		return nil
-	}
-	if s.ListGroupSessions == nil {
-		return nil
-	}
-	return s.ListGroupSessions
 }
 
 func (s *SmbToolConfigParams) GetListHolidays() *ListHolidaysParams {
@@ -1470,12 +1459,6 @@ func (s *SmbToolConfigParams) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		s.ListCustomerFacingAgents = value
-	case "list_group_sessions":
-		value := new(ListGroupSessionsParams)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		s.ListGroupSessions = value
 	case "list_holidays":
 		value := new(ListHolidaysParams)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -1919,9 +1902,6 @@ func (s SmbToolConfigParams) MarshalJSON() ([]byte, error) {
 	if s.ListCustomerFacingAgents != nil {
 		return internal.MarshalJSONWithDiscriminant(s.ListCustomerFacingAgents, "smb_tool_type", "list_customer_facing_agents")
 	}
-	if s.ListGroupSessions != nil {
-		return internal.MarshalJSONWithDiscriminant(s.ListGroupSessions, "smb_tool_type", "list_group_sessions")
-	}
 	if s.ListHolidays != nil {
 		return internal.MarshalJSONWithDiscriminant(s.ListHolidays, "smb_tool_type", "list_holidays")
 	}
@@ -2116,7 +2096,6 @@ type SmbToolConfigParamsVisitor interface {
 	VisitListClientInteractions(*ListClientInteractionsParams) error
 	VisitListClients(*ListClientsParams) error
 	VisitListCustomerFacingAgents(*ListCustomerFacingAgentsParams) error
-	VisitListGroupSessions(*ListGroupSessionsParams) error
 	VisitListHolidays(*ListHolidaysParams) error
 	VisitListKnowledgeGaps(*ListKnowledgeGapsParams) error
 	VisitListLocations(*ListLocationsParams) error
@@ -2329,9 +2308,6 @@ func (s *SmbToolConfigParams) Accept(visitor SmbToolConfigParamsVisitor) error {
 	}
 	if s.ListCustomerFacingAgents != nil {
 		return visitor.VisitListCustomerFacingAgents(s.ListCustomerFacingAgents)
-	}
-	if s.ListGroupSessions != nil {
-		return visitor.VisitListGroupSessions(s.ListGroupSessions)
 	}
 	if s.ListHolidays != nil {
 		return visitor.VisitListHolidays(s.ListHolidays)
@@ -2640,9 +2616,6 @@ func (s *SmbToolConfigParams) validate() error {
 	}
 	if s.ListCustomerFacingAgents != nil {
 		fields = append(fields, "list_customer_facing_agents")
-	}
-	if s.ListGroupSessions != nil {
-		fields = append(fields, "list_group_sessions")
 	}
 	if s.ListHolidays != nil {
 		fields = append(fields, "list_holidays")

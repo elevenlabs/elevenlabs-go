@@ -89,6 +89,8 @@ type BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTrans
 	LanguageId string `json:"-" url:"-"`
 	// Identifier of the dubbing project.
 	ProjectId string `json:"-" url:"-"`
+	// Segments to re-dub even though they have not been edited, for a fresh take. Billed like edited segments. Edited segments are re-dubbed either way.
+	SegmentIds []string `json:"segment_ids,omitempty" xml:"segment_ids,omitempty" maxItems:"500"`
 }
 
 func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) GetLanguageId() (value string) {
@@ -105,12 +107,23 @@ func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdT
 	return b.ProjectId
 }
 
+func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) GetSegmentIds() (value []string) {
+	if b == nil {
+		return
+	}
+	return b.SegmentIds
+}
+
 func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) SetLanguageId(languageId string) {
 	b.LanguageId = languageId
 }
 
 func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) SetProjectId(projectId string) {
 	b.ProjectId = projectId
+}
+
+func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) SetSegmentIds(segmentIds []string) {
+	b.SegmentIds = segmentIds
 }
 
 func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) GetExtraProperties() map[string]interface{} {
@@ -126,16 +139,7 @@ func (b BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTr
 }
 
 func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) UnmarshalJSON(data []byte) error {
-	if err := unmarshal.ValidateRequiredJSONKeys(data, b); err != nil {
-		return err
-	}
-	type alias BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
-	var tmp alias
-	if err := json.Unmarshal(data, &tmp); err != nil {
-		return err
-	}
-	*b = BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost(tmp)
-	return nil
+	return unmarshal.UnmarshalNullable(data, b)
 }
 
 func (b *BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost) MarshalJSON() ([]byte, error) {

@@ -395,7 +395,10 @@ func TestRegenerateWire(t *testing.T) {
 	var request language.BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
 	if err := json.Unmarshal([]byte(`{
   "language_id": "value",
-  "project_id": "value"
+  "project_id": "value",
+  "segment_ids": [
+    "value"
+  ]
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}
@@ -464,7 +467,10 @@ func TestRegenerateWireError422(t *testing.T) {
 	var request language.BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
 	if err := json.Unmarshal([]byte(`{
   "language_id": "value",
-  "project_id": "value"
+  "project_id": "value",
+  "segment_ids": [
+    "value"
+  ]
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request body: %v", err)
 	}

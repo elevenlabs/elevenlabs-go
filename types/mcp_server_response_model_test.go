@@ -40,6 +40,11 @@ func TestMcpServerResponseModelRoundTrip(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "execution_mode": "immediate",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "response_timeout_secs": 123,
     "tool_config_overrides": [
       {
@@ -51,6 +56,11 @@ func TestMcpServerResponseModelRoundTrip(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "execution_mode": "immediate",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "response_timeout_secs": 123,
         "assignments": [
           {
@@ -150,6 +160,11 @@ func TestMcpServerResponseModelRoundTrip2(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "execution_mode": "immediate",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "response_timeout_secs": 123,
     "tool_config_overrides": [
       {
@@ -161,6 +176,11 @@ func TestMcpServerResponseModelRoundTrip2(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "execution_mode": "immediate",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "response_timeout_secs": 123,
         "assignments": [
           {
@@ -260,6 +280,11 @@ func TestMcpServerResponseModelRoundTrip3(t *testing.T) {
     "tool_call_sound": "typing",
     "tool_call_sound_behavior": "auto",
     "execution_mode": "immediate",
+    "large_result_handling": {
+      "enabled": true,
+      "max_text_result_length": 123,
+      "max_voice_result_length": 123
+    },
     "response_timeout_secs": 123,
     "tool_config_overrides": [
       {
@@ -271,6 +296,11 @@ func TestMcpServerResponseModelRoundTrip3(t *testing.T) {
         "tool_call_sound": "typing",
         "tool_call_sound_behavior": "auto",
         "execution_mode": "immediate",
+        "large_result_handling": {
+          "enabled": true,
+          "max_text_result_length": 123,
+          "max_voice_result_length": 123
+        },
         "response_timeout_secs": 123,
         "assignments": [
           {

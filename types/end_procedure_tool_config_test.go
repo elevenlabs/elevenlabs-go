@@ -13,7 +13,8 @@ func TestEndProcedureToolConfigRoundTrip(t *testing.T) {
       "procedure_id": "value",
       "version_id": "value"
     }
-  }
+  },
+  "completion_behavior": "continue"
 }`
 	assertRoundTrip(t, wire, new(EndProcedureToolConfig))
 }
