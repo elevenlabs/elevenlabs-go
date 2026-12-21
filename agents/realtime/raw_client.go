@@ -31,7 +31,7 @@ func NewRawClient(options *core.RequestOptions) *RawClient {
 }
 
 // List the realtime conversation groups the current user can view.
-func (r *RawClient) ListConversationGroups(ctx context.Context, request *agents.ListConversationGroupsRealtimeRequest, opts ...option.RequestOption) (*core.Response[*types.RealtimeConversationGroupsResponseModel], error) {
+func (r *RawClient) ListConversationGroups(ctx context.Context, request *agents.ListConversationGroupsRealtimeRequest, opts ...option.RequestOption) (*core.Response[*types.ConversationGroupsResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -53,7 +53,7 @@ func (r *RawClient) ListConversationGroups(ctx context.Context, request *agents.
 	if request == nil {
 		request = &agents.ListConversationGroupsRealtimeRequest{}
 	}
-	var response types.RealtimeConversationGroupsResponseModel
+	var response types.ConversationGroupsResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -71,7 +71,7 @@ func (r *RawClient) ListConversationGroups(ctx context.Context, request *agents.
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.RealtimeConversationGroupsResponseModel]{
+	return &core.Response[*types.ConversationGroupsResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,
@@ -79,7 +79,7 @@ func (r *RawClient) ListConversationGroups(ctx context.Context, request *agents.
 }
 
 // Create a realtime conversation group owned by the current user.
-func (r *RawClient) CreateConversationGroup(ctx context.Context, request *agents.CreateRealtimeConversationGroupRequestModel, opts ...option.RequestOption) (*core.Response[*types.RealtimeConversationGroupResponseModel], error) {
+func (r *RawClient) CreateConversationGroup(ctx context.Context, request *agents.CreateConversationGroupRequestModel, opts ...option.RequestOption) (*core.Response[*types.ConversationGroupResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -93,9 +93,9 @@ func (r *RawClient) CreateConversationGroup(ctx context.Context, request *agents
 	)
 	headers.Add("Content-Type", "application/json")
 	if request == nil {
-		request = &agents.CreateRealtimeConversationGroupRequestModel{}
+		request = &agents.CreateConversationGroupRequestModel{}
 	}
-	var response types.RealtimeConversationGroupResponseModel
+	var response types.ConversationGroupResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -114,7 +114,7 @@ func (r *RawClient) CreateConversationGroup(ctx context.Context, request *agents
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.RealtimeConversationGroupResponseModel]{
+	return &core.Response[*types.ConversationGroupResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,
@@ -122,7 +122,7 @@ func (r *RawClient) CreateConversationGroup(ctx context.Context, request *agents
 }
 
 // Get a realtime conversation group by id.
-func (r *RawClient) GetConversationGroup(ctx context.Context, conversationGroupId string, opts ...option.RequestOption) (*core.Response[*types.RealtimeConversationGroupResponseModel], error) {
+func (r *RawClient) GetConversationGroup(ctx context.Context, conversationGroupId string, opts ...option.RequestOption) (*core.Response[*types.ConversationGroupResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -134,7 +134,7 @@ func (r *RawClient) GetConversationGroup(ctx context.Context, conversationGroupI
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	var response types.RealtimeConversationGroupResponseModel
+	var response types.ConversationGroupResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -152,7 +152,7 @@ func (r *RawClient) GetConversationGroup(ctx context.Context, conversationGroupI
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.RealtimeConversationGroupResponseModel]{
+	return &core.Response[*types.ConversationGroupResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,
@@ -160,7 +160,7 @@ func (r *RawClient) GetConversationGroup(ctx context.Context, conversationGroupI
 }
 
 // Rename or re-describe a realtime conversation group.
-func (r *RawClient) UpdateConversationGroup(ctx context.Context, conversationGroupId string, request *agents.UpdateRealtimeConversationGroupRequestModel, opts ...option.RequestOption) (*core.Response[*types.RealtimeConversationGroupResponseModel], error) {
+func (r *RawClient) UpdateConversationGroup(ctx context.Context, conversationGroupId string, request *agents.UpdateConversationGroupRequestModel, opts ...option.RequestOption) (*core.Response[*types.ConversationGroupResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -173,7 +173,7 @@ func (r *RawClient) UpdateConversationGroup(ctx context.Context, conversationGro
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	var response types.RealtimeConversationGroupResponseModel
+	var response types.ConversationGroupResponseModel
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -192,7 +192,7 @@ func (r *RawClient) UpdateConversationGroup(ctx context.Context, conversationGro
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*types.RealtimeConversationGroupResponseModel]{
+	return &core.Response[*types.ConversationGroupResponseModel]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       &response,

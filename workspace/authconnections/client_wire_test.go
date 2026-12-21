@@ -59,6 +59,12 @@ func TestListWire(t *testing.T) {
             "id": "value",
             "name": "value"
           }
+        ],
+        "environment_variables": [
+          {
+            "id": "value",
+            "label": "value"
+          }
         ]
       },
       "status": "active",
@@ -123,6 +129,12 @@ func TestListWire(t *testing.T) {
             "id": "value",
             "name": "value"
           }
+        ],
+        "environment_variables": [
+          {
+            "id": "value",
+            "label": "value"
+          }
         ]
       },
       "status": "active",
@@ -173,6 +185,12 @@ func TestListWire(t *testing.T) {
           {
             "id": "value",
             "name": "value"
+          }
+        ],
+        "environment_variables": [
+          {
+            "id": "value",
+            "label": "value"
           }
         ]
       },
@@ -270,6 +288,12 @@ func TestCreateWire(t *testing.T) {
         "id": "value",
         "name": "value"
       }
+    ],
+    "environment_variables": [
+      {
+        "id": "value",
+        "label": "value"
+      }
     ]
   },
   "status": "active",
@@ -351,6 +375,12 @@ func TestCreateWire(t *testing.T) {
         "id": "value",
         "name": "value"
       }
+    ],
+    "environment_variables": [
+      {
+        "id": "value",
+        "label": "value"
+      }
     ]
   },
   "status": "active",
@@ -397,6 +427,12 @@ func TestCreateWire(t *testing.T) {
       {
         "id": "value",
         "name": "value"
+      }
+    ],
+    "environment_variables": [
+      {
+        "id": "value",
+        "label": "value"
       }
     ]
   },
@@ -520,6 +556,12 @@ func TestUpdateWire(t *testing.T) {
         "id": "value",
         "name": "value"
       }
+    ],
+    "environment_variables": [
+      {
+        "id": "value",
+        "label": "value"
+      }
     ]
   },
   "status": "active",
@@ -599,6 +641,12 @@ func TestUpdateWire(t *testing.T) {
         "id": "value",
         "name": "value"
       }
+    ],
+    "environment_variables": [
+      {
+        "id": "value",
+        "label": "value"
+      }
     ]
   },
   "status": "active",
@@ -645,6 +693,12 @@ func TestUpdateWire(t *testing.T) {
       {
         "id": "value",
         "name": "value"
+      }
+    ],
+    "environment_variables": [
+      {
+        "id": "value",
+        "label": "value"
       }
     ]
   },

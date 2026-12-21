@@ -203,7 +203,7 @@ func TestCreateConversationGroupWire(t *testing.T) {
 		option.WithBaseURL(server.URL),
 	))
 
-	var request agents.CreateRealtimeConversationGroupRequestModel
+	var request agents.CreateConversationGroupRequestModel
 	if err := json.Unmarshal([]byte(`{
   "title": "value",
   "description": "value"
@@ -294,7 +294,7 @@ func TestCreateConversationGroupWireError422(t *testing.T) {
 		option.WithMaxAttempts(1),
 	))
 
-	var request agents.CreateRealtimeConversationGroupRequestModel
+	var request agents.CreateConversationGroupRequestModel
 	if err := json.Unmarshal([]byte(`{
   "title": "value",
   "description": "value"
@@ -458,7 +458,7 @@ func TestUpdateConversationGroupWire(t *testing.T) {
 		option.WithBaseURL(server.URL),
 	))
 
-	var request agents.UpdateRealtimeConversationGroupRequestModel
+	var request agents.UpdateConversationGroupRequestModel
 	if err := json.Unmarshal([]byte(`{
   "conversation_group_id": "value",
   "title": "value",
@@ -550,7 +550,7 @@ func TestUpdateConversationGroupWireError422(t *testing.T) {
 		option.WithMaxAttempts(1),
 	))
 
-	var request agents.UpdateRealtimeConversationGroupRequestModel
+	var request agents.UpdateConversationGroupRequestModel
 	if err := json.Unmarshal([]byte(`{
   "conversation_group_id": "value",
   "title": "value",

@@ -6,17 +6,17 @@ import (
 	"testing"
 )
 
-func TestRealtimeConversationGroupSharingSummaryEveryoneRoleVariantsRoundTrip(t *testing.T) {
+func TestDataCollectionJsonSchemaPropertyTypeZeroVariantsRoundTrip(t *testing.T) {
 	t.Parallel()
 	type enumCase struct {
-		variant RealtimeConversationGroupSharingSummaryEveryoneRole
+		variant DataCollectionJsonSchemaPropertyTypeZero
 		wire    string
 	}
 	cases := []enumCase{
-		{variant: RealtimeConversationGroupSharingSummaryEveryoneRoleAdmin, wire: "\"admin\""},
-		{variant: RealtimeConversationGroupSharingSummaryEveryoneRoleEditor, wire: "\"editor\""},
-		{variant: RealtimeConversationGroupSharingSummaryEveryoneRoleCommenter, wire: "\"commenter\""},
-		{variant: RealtimeConversationGroupSharingSummaryEveryoneRoleViewer, wire: "\"viewer\""},
+		{variant: DataCollectionJsonSchemaPropertyTypeZeroBoolean, wire: "\"boolean\""},
+		{variant: DataCollectionJsonSchemaPropertyTypeZeroString, wire: "\"string\""},
+		{variant: DataCollectionJsonSchemaPropertyTypeZeroInteger, wire: "\"integer\""},
+		{variant: DataCollectionJsonSchemaPropertyTypeZeroNumber, wire: "\"number\""},
 	}
 	for _, tc := range cases {
 		tc := tc
@@ -26,7 +26,7 @@ func TestRealtimeConversationGroupSharingSummaryEveryoneRoleVariantsRoundTrip(t 
 			if err != nil {
 				t.Fatalf("marshal: %v", err)
 			}
-			var decoded RealtimeConversationGroupSharingSummaryEveryoneRole
+			var decoded DataCollectionJsonSchemaPropertyTypeZero
 			if err := json.Unmarshal([]byte(tc.wire), &decoded); err != nil {
 				t.Fatalf("unmarshal: %v", err)
 			}

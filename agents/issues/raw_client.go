@@ -282,7 +282,7 @@ func (r *RawClient) Get(ctx context.Context, issueId string, opts ...option.Requ
 	}, nil
 }
 
-// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 func (r *RawClient) Update(ctx context.Context, issueId string, request *types.PatchAgentIssueRequestModel, opts ...option.RequestOption) (*core.Response[*types.AgentIssueResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(

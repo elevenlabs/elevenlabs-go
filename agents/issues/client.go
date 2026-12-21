@@ -86,7 +86,7 @@ func (c *Client) Get(ctx context.Context, issueId string, opts ...option.Request
 	return response.Body, nil
 }
 
-// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 func (c *Client) Update(ctx context.Context, issueId string, request *types.PatchAgentIssueRequestModel, opts ...option.RequestOption) (*types.AgentIssueResponseModel, error) {
 	response, err := c.WithRawResponse.Update(ctx, issueId, request, opts...)
 	if err != nil {

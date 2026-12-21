@@ -1167,6 +1167,7 @@ type UpdateAuthConnectionsRequestBody struct {
 	AuthType                string
 	BasicAuth               *types.UpdateBasicAuthRequest
 	BearerAuth              *types.UpdateBearerAuthRequest
+	Mtls                    *types.UpdateMtlsAuthRequest
 	Oauth2ClientCredentials *types.UpdateOAuth2ClientCredsRequest
 	Oauth2Jwt               *types.UpdateOAuth2JwtRequest
 }
@@ -1189,6 +1190,16 @@ func (u *UpdateAuthConnectionsRequestBody) GetBearerAuth() *types.UpdateBearerAu
 		return nil
 	}
 	return u.BearerAuth
+}
+
+func (u *UpdateAuthConnectionsRequestBody) GetMtls() *types.UpdateMtlsAuthRequest {
+	if u == nil {
+		return nil
+	}
+	if u.Mtls == nil {
+		return nil
+	}
+	return u.Mtls
 }
 
 func (u *UpdateAuthConnectionsRequestBody) GetOauth2ClientCredentials() *types.UpdateOAuth2ClientCredsRequest {
@@ -1242,6 +1253,12 @@ func (u *UpdateAuthConnectionsRequestBody) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.BearerAuth = value
+	case "mtls":
+		value := new(types.UpdateMtlsAuthRequest)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Mtls = value
 	case "oauth2_client_credentials":
 		value := new(types.UpdateOAuth2ClientCredsRequest)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -1268,6 +1285,9 @@ func (u UpdateAuthConnectionsRequestBody) MarshalJSON() ([]byte, error) {
 	if u.BearerAuth != nil {
 		return internal.MarshalJSONWithDiscriminant(u.BearerAuth, "auth_type", "bearer_auth")
 	}
+	if u.Mtls != nil {
+		return internal.MarshalJSONWithDiscriminant(u.Mtls, "auth_type", "mtls")
+	}
 	if u.Oauth2ClientCredentials != nil {
 		return internal.MarshalJSONWithDiscriminant(u.Oauth2ClientCredentials, "auth_type", "oauth2_client_credentials")
 	}
@@ -1280,6 +1300,7 @@ func (u UpdateAuthConnectionsRequestBody) MarshalJSON() ([]byte, error) {
 type UpdateAuthConnectionsRequestBodyVisitor interface {
 	VisitBasicAuth(*types.UpdateBasicAuthRequest) error
 	VisitBearerAuth(*types.UpdateBearerAuthRequest) error
+	VisitMtls(*types.UpdateMtlsAuthRequest) error
 	VisitOauth2ClientCredentials(*types.UpdateOAuth2ClientCredsRequest) error
 	VisitOauth2Jwt(*types.UpdateOAuth2JwtRequest) error
 }
@@ -1290,6 +1311,9 @@ func (u *UpdateAuthConnectionsRequestBody) Accept(visitor UpdateAuthConnectionsR
 	}
 	if u.BearerAuth != nil {
 		return visitor.VisitBearerAuth(u.BearerAuth)
+	}
+	if u.Mtls != nil {
+		return visitor.VisitMtls(u.Mtls)
 	}
 	if u.Oauth2ClientCredentials != nil {
 		return visitor.VisitOauth2ClientCredentials(u.Oauth2ClientCredentials)
@@ -1310,6 +1334,9 @@ func (u *UpdateAuthConnectionsRequestBody) validate() error {
 	}
 	if u.BearerAuth != nil {
 		fields = append(fields, "bearer_auth")
+	}
+	if u.Mtls != nil {
+		fields = append(fields, "mtls")
 	}
 	if u.Oauth2ClientCredentials != nil {
 		fields = append(fields, "oauth2_client_credentials")

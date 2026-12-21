@@ -4,22 +4,22 @@ import (
 	"testing"
 )
 
-func TestCreateRealtimeConversationGroupRequestModelRoundTrip(t *testing.T) {
+func TestCreateConversationGroupRequestModelRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
   "title": "value",
   "description": "value"
 }`
-	assertRoundTrip(t, wire, new(CreateRealtimeConversationGroupRequestModel))
+	assertRoundTrip(t, wire, new(CreateConversationGroupRequestModel))
 }
 
-func TestUpdateRealtimeConversationGroupRequestModelRoundTrip(t *testing.T) {
+func TestUpdateConversationGroupRequestModelRoundTrip(t *testing.T) {
 	t.Parallel()
 	const wire = `{
   "title": "value",
   "description": "value"
 }`
-	assertRoundTrip(t, wire, new(UpdateRealtimeConversationGroupRequestModel))
+	assertRoundTrip(t, wire, new(UpdateConversationGroupRequestModel))
 }
 
 func TestSetConversationGroupRequestModelRoundTrip(t *testing.T) {

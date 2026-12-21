@@ -513,6 +513,96 @@ func (b *BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePos
 	return json.Marshal(marshaler)
 }
 
+type BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost struct {
+	// Unique identifier for the branch.
+	BranchId string `json:"-" url:"-"`
+	// The id of an agent. This is returned on agent creation.
+	AgentId string `json:"-" url:"-"`
+	// Version of the agent whose content the branch goes back to.
+	VersionId string `json:"version_id" xml:"version_id" required:"true"`
+	// Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 `branch_tip_changed`: load the branch again and retry.
+	ExpectedTipVersionId string `json:"expected_tip_version_id" xml:"expected_tip_version_id" required:"true"`
+}
+
+func (b *BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) GetBranchId() (value string) {
+	if b == nil {
+		return
+	}
+	return b.BranchId
+}
+
+func (b *BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) GetAgentId() (value string) {
+	if b == nil {
+		return
+	}
+	return b.AgentId
+}
+
+func (b *BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) GetVersionId() (value string) {
+	if b == nil {
+		return
+	}
+	return b.VersionId
+}
+
+func (b *BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) GetExpectedTipVersionId() (value string) {
+	if b == nil {
+		return
+	}
+	return b.ExpectedTipVersionId
+}
+
+func (b *BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) SetBranchId(branchId string) {
+	b.BranchId = branchId
+}
+
+func (b *BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) SetAgentId(agentId string) {
+	b.AgentId = agentId
+}
+
+func (b *BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) SetVersionId(versionId string) {
+	b.VersionId = versionId
+}
+
+func (b *BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) SetExpectedTipVersionId(expectedTipVersionId string) {
+	b.ExpectedTipVersionId = expectedTipVersionId
+}
+
+func (b *BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) GetExtraProperties() map[string]interface{} {
+	return nil
+}
+
+func (b BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) String() string {
+	jsonData, err := json.MarshalIndent(b, "", "  ")
+	if err != nil {
+		return "error converting struct: BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost to string"
+	}
+	return string(jsonData)
+}
+
+func (b *BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) UnmarshalJSON(data []byte) error {
+	if err := unmarshal.ValidateRequiredJSONKeys(data, b); err != nil {
+		return err
+	}
+	type alias BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost
+	var tmp alias
+	if err := json.Unmarshal(data, &tmp); err != nil {
+		return err
+	}
+	*b = BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost(tmp)
+	return nil
+}
+
+func (b *BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost) MarshalJSON() ([]byte, error) {
+	type embed BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	return json.Marshal(marshaler)
+}
+
 var (
 	listBranchesRequestFieldIncludeArchived     = big.NewInt(1 << 0)
 	listBranchesRequestFieldLimit               = big.NewInt(1 << 1)

@@ -219,8 +219,8 @@ func newRequest(
 	for _, platformHeader := range [][2]string{
 		{"X-Fern-Language", "Go"},
 		{"X-Fern-SDK-Name", "github.com/elevenlabs/elevenlabs-go"},
-		{"X-Fern-SDK-Version", "v1.5.0"},
-		{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.5.0"},
+		{"X-Fern-SDK-Version", "v1.6.0"},
+		{"User-Agent", "github.com/elevenlabs/elevenlabs-go/1.6.0"},
 	} {
 		if req.Header.Get(platformHeader[0]) == "" {
 			req.Header.Set(platformHeader[0], platformHeader[1])

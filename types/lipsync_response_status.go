@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-// `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, or `failed`.
+// `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
 type LipsyncResponseStatus string
 
 const (
@@ -13,6 +13,7 @@ const (
 	LipsyncResponseStatusProcessing LipsyncResponseStatus = "processing"
 	LipsyncResponseStatusCompleted  LipsyncResponseStatus = "completed"
 	LipsyncResponseStatusFailed     LipsyncResponseStatus = "failed"
+	LipsyncResponseStatusRejected   LipsyncResponseStatus = "rejected"
 )
 
 func NewLipsyncResponseStatusFromString(s string) (LipsyncResponseStatus, error) {
@@ -27,6 +28,8 @@ func NewLipsyncResponseStatusFromString(s string) (LipsyncResponseStatus, error)
 		return LipsyncResponseStatusCompleted, nil
 	case "failed":
 		return LipsyncResponseStatusFailed, nil
+	case "rejected":
+		return LipsyncResponseStatusRejected, nil
 	}
 	var t LipsyncResponseStatus
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

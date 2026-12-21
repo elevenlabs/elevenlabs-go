@@ -190,6 +190,7 @@ func TestAgentSimulatedChatTestResponseModelRoundTrip(t *testing.T) {
     "evaluation_criteria_results": {
       "key": {
         "criteria_id": "value",
+        "name": "value",
         "result": "success",
         "rationale": "value",
         "scoring_mode": "binary",
@@ -224,6 +225,7 @@ func TestAgentSimulatedChatTestResponseModelRoundTrip(t *testing.T) {
     "evaluation_criteria_results_list": [
       {
         "criteria_id": "value",
+        "name": "value",
         "result": "success",
         "rationale": "value",
         "scoring_mode": "binary",
@@ -267,6 +269,7 @@ func TestAgentSimulatedChatTestResponseModelRoundTrip(t *testing.T) {
         "evaluation_criteria_results": {
           "key": {
             "criteria_id": "value",
+            "name": "value",
             "result": "success",
             "rationale": "value",
             "scoring_mode": "binary",

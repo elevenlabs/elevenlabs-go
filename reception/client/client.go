@@ -7,6 +7,7 @@ import (
 	billing "github.com/elevenlabs/elevenlabs-go/reception/billing"
 	bulkoperations "github.com/elevenlabs/elevenlabs-go/reception/bulkoperations"
 	businessprofile "github.com/elevenlabs/elevenlabs-go/reception/businessprofile"
+	conversations "github.com/elevenlabs/elevenlabs-go/reception/conversations"
 	emailbranding "github.com/elevenlabs/elevenlabs-go/reception/emailbranding"
 	holidays "github.com/elevenlabs/elevenlabs-go/reception/holidays"
 	knowledgesources "github.com/elevenlabs/elevenlabs-go/reception/knowledgesources"
@@ -44,6 +45,7 @@ type Client struct {
 	Billing            *billing.Client
 	BulkOperations     *bulkoperations.Client
 	Team               *teamclient.Client
+	Conversations      *conversations.Client
 
 	options *core.RequestOptions
 	baseURL string
@@ -71,6 +73,7 @@ func NewClient(options *core.RequestOptions) *Client {
 		Billing:            billing.NewClient(options),
 		BulkOperations:     bulkoperations.NewClient(options),
 		Team:               teamclient.NewClient(options),
+		Conversations:      conversations.NewClient(options),
 		options:            options,
 		baseURL:            options.BaseURL,
 		caller: internal.NewCaller(

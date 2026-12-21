@@ -31,7 +31,7 @@ func NewRawClient(options *core.RequestOptions) *RawClient {
 }
 
 // Starts conversion of a specific chapter.
-func (r *RawClient) Convert(ctx context.Context, projectId string, chapterId string, opts ...option.RequestOption) (*core.Response[*types.ConvertChapterResponseModel], error) {
+func (r *RawClient) Convert(ctx context.Context, projectId string, chapterId string, request *projects.ConvertChaptersRequest, opts ...option.RequestOption) (*core.Response[*types.ConvertChapterResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -39,10 +39,20 @@ func (r *RawClient) Convert(ctx context.Context, projectId string, chapterId str
 		"https://api.elevenlabs.io",
 	)
 	endpointURL := internal.EncodeURL(baseURL+"/v1/studio/projects/%v/chapters/%v/convert", projectId, chapterId)
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
 	headers := internal.MergeHeaders(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
+	if request == nil {
+		request = &projects.ConvertChaptersRequest{}
+	}
 	var response types.ConvertChapterResponseModel
 	raw, err := r.caller.Call(
 		ctx,

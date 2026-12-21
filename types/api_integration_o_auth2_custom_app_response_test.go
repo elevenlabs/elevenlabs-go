@@ -44,6 +44,12 @@ func TestApiIntegrationOAuth2CustomAppResponseRoundTrip(t *testing.T) {
         "id": "value",
         "name": "value"
       }
+    ],
+    "environment_variables": [
+      {
+        "id": "value",
+        "label": "value"
+      }
     ]
   },
   "status": "active",

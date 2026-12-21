@@ -91,8 +91,8 @@ func (c *Client) Delete(ctx context.Context, projectId string, opts ...option.Re
 }
 
 // Starts conversion of a Studio project and all of its chapters.
-func (c *Client) Convert(ctx context.Context, projectId string, opts ...option.RequestOption) (*types.ConvertProjectResponseModel, error) {
-	response, err := c.WithRawResponse.Convert(ctx, projectId, opts...)
+func (c *Client) Convert(ctx context.Context, projectId string, request *studio.ConvertProjectsRequest, opts ...option.RequestOption) (*types.ConvertProjectResponseModel, error) {
+	response, err := c.WithRawResponse.Convert(ctx, projectId, request, opts...)
 	if err != nil {
 		return nil, err
 	}

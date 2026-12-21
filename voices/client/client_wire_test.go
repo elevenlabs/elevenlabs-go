@@ -1929,7 +1929,8 @@ func TestGetSharedWire(t *testing.T) {
       "tiktok_username": "value",
       "image_url": "value",
       "is_added_by_user": true,
-      "is_bookmarked": true
+      "is_bookmarked": true,
+      "add_blocked_reason": "custom_rates_disabled_by_workspace"
     }
   ],
   "has_more": true,
@@ -2021,7 +2022,8 @@ func TestGetSharedWire(t *testing.T) {
       "tiktok_username": "value",
       "image_url": "value",
       "is_added_by_user": true,
-      "is_bookmarked": true
+      "is_bookmarked": true,
+      "add_blocked_reason": "custom_rates_disabled_by_workspace"
     }
   ],
   "has_more": true,
@@ -2070,7 +2072,8 @@ func TestGetSharedWire(t *testing.T) {
       "tiktok_username": "value",
       "image_url": "value",
       "is_added_by_user": true,
-      "is_bookmarked": true
+      "is_bookmarked": true,
+      "add_blocked_reason": "custom_rates_disabled_by_workspace"
     }
   ],
   "has_more": true,

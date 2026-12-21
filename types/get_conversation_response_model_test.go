@@ -361,6 +361,7 @@ func TestGetConversationResponseModelRoundTrip(t *testing.T) {
     "evaluation_criteria_results": {
       "key": {
         "criteria_id": "value",
+        "name": "value",
         "result": "success",
         "rationale": "value",
         "scoring_mode": "binary",
@@ -395,6 +396,7 @@ func TestGetConversationResponseModelRoundTrip(t *testing.T) {
     "evaluation_criteria_results_list": [
       {
         "criteria_id": "value",
+        "name": "value",
         "result": "success",
         "rationale": "value",
         "scoring_mode": "binary",
@@ -438,6 +440,7 @@ func TestGetConversationResponseModelRoundTrip(t *testing.T) {
         "evaluation_criteria_results": {
           "key": {
             "criteria_id": "value",
+            "name": "value",
             "result": "success",
             "rationale": "value",
             "scoring_mode": "binary",
@@ -1131,6 +1134,7 @@ func TestGetConversationResponseModelRoundTrip2(t *testing.T) {
     "evaluation_criteria_results": {
       "key": {
         "criteria_id": "value",
+        "name": "value",
         "result": "success",
         "rationale": "value",
         "scoring_mode": "binary",
@@ -1165,6 +1169,7 @@ func TestGetConversationResponseModelRoundTrip2(t *testing.T) {
     "evaluation_criteria_results_list": [
       {
         "criteria_id": "value",
+        "name": "value",
         "result": "success",
         "rationale": "value",
         "scoring_mode": "binary",
@@ -1208,6 +1213,7 @@ func TestGetConversationResponseModelRoundTrip2(t *testing.T) {
         "evaluation_criteria_results": {
           "key": {
             "criteria_id": "value",
+            "name": "value",
             "result": "success",
             "rationale": "value",
             "scoring_mode": "binary",

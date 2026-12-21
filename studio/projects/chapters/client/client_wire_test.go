@@ -27,7 +27,11 @@ func TestConvertWire(t *testing.T) {
 		option.WithBaseURL(server.URL),
 	))
 
-	result, err := client.Convert(context.Background(), string("value"), string("value2"))
+	regenerateOutdatedValue := bool(true)
+	request := &projects.ConvertChaptersRequest{
+		RegenerateOutdated: &regenerateOutdatedValue,
+	}
+	result, err := client.Convert(context.Background(), string("value"), string("value2"), request)
 	if err != nil {
 		t.Fatalf("call: %v", err)
 	}
@@ -49,6 +53,9 @@ func TestConvertWire(t *testing.T) {
 	}
 	if req.Path != "/v1/studio/projects/value/chapters/value2/convert" {
 		t.Fatalf("path: got %q want %q", req.Path, "/v1/studio/projects/value/chapters/value2/convert")
+	}
+	if got := req.Query.Get("regenerate_outdated"); got != "true" {
+		t.Fatalf("query %s: got %q want %q", "regenerate_outdated", got, "true")
 	}
 }
 
@@ -72,7 +79,11 @@ func TestConvertWireError422(t *testing.T) {
 		option.WithMaxAttempts(1),
 	))
 
-	_, err := client.Convert(context.Background(), string("value"), string("value2"))
+	regenerateOutdatedValue := bool(true)
+	request := &projects.ConvertChaptersRequest{
+		RegenerateOutdated: &regenerateOutdatedValue,
+	}
+	_, err := client.Convert(context.Background(), string("value"), string("value2"), request)
 	if err == nil {
 		t.Fatal("expected an error for a 422 response")
 	}

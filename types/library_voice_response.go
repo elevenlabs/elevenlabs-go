@@ -70,8 +70,10 @@ type LibraryVoiceResponse struct {
 	// Whether the voice was added by the user.
 	IsAddedByUser *bool `json:"is_added_by_user,omitempty" xml:"is_added_by_user,omitempty"`
 	// Whether the voice is bookmarked by the current user. Only relevant when is_added_by_user is True.
-	IsBookmarked    *bool `json:"is_bookmarked,omitempty" xml:"is_bookmarked,omitempty"`
-	extraProperties map[string]interface{}
+	IsBookmarked *bool `json:"is_bookmarked,omitempty" xml:"is_bookmarked,omitempty"`
+	// Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates.
+	AddBlockedReason *string `json:"add_blocked_reason,omitempty" xml:"add_blocked_reason,omitempty"`
+	extraProperties  map[string]interface{}
 }
 
 func (l *LibraryVoiceResponse) GetPublicOwnerId() (value string) {
@@ -298,6 +300,13 @@ func (l *LibraryVoiceResponse) GetIsBookmarked() (value *bool) {
 	return l.IsBookmarked
 }
 
+func (l *LibraryVoiceResponse) GetAddBlockedReason() (value *string) {
+	if l == nil {
+		return
+	}
+	return l.AddBlockedReason
+}
+
 func (l *LibraryVoiceResponse) SetPublicOwnerId(publicOwnerId string) {
 	l.PublicOwnerId = publicOwnerId
 }
@@ -424,6 +433,10 @@ func (l *LibraryVoiceResponse) SetIsAddedByUser(isAddedByUser *bool) {
 
 func (l *LibraryVoiceResponse) SetIsBookmarked(isBookmarked *bool) {
 	l.IsBookmarked = isBookmarked
+}
+
+func (l *LibraryVoiceResponse) SetAddBlockedReason(addBlockedReason *string) {
+	l.AddBlockedReason = addBlockedReason
 }
 
 func (l *LibraryVoiceResponse) GetExtraProperties() map[string]interface{} {

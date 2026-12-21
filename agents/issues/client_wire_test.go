@@ -2207,7 +2207,10 @@ func TestUpdateWire(t *testing.T) {
   "qa_comment": "value",
   "status": "open",
   "assignee_user_id": "value",
-  "priority": "low"
+  "priority": "low",
+  "labels": [
+    "value"
+  ]
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request: %v", err)
 	}
@@ -2403,7 +2406,10 @@ func TestUpdateWireError422(t *testing.T) {
   "qa_comment": "value",
   "status": "open",
   "assignee_user_id": "value",
-  "priority": "low"
+  "priority": "low",
+  "labels": [
+    "value"
+  ]
 }`), &request); err != nil {
 		t.Fatalf("unmarshal request: %v", err)
 	}
