@@ -7,53 +7,53 @@ import (
 	big "math/big"
 )
 
-type CreateRealtimeConversationGroupRequestModel struct {
+type CreateConversationGroupRequestModel struct {
 	// Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters.
 	Title string `json:"title" xml:"title" required:"true"`
 	// Optional description of the conversation group.
 	Description *string `json:"description,omitempty" xml:"description,omitempty" maxLength:"500"`
 }
 
-func (c *CreateRealtimeConversationGroupRequestModel) GetTitle() (value string) {
+func (c *CreateConversationGroupRequestModel) GetTitle() (value string) {
 	if c == nil {
 		return
 	}
 	return c.Title
 }
 
-func (c *CreateRealtimeConversationGroupRequestModel) GetDescription() (value *string) {
+func (c *CreateConversationGroupRequestModel) GetDescription() (value *string) {
 	if c == nil {
 		return
 	}
 	return c.Description
 }
 
-func (c *CreateRealtimeConversationGroupRequestModel) SetTitle(title string) {
+func (c *CreateConversationGroupRequestModel) SetTitle(title string) {
 	c.Title = title
 }
 
-func (c *CreateRealtimeConversationGroupRequestModel) SetDescription(description *string) {
+func (c *CreateConversationGroupRequestModel) SetDescription(description *string) {
 	c.Description = description
 }
 
-func (c *CreateRealtimeConversationGroupRequestModel) GetExtraProperties() map[string]interface{} {
+func (c *CreateConversationGroupRequestModel) GetExtraProperties() map[string]interface{} {
 	return nil
 }
 
-func (c CreateRealtimeConversationGroupRequestModel) String() string {
+func (c CreateConversationGroupRequestModel) String() string {
 	jsonData, err := json.MarshalIndent(c, "", "  ")
 	if err != nil {
-		return "error converting struct: CreateRealtimeConversationGroupRequestModel to string"
+		return "error converting struct: CreateConversationGroupRequestModel to string"
 	}
 	return string(jsonData)
 }
 
-func (c *CreateRealtimeConversationGroupRequestModel) UnmarshalJSON(data []byte) error {
+func (c *CreateConversationGroupRequestModel) UnmarshalJSON(data []byte) error {
 	return unmarshal.UnmarshalNullable(data, c)
 }
 
-func (c *CreateRealtimeConversationGroupRequestModel) MarshalJSON() ([]byte, error) {
-	type embed CreateRealtimeConversationGroupRequestModel
+func (c *CreateConversationGroupRequestModel) MarshalJSON() ([]byte, error) {
+	type embed CreateConversationGroupRequestModel
 	var marshaler = struct {
 		embed
 	}{
@@ -63,7 +63,7 @@ func (c *CreateRealtimeConversationGroupRequestModel) MarshalJSON() ([]byte, err
 }
 
 // Only fields present in the request are applied; `description=None` clears it.
-type UpdateRealtimeConversationGroupRequestModel struct {
+type UpdateConversationGroupRequestModel struct {
 	// The id of a realtime conversation group.
 	ConversationGroupId string `json:"-" url:"-"`
 	// Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters.
@@ -72,57 +72,57 @@ type UpdateRealtimeConversationGroupRequestModel struct {
 	Description *string `json:"description,omitempty" xml:"description,omitempty" maxLength:"500"`
 }
 
-func (u *UpdateRealtimeConversationGroupRequestModel) GetConversationGroupId() (value string) {
+func (u *UpdateConversationGroupRequestModel) GetConversationGroupId() (value string) {
 	if u == nil {
 		return
 	}
 	return u.ConversationGroupId
 }
 
-func (u *UpdateRealtimeConversationGroupRequestModel) GetTitle() (value *string) {
+func (u *UpdateConversationGroupRequestModel) GetTitle() (value *string) {
 	if u == nil {
 		return
 	}
 	return u.Title
 }
 
-func (u *UpdateRealtimeConversationGroupRequestModel) GetDescription() (value *string) {
+func (u *UpdateConversationGroupRequestModel) GetDescription() (value *string) {
 	if u == nil {
 		return
 	}
 	return u.Description
 }
 
-func (u *UpdateRealtimeConversationGroupRequestModel) SetConversationGroupId(conversationGroupId string) {
+func (u *UpdateConversationGroupRequestModel) SetConversationGroupId(conversationGroupId string) {
 	u.ConversationGroupId = conversationGroupId
 }
 
-func (u *UpdateRealtimeConversationGroupRequestModel) SetTitle(title *string) {
+func (u *UpdateConversationGroupRequestModel) SetTitle(title *string) {
 	u.Title = title
 }
 
-func (u *UpdateRealtimeConversationGroupRequestModel) SetDescription(description *string) {
+func (u *UpdateConversationGroupRequestModel) SetDescription(description *string) {
 	u.Description = description
 }
 
-func (u *UpdateRealtimeConversationGroupRequestModel) GetExtraProperties() map[string]interface{} {
+func (u *UpdateConversationGroupRequestModel) GetExtraProperties() map[string]interface{} {
 	return nil
 }
 
-func (u UpdateRealtimeConversationGroupRequestModel) String() string {
+func (u UpdateConversationGroupRequestModel) String() string {
 	jsonData, err := json.MarshalIndent(u, "", "  ")
 	if err != nil {
-		return "error converting struct: UpdateRealtimeConversationGroupRequestModel to string"
+		return "error converting struct: UpdateConversationGroupRequestModel to string"
 	}
 	return string(jsonData)
 }
 
-func (u *UpdateRealtimeConversationGroupRequestModel) UnmarshalJSON(data []byte) error {
+func (u *UpdateConversationGroupRequestModel) UnmarshalJSON(data []byte) error {
 	return unmarshal.UnmarshalNullable(data, u)
 }
 
-func (u *UpdateRealtimeConversationGroupRequestModel) MarshalJSON() ([]byte, error) {
-	type embed UpdateRealtimeConversationGroupRequestModel
+func (u *UpdateConversationGroupRequestModel) MarshalJSON() ([]byte, error) {
+	type embed UpdateConversationGroupRequestModel
 	var marshaler = struct {
 		embed
 	}{

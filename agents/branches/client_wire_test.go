@@ -10666,6 +10666,94 @@ func TestRebaseWireError422(t *testing.T) {
 	}
 }
 
+func TestRevertWire(t *testing.T) {
+	t.Parallel()
+
+	server, recorded := serveWireAgentsBranches(t, 200, `{}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+	))
+
+	var request agents.BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost
+	if err := json.Unmarshal([]byte(`{
+  "branch_id": "value",
+  "agent_id": "value",
+  "version_id": "value",
+  "expected_tip_version_id": "value"
+}`), &request); err != nil {
+		t.Fatalf("unmarshal request body: %v", err)
+	}
+	result, err := client.Revert(context.Background(), string("value"), string("value2"), &request)
+	if err != nil {
+		t.Fatalf("call: %v", err)
+	}
+	gotResponse, err := json.Marshal(result)
+	if err != nil {
+		t.Fatalf("marshal result: %v", err)
+	}
+	if !wireJSONBytesEqualAgentsBranches(gotResponse, []byte(`{}`)) {
+		t.Fatalf("response mismatch\n got: %s\nwant: %s", string(gotResponse), `{}`)
+	}
+
+	req := receiveWireAgentsBranches(t, recorded)
+	if req.Method != "POST" {
+		t.Fatalf("method: got %q want %q", req.Method, "POST")
+	}
+	if req.Path != "/v1/convai/agents/value/branches/value2/revert" {
+		t.Fatalf("path: got %q want %q", req.Path, "/v1/convai/agents/value/branches/value2/revert")
+	}
+	wantBody, err := json.Marshal(&request)
+	if err != nil {
+		t.Fatalf("marshal request body: %v", err)
+	}
+	if !wireJSONContainsAgentsBranches(req.Body, wantBody) {
+		t.Fatalf("request body mismatch\n got: %s\nwant: %s", string(req.Body), string(wantBody))
+	}
+}
+
+func TestRevertWireError422(t *testing.T) {
+	t.Parallel()
+
+	server, _ := serveWireAgentsBranches(t, 422, `{
+  "detail": [
+    {
+      "loc": [
+        "value"
+      ],
+      "msg": "value",
+      "type": "value"
+    }
+  ]
+}`)
+
+	client := NewClient(core.NewRequestOptions(
+		option.WithBaseURL(server.URL),
+		option.WithMaxAttempts(1),
+	))
+
+	var request agents.BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost
+	if err := json.Unmarshal([]byte(`{
+  "branch_id": "value",
+  "agent_id": "value",
+  "version_id": "value",
+  "expected_tip_version_id": "value"
+}`), &request); err != nil {
+		t.Fatalf("unmarshal request body: %v", err)
+	}
+	_, err := client.Revert(context.Background(), string("value"), string("value2"), &request)
+	if err == nil {
+		t.Fatal("expected an error for a 422 response")
+	}
+	var apiErr *core.APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("expected a *core.APIError, got %T: %v", err, err)
+	}
+	if apiErr.StatusCode != 422 {
+		t.Fatalf("status: got %d want %d", apiErr.StatusCode, 422)
+	}
+}
+
 type wireRequestAgentsBranches struct {
 	Method string
 	Path   string

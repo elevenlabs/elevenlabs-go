@@ -10,23 +10,23 @@ import (
 type LipsyncResponse struct {
 	// Unique identifier of the lipsync job.
 	LipsyncId string `json:"lipsync_id" xml:"lipsync_id" required:"true"`
-	// `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, or `failed`.
+	// `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
 	Status LipsyncResponseStatus `json:"status" xml:"status" required:"true"`
 	// Identifier of the lipsync model used for the job.
 	ModelId string `json:"model_id" xml:"model_id" required:"true"`
 	// The `reference` passed at creation, echoed verbatim.
 	Reference *string `json:"reference,omitempty" xml:"reference,omitempty"`
-	// Duration of the source video, in seconds; null until the video has been processed.
+	// Duration of the source video, in seconds; `null` until the video has been processed.
 	DurationS *float64 `json:"duration_s,omitempty" xml:"duration_s,omitempty"`
-	// Signed output URLs; null unless `status` is `completed`.
+	// Signed output URLs; `null` unless `status` is `completed`.
 	Outputs *LipsyncOutputs `json:"outputs,omitempty" xml:"outputs,omitempty"`
-	// Why the job failed; null unless `status` is `failed`.
+	// Why the job failed; `null` unless `status` is `failed` or `rejected`.
 	Error *DubbingErrorResponse `json:"error,omitempty" xml:"error,omitempty"`
 	// When the job was created.
 	CreatedAt time.Time `json:"created_at" xml:"created_at" required:"true"`
-	// When the job completed or failed; null while it is in progress.
+	// When the job completed or failed; `null` while it is in progress.
 	CompletedAt *time.Time `json:"completed_at,omitempty" xml:"completed_at,omitempty"`
-	// When the job and its output are scheduled for deletion; null while it is in progress.
+	// When the job and its output are scheduled for deletion; from then on the job can no longer be fetched. `null` while it is in progress.
 	ExpiresAt       *time.Time `json:"expires_at,omitempty" xml:"expires_at,omitempty"`
 	extraProperties map[string]interface{}
 }

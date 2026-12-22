@@ -10,6 +10,7 @@ type AuthConnectionDependencies struct {
 	Tools                  []*AuthConnectionDependenciesToolsItem      `json:"tools,omitempty" xml:"tools,omitempty"`
 	McpServers             []*AuthConnectionDependenciesMcpServersItem `json:"mcp_servers,omitempty" xml:"mcp_servers,omitempty"`
 	IntegrationConnections []*DependentIntegrationConnectionIdentifier `json:"integration_connections,omitempty" xml:"integration_connections,omitempty"`
+	EnvironmentVariables   []*DependentEnvironmentVariableIdentifier   `json:"environment_variables,omitempty" xml:"environment_variables,omitempty"`
 	extraProperties        map[string]interface{}
 }
 
@@ -34,6 +35,13 @@ func (a *AuthConnectionDependencies) GetIntegrationConnections() (value []*Depen
 	return a.IntegrationConnections
 }
 
+func (a *AuthConnectionDependencies) GetEnvironmentVariables() (value []*DependentEnvironmentVariableIdentifier) {
+	if a == nil {
+		return
+	}
+	return a.EnvironmentVariables
+}
+
 func (a *AuthConnectionDependencies) SetTools(tools []*AuthConnectionDependenciesToolsItem) {
 	a.Tools = tools
 }
@@ -44,6 +52,10 @@ func (a *AuthConnectionDependencies) SetMcpServers(mcpServers []*AuthConnectionD
 
 func (a *AuthConnectionDependencies) SetIntegrationConnections(integrationConnections []*DependentIntegrationConnectionIdentifier) {
 	a.IntegrationConnections = integrationConnections
+}
+
+func (a *AuthConnectionDependencies) SetEnvironmentVariables(environmentVariables []*DependentEnvironmentVariableIdentifier) {
+	a.EnvironmentVariables = environmentVariables
 }
 
 func (a *AuthConnectionDependencies) GetExtraProperties() map[string]interface{} {

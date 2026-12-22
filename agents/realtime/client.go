@@ -33,7 +33,7 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // List the realtime conversation groups the current user can view.
-func (c *Client) ListConversationGroups(ctx context.Context, request *agents.ListConversationGroupsRealtimeRequest, opts ...option.RequestOption) (*types.RealtimeConversationGroupsResponseModel, error) {
+func (c *Client) ListConversationGroups(ctx context.Context, request *agents.ListConversationGroupsRealtimeRequest, opts ...option.RequestOption) (*types.ConversationGroupsResponseModel, error) {
 	response, err := c.WithRawResponse.ListConversationGroups(ctx, request, opts...)
 	if err != nil {
 		return nil, err
@@ -42,7 +42,7 @@ func (c *Client) ListConversationGroups(ctx context.Context, request *agents.Lis
 }
 
 // Create a realtime conversation group owned by the current user.
-func (c *Client) CreateConversationGroup(ctx context.Context, request *agents.CreateRealtimeConversationGroupRequestModel, opts ...option.RequestOption) (*types.RealtimeConversationGroupResponseModel, error) {
+func (c *Client) CreateConversationGroup(ctx context.Context, request *agents.CreateConversationGroupRequestModel, opts ...option.RequestOption) (*types.ConversationGroupResponseModel, error) {
 	response, err := c.WithRawResponse.CreateConversationGroup(ctx, request, opts...)
 	if err != nil {
 		return nil, err
@@ -51,7 +51,7 @@ func (c *Client) CreateConversationGroup(ctx context.Context, request *agents.Cr
 }
 
 // Get a realtime conversation group by id.
-func (c *Client) GetConversationGroup(ctx context.Context, conversationGroupId string, opts ...option.RequestOption) (*types.RealtimeConversationGroupResponseModel, error) {
+func (c *Client) GetConversationGroup(ctx context.Context, conversationGroupId string, opts ...option.RequestOption) (*types.ConversationGroupResponseModel, error) {
 	response, err := c.WithRawResponse.GetConversationGroup(ctx, conversationGroupId, opts...)
 	if err != nil {
 		return nil, err
@@ -60,7 +60,7 @@ func (c *Client) GetConversationGroup(ctx context.Context, conversationGroupId s
 }
 
 // Rename or re-describe a realtime conversation group.
-func (c *Client) UpdateConversationGroup(ctx context.Context, conversationGroupId string, request *agents.UpdateRealtimeConversationGroupRequestModel, opts ...option.RequestOption) (*types.RealtimeConversationGroupResponseModel, error) {
+func (c *Client) UpdateConversationGroup(ctx context.Context, conversationGroupId string, request *agents.UpdateConversationGroupRequestModel, opts ...option.RequestOption) (*types.ConversationGroupResponseModel, error) {
 	response, err := c.WithRawResponse.UpdateConversationGroup(ctx, conversationGroupId, request, opts...)
 	if err != nil {
 		return nil, err

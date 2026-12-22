@@ -18,6 +18,7 @@ func TestLipsyncResponseStatusVariantsRoundTrip(t *testing.T) {
 		{variant: LipsyncResponseStatusProcessing, wire: "\"processing\""},
 		{variant: LipsyncResponseStatusCompleted, wire: "\"completed\""},
 		{variant: LipsyncResponseStatusFailed, wire: "\"failed\""},
+		{variant: LipsyncResponseStatusRejected, wire: "\"rejected\""},
 	}
 	for _, tc := range cases {
 		tc := tc

@@ -103,3 +103,12 @@ func (c *Client) Rebase(ctx context.Context, agentId string, branchId string, re
 	}
 	return response.Body, nil
 }
+
+// Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+func (c *Client) Revert(ctx context.Context, agentId string, branchId string, request *agents.BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost, opts ...option.RequestOption) (any, error) {
+	response, err := c.WithRawResponse.Revert(ctx, agentId, branchId, request, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}

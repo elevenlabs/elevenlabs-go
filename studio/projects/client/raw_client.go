@@ -242,7 +242,7 @@ func (r *RawClient) Delete(ctx context.Context, projectId string, opts ...option
 }
 
 // Starts conversion of a Studio project and all of its chapters.
-func (r *RawClient) Convert(ctx context.Context, projectId string, opts ...option.RequestOption) (*core.Response[*types.ConvertProjectResponseModel], error) {
+func (r *RawClient) Convert(ctx context.Context, projectId string, request *studio.ConvertProjectsRequest, opts ...option.RequestOption) (*core.Response[*types.ConvertProjectResponseModel], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -250,10 +250,20 @@ func (r *RawClient) Convert(ctx context.Context, projectId string, opts ...optio
 		"https://api.elevenlabs.io",
 	)
 	endpointURL := internal.EncodeURL(baseURL+"/v1/studio/projects/%v/convert", projectId)
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
 	headers := internal.MergeHeaders(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
+	if request == nil {
+		request = &studio.ConvertProjectsRequest{}
+	}
 	var response types.ConvertProjectResponseModel
 	raw, err := r.caller.Call(
 		ctx,

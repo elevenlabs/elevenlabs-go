@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"github.com/elevenlabs/elevenlabs-go/internal/unmarshal"
 	"github.com/elevenlabs/elevenlabs-go/types"
+	big "math/big"
 )
 
 type BodyCreateChapterV1StudioProjectsProjectIdChaptersPost struct {
@@ -153,4 +154,29 @@ func (b *BodyUpdateChapterV1StudioProjectsProjectIdChaptersChapterIdPost) Marsha
 		embed: embed(*b),
 	}
 	return json.Marshal(marshaler)
+}
+
+var (
+	convertChaptersRequestFieldRegenerateOutdated = big.NewInt(1 << 0)
+)
+
+type ConvertChaptersRequest struct {
+	RegenerateOutdated *bool `json:"-" url:"regenerate_outdated,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *ConvertChaptersRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetRegenerateOutdated sets the RegenerateOutdated field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConvertChaptersRequest) SetRegenerateOutdated(regenerateOutdated *bool) {
+	c.RegenerateOutdated = regenerateOutdated
+	c.require(convertChaptersRequestFieldRegenerateOutdated)
 }

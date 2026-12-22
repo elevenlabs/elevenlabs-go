@@ -8,6 +8,7 @@ import (
 
 type ConversationHistoryEvaluationCriteriaResultCommonModel struct {
 	CriteriaId      string                  `json:"criteria_id" xml:"criteria_id" required:"true"`
+	Name            *string                 `json:"name,omitempty" xml:"name,omitempty"`
 	Result          EvaluationSuccessResult `json:"result" xml:"result" required:"true"`
 	Rationale       string                  `json:"rationale" xml:"rationale" required:"true"`
 	ScoringMode     *CriteriaScoringMode    `json:"scoring_mode,omitempty" xml:"scoring_mode,omitempty"`
@@ -21,6 +22,13 @@ func (c *ConversationHistoryEvaluationCriteriaResultCommonModel) GetCriteriaId()
 		return
 	}
 	return c.CriteriaId
+}
+
+func (c *ConversationHistoryEvaluationCriteriaResultCommonModel) GetName() (value *string) {
+	if c == nil {
+		return
+	}
+	return c.Name
 }
 
 func (c *ConversationHistoryEvaluationCriteriaResultCommonModel) GetResult() (value EvaluationSuccessResult) {
@@ -60,6 +68,10 @@ func (c *ConversationHistoryEvaluationCriteriaResultCommonModel) GetMaxScore() (
 
 func (c *ConversationHistoryEvaluationCriteriaResultCommonModel) SetCriteriaId(criteriaId string) {
 	c.CriteriaId = criteriaId
+}
+
+func (c *ConversationHistoryEvaluationCriteriaResultCommonModel) SetName(name *string) {
+	c.Name = name
 }
 
 func (c *ConversationHistoryEvaluationCriteriaResultCommonModel) SetResult(result EvaluationSuccessResult) {

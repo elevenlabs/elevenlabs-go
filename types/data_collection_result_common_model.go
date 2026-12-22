@@ -7,11 +7,11 @@ import (
 )
 
 type DataCollectionResultCommonModel struct {
-	DataCollectionId string                     `json:"data_collection_id" xml:"data_collection_id" required:"true"`
-	Name             *string                    `json:"name,omitempty" xml:"name,omitempty"`
-	Value            any                        `json:"value,omitempty" xml:"value,omitempty"`
-	JsonSchema       *LiteralJsonSchemaProperty `json:"json_schema,omitempty" xml:"json_schema,omitempty"`
-	Rationale        string                     `json:"rationale" xml:"rationale" required:"true"`
+	DataCollectionId string                            `json:"data_collection_id" xml:"data_collection_id" required:"true"`
+	Name             *string                           `json:"name,omitempty" xml:"name,omitempty"`
+	Value            any                               `json:"value,omitempty" xml:"value,omitempty"`
+	JsonSchema       *DataCollectionJsonSchemaProperty `json:"json_schema,omitempty" xml:"json_schema,omitempty"`
+	Rationale        string                            `json:"rationale" xml:"rationale" required:"true"`
 	extraProperties  map[string]interface{}
 }
 
@@ -36,7 +36,7 @@ func (d *DataCollectionResultCommonModel) GetValue() (value any) {
 	return d.Value
 }
 
-func (d *DataCollectionResultCommonModel) GetJsonSchema() (value *LiteralJsonSchemaProperty) {
+func (d *DataCollectionResultCommonModel) GetJsonSchema() (value *DataCollectionJsonSchemaProperty) {
 	if d == nil {
 		return
 	}
@@ -62,7 +62,7 @@ func (d *DataCollectionResultCommonModel) SetValue(value any) {
 	d.Value = value
 }
 
-func (d *DataCollectionResultCommonModel) SetJsonSchema(jsonSchema *LiteralJsonSchemaProperty) {
+func (d *DataCollectionResultCommonModel) SetJsonSchema(jsonSchema *DataCollectionJsonSchemaProperty) {
 	d.JsonSchema = jsonSchema
 }
 

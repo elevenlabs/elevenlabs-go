@@ -15,6 +15,7 @@ func TestEndProcedureToolErrorStatusVariantsRoundTrip(t *testing.T) {
 	cases := []enumCase{
 		{variant: EndProcedureToolErrorStatusNotFound, wire: "\"not_found\""},
 		{variant: EndProcedureToolErrorStatusInvalidId, wire: "\"invalid_id\""},
+		{variant: EndProcedureToolErrorStatusNotActive, wire: "\"not_active\""},
 	}
 	for _, tc := range cases {
 		tc := tc

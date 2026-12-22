@@ -13,6 +13,7 @@ func TestScopedAnalysisResultRoundTrip(t *testing.T) {
   "evaluation_criteria_results": {
     "key": {
       "criteria_id": "value",
+      "name": "value",
       "result": "success",
       "rationale": "value",
       "scoring_mode": "binary",

@@ -8,6 +8,7 @@ func TestConversationHistoryEvaluationCriteriaResultCommonModelRoundTrip(t *test
 	t.Parallel()
 	const wire = `{
   "criteria_id": "value",
+  "name": "value",
   "result": "success",
   "rationale": "value",
   "scoring_mode": "binary",

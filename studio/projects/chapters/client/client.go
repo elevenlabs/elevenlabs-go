@@ -37,8 +37,8 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Starts conversion of a specific chapter.
-func (c *Client) Convert(ctx context.Context, projectId string, chapterId string, opts ...option.RequestOption) (*types.ConvertChapterResponseModel, error) {
-	response, err := c.WithRawResponse.Convert(ctx, projectId, chapterId, opts...)
+func (c *Client) Convert(ctx context.Context, projectId string, chapterId string, request *projects.ConvertChaptersRequest, opts ...option.RequestOption) (*types.ConvertChapterResponseModel, error) {
+	response, err := c.WithRawResponse.Convert(ctx, projectId, chapterId, request, opts...)
 	if err != nil {
 		return nil, err
 	}

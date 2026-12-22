@@ -6,6 +6,7 @@ import (
 	internal "github.com/elevenlabs/elevenlabs-go/internal"
 	option "github.com/elevenlabs/elevenlabs-go/option"
 	reception "github.com/elevenlabs/elevenlabs-go/reception"
+	conversations "github.com/elevenlabs/elevenlabs-go/reception/receptionists/conversations"
 	procedures "github.com/elevenlabs/elevenlabs-go/reception/receptionists/procedures"
 	rules "github.com/elevenlabs/elevenlabs-go/reception/receptionists/rules"
 	transferrules "github.com/elevenlabs/elevenlabs-go/reception/receptionists/transferrules"
@@ -18,6 +19,7 @@ type Client struct {
 	Rules         *rules.Client
 	Procedures    *procedures.Client
 	TransferRules *transferrules.Client
+	Conversations *conversations.Client
 
 	options *core.RequestOptions
 	baseURL string
@@ -30,6 +32,7 @@ func NewClient(options *core.RequestOptions) *Client {
 		Rules:           rules.NewClient(options),
 		Procedures:      procedures.NewClient(options),
 		TransferRules:   transferrules.NewClient(options),
+		Conversations:   conversations.NewClient(options),
 		options:         options,
 		baseURL:         options.BaseURL,
 		caller: internal.NewCaller(

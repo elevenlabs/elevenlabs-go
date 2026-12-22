@@ -16,6 +16,8 @@ type PatchAgentIssueRequestModel struct {
 	AssigneeUserId *string `json:"assignee_user_id,omitempty" xml:"assignee_user_id,omitempty"`
 	// If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
 	Priority *AgentIssuePriority `json:"priority,omitempty" xml:"priority,omitempty"`
+	// If provided, replaces the agent issue's labels with this list. Pass an empty list to remove them all. Omit to leave unchanged. Each label is trimmed and must be 1 to 50 characters; duplicates are dropped.
+	Labels []string `json:"labels,omitempty" xml:"labels,omitempty" maxItems:"20"`
 }
 
 func (p *PatchAgentIssueRequestModel) GetTitle() (value *string) {
@@ -53,6 +55,13 @@ func (p *PatchAgentIssueRequestModel) GetPriority() (value *AgentIssuePriority) 
 	return p.Priority
 }
 
+func (p *PatchAgentIssueRequestModel) GetLabels() (value []string) {
+	if p == nil {
+		return
+	}
+	return p.Labels
+}
+
 func (p *PatchAgentIssueRequestModel) SetTitle(title *string) {
 	p.Title = title
 }
@@ -71,6 +80,10 @@ func (p *PatchAgentIssueRequestModel) SetAssigneeUserId(assigneeUserId *string) 
 
 func (p *PatchAgentIssueRequestModel) SetPriority(priority *AgentIssuePriority) {
 	p.Priority = priority
+}
+
+func (p *PatchAgentIssueRequestModel) SetLabels(labels []string) {
+	p.Labels = labels
 }
 
 func (p *PatchAgentIssueRequestModel) GetExtraProperties() map[string]interface{} {

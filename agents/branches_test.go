@@ -103,3 +103,12 @@ func TestBodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePos
 }`
 	assertRoundTrip(t, wire, new(BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost))
 }
+
+func TestBodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPostRoundTrip(t *testing.T) {
+	t.Parallel()
+	const wire = `{
+  "version_id": "value",
+  "expected_tip_version_id": "value"
+}`
+	assertRoundTrip(t, wire, new(BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost))
+}
